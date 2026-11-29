@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Vídeo para marcas e eventos, da captação à edição. Casos do portfólio do Ramom Films, proposta por escrito e dados da empresa.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314171A'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23E3C663'/%3E%3Cpath d='M13.5 11.5v9l7-4.5z' fill='%2314171A'/%3E%3C/svg%3E">
+<title>Ramom Films · Marcas e bastidores</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Variação 3 · Marcas e bastidores. Cara de dossiê: legendas de ficha técnica em IBM Plex Mono, linhas finas douradas,
+   moldura de visor com REC e timecode, nomes grandes em creme e "Ramom" em Cormorant. Escuro por escolha (identidade aprovada). */
+:root{
+  --bg:#0C0D12;--surface:#13151C;--soft:#1B1E27;--ink:#F2F3F5;--cream:#F4F0E9;--muted:#B3B8C2;--dim:#8A909C;--line:#262A35;
+  --gold:#E3C663;--gold-dk:#786326;--gold-ln:rgba(227,198,99,.34);--gold-soft:rgba(227,198,99,.08);--on-gold:#0C0D12;
+  --f-b:Montserrat,"Segoe UI",system-ui,sans-serif;--f-m:"IBM Plex Mono",Consolas,monospace;--f-wm:"Cormorant Garamond",Georgia,serif;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C0D12;--surface:#13151C;--soft:#1B1E27;--ink:#F2F3F5;--cream:#F4F0E9;--muted:#B3B8C2;--line:#262A35;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C0D12;--surface:#13151C;--soft:#1B1E27;--ink:#F2F3F5;--cream:#F4F0E9;--muted:#B3B8C2;--line:#262A35;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f-b);overflow-x:hidden}
+img,video{max-width:100%}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1160px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (min-width:900px){.wrap{padding-left:32px;padding-right:32px}}
+.skip{position:absolute;left:-9999px;top:8px;z-index:30;background:var(--gold);color:var(--on-gold);padding:.7rem 1rem;font-weight:700;text-decoration:none}
+.skip:focus{left:16px}
+
+/* legendas de ficha técnica */
+.lb{font:500 .7rem/1.5 var(--f-m);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.mu{color:var(--dim)}
+.dado{display:inline-block;font:500 .8em/1.35 var(--f-m);letter-spacing:.02em;color:var(--gold);border:1px dashed var(--gold-ln);background:var(--gold-soft);padding:.08em .45em;border-radius:2px;white-space:nowrap;text-transform:none}
+.pend{display:inline-block;font:500 .62rem/1.4 var(--f-m);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--dim);padding:.15em .5em;border-radius:2px;white-space:nowrap}
+.pnote{font:400 .76rem/1.55 var(--f-m);color:var(--dim);border-left:1px dashed var(--dim);padding:2px 0 2px 12px;max-width:68ch}
+.pnote b{font-weight:500;color:var(--muted)}
+
+/* topo */
+.top{border-bottom:1px solid var(--line)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px}
+.brand{display:inline-flex;align-items:baseline;text-decoration:none;min-height:44px;padding-top:6px}
+.wm{font:600 2rem/1 var(--f-wm);color:var(--gold)}
+.wm2{font:600 .66rem var(--f-b);letter-spacing:.42em;text-transform:uppercase;margin-left:9px;color:var(--cream)}
+.proto{font:500 .62rem/1.3 var(--f-m);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);border:1px dashed var(--line);padding:.35em .6em;border-radius:2px;white-space:nowrap}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:.8rem 1.25rem;border:1.5px solid var(--gold);border-radius:2px;background:var(--gold);color:var(--on-gold);font:700 .92rem/1.2 var(--f-b);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;text-align:center;cursor:pointer}
+.btn:hover{background:#F0D982;border-color:#F0D982}
+.btn.ghost{background:transparent;color:var(--cream);border-color:rgba(244,240,233,.6)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn.line{background:transparent;color:var(--gold);border-color:var(--gold-ln)}
+.btn.line:hover{border-color:var(--gold);background:var(--gold-soft)}
+.btn.sm{min-height:44px;padding:.55rem .95rem;font-size:.78rem}
+.btn .ar{font-family:var(--f-m);font-weight:500}
+.lnk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;color:var(--cream);font:500 .78rem var(--f-m);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;text-decoration:none}
+.lnk:hover{color:var(--gold)}
+.lnk .tri{width:0;height:0;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent var(--gold)}
+.ctas{display:grid;gap:10px}
+@media (max-width:559px){.ctas .btn{letter-spacing:.03em;padding-inline:.8rem}}
+@media (min-width:560px){.ctas{display:flex;flex-wrap:wrap;gap:12px}}
+
+/* moldura de visor */
+.vf{position:relative;display:block;width:100%;padding:0;margin:0;border:1px solid var(--line);border-radius:2px;background:#000;overflow:hidden;color:var(--cream);font:inherit;text-align:left;cursor:pointer}
+.vf video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:var(--soft)}
+.vf.off video{display:none}
+.vf .c{position:absolute;z-index:2;width:20px;height:20px;border:2px solid var(--cream);pointer-events:none;filter:drop-shadow(0 0 2px rgba(0,0,0,.7))}
+.vf .c1{top:10px;left:10px;border-right:0;border-bottom:0}.vf .c2{top:10px;right:10px;border-left:0;border-bottom:0}
+.vf .c3{bottom:10px;left:10px;border-right:0;border-top:0}.vf .c4{bottom:10px;right:10px;border-left:0;border-top:0}
+.vf .o{position:absolute;z-index:2;font:500 .64rem/1 var(--f-m);letter-spacing:.14em;text-transform:uppercase;text-shadow:0 1px 3px rgba(0,0,0,.85);pointer-events:none;white-space:nowrap}
+.vf .rec{top:16px;left:38px;color:var(--cream);display:flex;align-items:center;gap:7px}
+.vf .rec::before{content:"";width:8px;height:8px;border-radius:50%;background:#E5484D;box-shadow:0 0 6px rgba(229,72,77,.8)}
+.vf.play .rec::before{animation:blink 1.2s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
+.vf .fmt{top:16px;right:38px;color:var(--cream)}
+.vf .cap{bottom:16px;left:38px;color:var(--cream);display:flex;align-items:center;gap:8px}
+.vf .tc{bottom:16px;right:38px;color:var(--gold);font-variant-numeric:tabular-nums}
+.vf .cap .long{display:none}
+@media (min-width:560px){.vf .cap .long{display:inline}}
+.vf .cap.up{top:16px;bottom:auto}
+.vf .cross{position:absolute;z-index:1;left:50%;top:50%;width:26px;height:26px;transform:translate(-50%,-50%);pointer-events:none;opacity:.55}
+.vf .cross::before,.vf .cross::after{content:"";position:absolute;background:var(--cream)}
+.vf .cross::before{left:50%;top:0;bottom:0;width:1px}.vf .cross::after{top:50%;left:0;right:0;height:1px}
+.vf::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to bottom,rgba(5,6,8,.45),rgba(5,6,8,0) 24%,rgba(5,6,8,0) 74%,rgba(5,6,8,.55))}
+.vf:hover{border-color:var(--gold)}
+.vf:hover .c{border-color:var(--gold)}
+.r169{aspect-ratio:16/9}.r916{aspect-ratio:9/16}.r45{aspect-ratio:4/5}
+.vf .play-i{position:relative;width:0;height:0;border-style:solid;border-width:4px 0 4px 7px;border-color:transparent transparent transparent var(--gold)}
+
+/* 1 · topo */
+.hero{display:grid;grid-template-areas:"k" "h" "v" "n" "b";gap:16px;padding-block:22px 40px}
+.hero>*{min-width:0}
+.h-k{grid-area:k}.h-h{grid-area:h}.h-v{grid-area:v}.h-n{grid-area:n}.h-b{grid-area:b}
+.hero h1{font:800 clamp(1.72rem,7.3vw,3.45rem)/1.06 var(--f-b);text-transform:uppercase;letter-spacing:.005em;color:var(--cream);text-wrap:balance;max-width:24ch}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.names{display:grid;gap:6px;border-top:1px solid var(--gold-ln);border-bottom:1px solid var(--gold-ln);padding:10px 0 12px}
+.names ul{display:flex;flex-wrap:wrap;column-gap:0;row-gap:2px}
+.names li{display:inline-flex;align-items:center;font:700 1.02rem/1.35 var(--f-b);letter-spacing:.06em;text-transform:uppercase;color:var(--cream)}
+.names li:not(:last-child)::after{content:"·";color:var(--gold);padding:0 .45em;font-weight:800}
+.names a{text-decoration:none}
+.names a:hover{color:var(--gold)}
+.names .cs{display:none}
+@media (min-width:900px){
+  .hero{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"k k" "h h" "v n" "v b";column-gap:44px;row-gap:22px;padding-block:44px 72px}
+  .h-n{align-self:start}.h-b{align-self:end}
+  .names{border-bottom:0;padding:12px 0 0}
+  .names ul{display:grid;gap:0}
+  .names li{display:block;font-size:1.5rem;letter-spacing:.03em;border-bottom:1px solid var(--gold-ln)}
+  .names li::after{content:none!important}
+  .names a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;min-height:50px;padding:10px 0}
+  .names .cs{display:inline;font:500 .66rem var(--f-m);letter-spacing:.14em;color:var(--dim)}
+  .names a:hover .cs{color:var(--gold)}
+  .h-b.ctas{display:grid}
+}
+
+/* seções */
+.sec{padding-block:56px;border-top:1px solid var(--line)}
+@media (min-width:900px){.sec{padding-block:88px}}
+.sh{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sh::after{content:"";flex:1;height:1px;background:var(--gold-ln)}
+.sec h2{font:800 clamp(1.45rem,5.6vw,2.5rem)/1.1 var(--f-b);text-transform:uppercase;letter-spacing:.01em;color:var(--cream);text-wrap:balance;max-width:26ch}
+.sec h2 em{font-style:normal;color:var(--gold)}
+.lead{font-size:1.04rem;color:var(--muted);max-width:60ch;margin-top:14px}
+.intro{display:grid;gap:4px;margin-bottom:30px}
+.intro .pnote{margin-top:16px}
+
+/* 2 · casos */
+.grp{display:flex;align-items:center;gap:12px;margin:8px 0 0}
+.grp::after{content:"";flex:1;height:1px;background:var(--line)}
+.cases{display:grid}
+.case{display:grid;gap:12px;min-width:0;scroll-margin-top:16px}
+.case>*{min-width:0}
+.case .lbl{grid-area:l;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.case .vf{grid-area:v}
+.case .fi{grid-area:f;display:grid;gap:12px;align-content:start}
+.nm{font:800 clamp(1.55rem,6.4vw,2.6rem)/1.02 var(--f-b);text-transform:uppercase;letter-spacing:.005em;color:var(--cream);overflow-wrap:anywhere;hyphens:auto}
+.nmw{display:grid;gap:4px}
+.sub{font:600 .92rem/1.3 var(--f-b);color:var(--muted)}
+.desc{color:var(--muted);font-size:.95rem}
+.ft{display:grid;border-top:1px solid var(--gold-ln)}
+.ft>div{display:grid;grid-template-columns:minmax(0,9.5rem) minmax(0,1fr);gap:4px 12px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line)}
+.ft dt{font:500 .66rem/1.5 var(--f-m);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.ft dd{font-size:.94rem;color:var(--ink);min-width:0}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:2px}
+.case-h{grid-template-areas:"l" "v" "f";padding-block:26px;border-bottom:1px solid var(--line)}
+.case-h:first-child{padding-top:18px}
+.case-v{grid-template-columns:118px minmax(0,1fr);grid-template-areas:"v l" "v f";column-gap:14px;row-gap:6px;align-items:start;padding-block:18px;border-bottom:1px solid var(--line)}
+.case-v .nm{font-size:1.3rem}
+.case-v .ft>div{grid-template-columns:1fr;gap:2px;padding:7px 0}
+.case-v .lbl .lb{font-size:.62rem;letter-spacing:.12em}
+.case-v .vf .c{width:12px;height:12px;border-width:1.5px}
+.case-v .vf .c1{top:7px;left:7px}.case-v .vf .c2{top:7px;right:7px}.case-v .vf .c3{bottom:7px;left:7px}.case-v .vf .c4{bottom:7px;right:7px}
+.case-v .vf .cap{left:12px;bottom:12px;font-size:.56rem}
+.case-v .acts{margin-top:4px}
+.cases-v{margin-top:6px}
+@media (min-width:600px) and (max-width:899px){.cases-v{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}}
+@media (min-width:900px){
+  .case-h{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"v l" "v f";column-gap:40px;row-gap:14px;align-items:start;padding-block:40px}
+  .case-h .lbl{align-self:end}
+  .case-h .fi{align-self:start}
+  .cases-v{grid-template-columns:repeat(5,minmax(0,1fr));column-gap:18px;margin-top:20px}
+  .case-v{grid-template-columns:minmax(0,1fr);grid-template-areas:"v" "l" "f";border-bottom:0;padding-block:0 8px;row-gap:12px}
+  .case-v .nm{font-size:1.12rem;line-height:1.1}
+  .case-v .sub{font-size:.84rem}
+  .case-v .vf .cap{left:14px;bottom:14px}
+  .case-v .lbl{min-height:1.95rem;align-items:flex-start}
+  .case-v .nmw{min-height:2.65rem;align-content:start}
+}
+.lbl .no{font:500 2.1rem/1 var(--f-m);letter-spacing:0;color:transparent;-webkit-text-stroke:1px var(--gold-ln)}
+.case-v .lbl .no{display:none}
+
+/* 3 · para aprovar */
+.ap{display:grid;gap:36px}
+.ap>*{min-width:0}
+@media (min-width:900px){.ap{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:start}}
+.chk{counter-reset:a;border-top:1px solid var(--gold-ln)}
+.chk li{counter-increment:a;display:grid;grid-template-columns:3.4rem minmax(0,1fr);gap:2px 12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.chk li::before{content:"A." counter(a,decimal-leading-zero);grid-row:span 2;font:500 .74rem/1.9 var(--f-m);letter-spacing:.08em;color:var(--gold)}
+.chk b{font:700 1rem/1.35 var(--f-b);color:var(--cream)}
+.chk span{color:var(--muted);font-size:.93rem}
+.notab{margin-top:18px;display:flex;gap:12px;align-items:flex-start;color:var(--muted);font-size:.95rem}
+.notab::before{content:"";flex:none;width:3px;align-self:stretch;background:var(--gold)}
+.doc{display:grid;gap:12px;justify-items:center}
+.paper{width:min(100%,380px);background:var(--cream);color:#1C1B19;border-radius:2px;padding:22px 20px 18px;box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.05);display:grid;gap:12px;position:relative}
+.paper::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--gold)}
+@media (min-width:900px){.paper{transform:rotate(-1.4deg)}}
+.p-hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px solid #D9D2C3;padding-bottom:10px}
+.p-wm{font:600 1.6rem/1 var(--f-wm);color:#8C7428}
+.p-m{font:500 .56rem/1.4 var(--f-m);letter-spacing:.14em;text-transform:uppercase;color:#6B665C}
+.p-ln{display:block;height:6px;border-radius:3px;background:#DED7C9}
+.w80{width:80%}.w60{width:60%}.w45{width:45%}.w35{width:35%}.w70{width:70%}
+.p-pk{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 10px;border:1px solid #D9D2C3;border-radius:2px}
+.p-pk i{width:12px;height:12px;border-radius:50%;border:1.5px solid #9A9384}
+.p-pk b{font:700 .7rem var(--f-b);letter-spacing:.08em;text-transform:uppercase}
+.p-pk.on{border-color:#1C1B19;box-shadow:inset 0 0 0 1px #1C1B19}
+.p-pk.on i{border-color:#1C1B19;background:radial-gradient(circle,#1C1B19 0 3px,transparent 3.5px)}
+.p-pk em{font:500 .52rem var(--f-m);font-style:normal;letter-spacing:.14em;text-transform:uppercase;background:#1C1B19;color:var(--gold);padding:.25em .5em;border-radius:2px}
+.p-pk .p-ln{width:38px}
+.p-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding-top:2px}
+.p-cols div{display:grid;gap:6px;align-content:start}
+.p-ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;border-top:1px solid #D9D2C3;padding-top:9px}
+.pdfs{display:flex;gap:16px;align-items:flex-end;justify-content:center;margin-top:6px}
+.pdf{display:grid;gap:6px;justify-items:center;font:500 .6rem var(--f-m);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.pdf i{display:block;border:1.5px solid var(--cream);border-radius:1px;position:relative}
+.pdf i::after{content:"PDF";position:absolute;left:4px;bottom:3px;font:500 .48rem var(--f-m);color:var(--gold);letter-spacing:.08em}
+.pdf .pe{width:30px;height:40px}.pdf .de{width:40px;height:30px}
+.doc figcaption{font:400 .72rem/1.5 var(--f-m);color:var(--dim);text-align:center;max-width:34ch}
+
+/* 4 e 5 · condições e dados */
+.regs{display:grid;gap:18px}
+.regs>*{min-width:0}
+@media (min-width:900px){.regs{grid-template-columns:1fr 1fr;gap:24px}}
+.reg{background:var(--surface);border:1px solid var(--line);border-top:2px solid var(--gold);border-radius:2px;padding:20px 18px 18px;display:grid;gap:14px;align-content:start}
+.reg h3{font:700 1rem/1.25 var(--f-b);text-transform:uppercase;letter-spacing:.06em;color:var(--cream)}
+.reg .ft>div{grid-template-columns:minmax(0,6.6rem) minmax(0,1fr)}
+@media (min-width:900px){.reg .ft>div{grid-template-columns:minmax(0,8.5rem) minmax(0,1fr)}}
+.reg .ft dd{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.reg .ft dd.sp{justify-content:space-between}
+.reg .pnote{margin-top:2px}
+
+/* 6 · quem faz */
+.who{display:grid;gap:28px}
+.who>*{min-width:0}
+.who .vf{max-width:300px;cursor:default}
+@media (min-width:900px){.who .vf{max-width:340px}}
+.who .vf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.who .vf:hover,.who .vf:hover .c{border-color:var(--cream)}
+.who .vf:hover{border-color:var(--line)}
+@media (min-width:900px){.who{grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:56px;align-items:center}}
+.wmbig{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 14px;margin:4px 0 6px}
+.wmbig .wm{font-size:clamp(4rem,17vw,7.5rem);line-height:.95}
+.wmbig .wm2{font-size:clamp(.8rem,2.4vw,1.05rem);margin-left:0}
+.bio{border:1px dashed var(--gold-ln);background:var(--gold-soft);padding:14px 16px;border-radius:2px;color:var(--muted);font-size:.95rem;max-width:60ch;display:grid;gap:6px}
+.svc{margin-top:22px;border-top:1px solid var(--gold-ln)}
+.svc li{display:grid;grid-template-columns:2.6rem minmax(0,1fr);gap:2px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.svc li>span:first-child{font:500 .74rem/1.9 var(--f-m);color:var(--gold);grid-row:span 2}
+.svc b{font:700 1rem var(--f-b);color:var(--cream)}
+.svc small{color:var(--muted);font-size:.9rem}
+
+/* 7 · fechamento */
+.end{display:grid;gap:18px}
+.end h2{max-width:22ch}
+.end .meta{font:400 .76rem/1.5 var(--f-m);color:var(--dim);max-width:60ch}
+.sec.fin{background:linear-gradient(180deg,var(--gold-soft),rgba(227,198,99,0) 75%);border-top-color:var(--gold-ln)}
+@media (min-width:900px){.end{grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:56px;align-items:end}.end .sh{grid-column:1/-1}.end .ctas{display:grid}.end .meta{grid-column:2}}
+
+/* rodapé */
+.foot{border-top:1px solid var(--gold-ln);font-size:.88rem;color:var(--muted)}
+.foot .fw{padding-block:22px 32px;display:grid;gap:10px}
+.foot .row{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center}
+.foot a{display:inline-flex;align-items:center;min-height:44px;color:var(--cream)}
+.foot a:hover{color:var(--gold)}
+.foot .small{font:400 .74rem var(--f-m);color:var(--dim)}
+
+/* janela do vídeo inteiro (base) */
+.pfd{padding:0;border:0;margin:0;background:transparent;width:100%;height:100%;max-width:none;max-height:none;color:var(--ink)}
+.pfd::backdrop{background:rgba(5,6,8,.92)}
+.pfd-b{min-height:100%;display:grid;place-items:center;align-content:center;padding:16px}
+.pfd-w{display:grid;gap:10px;justify-items:start;max-width:100%}
+.pfd-top{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%}
+.pfd-top p{font:500 .74rem var(--f-m);letter-spacing:.14em;text-transform:uppercase;margin:0;min-width:0;color:var(--gold)}
+.pfd-x{flex:none;width:44px;height:44px;border:1.5px solid var(--cream);border-radius:2px;background:transparent;color:var(--cream);font-size:1.5rem;line-height:1;cursor:pointer}
+.pfd-x:hover{border-color:var(--gold);color:var(--gold)}
+.pfd-f{background:#000;max-width:100%}
+.pfd-f.h{width:min(1100px,calc(100vw - 32px),calc((100vh - 150px)*16/9));aspect-ratio:16/9}
+.pfd-f.v{height:min(calc(100vh - 150px),calc((100vw - 32px)*16/9));aspect-ratio:9/16}
+.pfd-f iframe{display:block;width:100%;height:100%;border:0}
+.pfd-a{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.vt-fail{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;width:min(560px,calc(100% - 32px));background:var(--soft);color:var(--ink);border:1px solid var(--gold);border-radius:2px;padding:16px;display:grid;gap:10px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.vt-fail .row{display:flex;flex-wrap:wrap;gap:10px}
+.vt-fail .meta{font-size:.85rem;color:var(--muted)}
+a[aria-busy="true"]{cursor:progress;opacity:.75}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.vf.play .rec::before{animation:none}}
+</style>
+<meta property="og:type" content="website"><meta property="og:title" content="Ramom Films · prévia 3 · Marcas e bastidores"><meta property="og:description" content="Abre com as marcas e os bastidores."><meta property="og:url" content="https://gabusallescontato-ai.github.io/ramom-previa/versoes/v3-marcas-e-bastidores/"><meta property="og:image" content="https://gabusallescontato-ai.github.io/ramom-previa/versoes/base/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"></head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="top" id="topo">
+  <div class="wrap bar">
+    <a class="brand" href="#topo" aria-label="Ramom Films, início"><span class="wm">Ramom</span><span class="wm2">Films</span></a>
+    <span class="proto" title="Variação 3 · Marcas e bastidores">Protótipo 3 de 5</span>
+  </div>
+</header>
+
+<main id="conteudo" tabindex="-1">
+  <!-- 1 · Topo: bastidor + nomes em texto + 2 botões -->
+  <section class="wrap hero" aria-labelledby="h1">
+    <p class="lb h-k">Ramom Films · Filmmaker e editor de vídeo</p>
+    <h1 class="h-h" id="h1">Vídeo para <em>marcas e eventos</em>, da captação à edição.</h1>
+    <div class="h-v">
+      <button type="button" class="vf r169" id="hero-vf" data-i="3" aria-label="Assistir ao vídeo inteiro: Cicatricure, making of">
+        <video id="hv" muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true" poster="../base/pf/making-of-cicatricure.webp" data-src="../base/pf/making-of-cicatricure.mp4"></video>
+        <i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="c c4"></i><i class="cross"></i>
+        <span class="o rec">REC</span>
+        <span class="o fmt">Bastidor · 16:9</span>
+        <span class="o cap"><i class="play-i"></i>Caso 03<span class="long"> · Cicatricure, making of</span></span>
+        <span class="o tc" id="tc">00:00:00:00</span>
+      </button>
+    </div>
+    <div class="names h-n">
+      <p class="lb">No portfólio:</p>
+      <ul>
+        <li><a href="#caso-02">Red Bull<span class="cs">Casos 02 e 07</span></a></li>
+        <li><a href="#caso-03">Cicatricure<span class="cs">Caso 03</span></a></li>
+        <li><a href="#caso-01">Venture Hub<span class="cs">Caso 01</span></a></li>
+        <li><a href="#caso-05">Patriani<span class="cs">Caso 05</span></a></li>
+        <li><a href="#caso-06">Aura Beauty<span class="cs">Caso 06</span></a></li>
+      </ul>
+    </div>
+    <div class="ctas h-b">
+      <a class="btn" data-orc href="https://gabusallescontato-ai.github.io/ramom-previa/orcamento/#briefing?t=evento">Pedir orçamento de evento</a>
+      <a class="btn ghost" data-orc href="https://gabusallescontato-ai.github.io/ramom-previa/orcamento/#briefing?t=institucional">Vídeo da empresa ou publicidade</a>
+    </div>
+  </section>
+
+  <!-- 2 · Casos -->
+  <section class="sec" id="casos" aria-labelledby="h-casos">
+    <div class="wrap">
+      <div class="intro">
+        <p class="lb sh">01 · Arquivo de casos</p>
+        <h2 id="h-casos">Nove trabalhos, <em>uma ficha</em> para cada.</h2>
+        <p class="lead">Primeiro os vídeos deitados, de evento e produção. Depois os em pé, feitos para redes. Cada ficha traz o trecho, o tipo, o formato e o papel do Ramom no trabalho. Toque ou clique no vídeo para ver inteiro.</p>
+        <p class="pnote"><b>Nota do protótipo:</b> o papel do Ramom em cada trabalho (captação, edição ou os dois; direto com a marca ou por uma agência) precisa vir dele antes de publicar. Até lá, a ficha mostra o espaço marcado.</p>
+      </div>
+      <p class="lb grp">Deitados · 16:9</p>
+      <div class="cases cases-h" id="cases-h"></div>
+      <p class="lb grp" style="margin-top:40px">Em pé · 9:16</p>
+      <div class="cases cases-v" id="cases-v"></div>
+    </div>
+  </section>
+
+  <!-- 3 · O que você leva para aprovar -->
+  <section class="sec" aria-labelledby="h-ap">
+    <div class="wrap ap">
+      <div>
+        <p class="lb sh">02 · O que você leva para aprovar</p>
+        <h2 id="h-ap">Uma proposta <em>por escrito</em>, para comparar e encaminhar.</h2>
+        <p class="lead">Você faz o pedido no site de orçamento. O Ramom monta a proposta, você abre pelo link, escolhe o pacote e baixa o PDF.</p>
+        <ol class="chk" style="margin-top:26px">
+          <li><b>Pacotes para comparar</b><span>Opções de escopo lado a lado, na mesma página.</span></li>
+          <li><b>Opção recomendada</b><span>Uma delas vem marcada como a indicada para o seu pedido.</span></li>
+          <li><b>Incluso e fora</b><span>O que está incluso e o que fica fora, escrito.</span></li>
+          <li><b>2 rodadas de ajuste</b><span>Previstas na proposta.</span></li>
+          <li><b>Validade de 7 dias</b><span>A data aparece no documento.</span></li>
+          <li><b>PDF em pé ou deitado</b><span>Para anexar ao processo de compra ou mandar à diretoria.</span></li>
+        </ol>
+        <p class="notab">Não há preço de tabela. Cada proposta é montada em pacotes a partir do pedido, e o valor sai nela.</p>
+      </div>
+      <figure class="doc">
+        <div class="paper" aria-hidden="true">
+          <div class="p-hd"><span class="p-wm">Ramom</span><span class="p-m">Proposta</span></div>
+          <span class="p-ln w80"></span><span class="p-ln w45"></span>
+          <div class="p-pk"><i></i><b>Pacote 1</b><span class="p-ln"></span></div>
+          <div class="p-pk on"><i></i><b>Pacote 2</b><em>Recomendado</em></div>
+          <div class="p-pk"><i></i><b>Pacote 3</b><span class="p-ln"></span></div>
+          <div class="p-cols">
+            <div><span class="p-m">Incluso</span><span class="p-ln w80"></span><span class="p-ln w60"></span><span class="p-ln w70"></span></div>
+            <div><span class="p-m">Fica fora</span><span class="p-ln w60"></span><span class="p-ln w45"></span></div>
+          </div>
+          <div class="p-ft"><span class="p-m">2 rodadas de ajuste</span><span class="p-m">Válida por 7 dias</span></div>
+        </div>
+        <div class="pdfs" aria-hidden="true"><span class="pdf"><i class="pe"></i>Em pé</span><span class="pdf"><i class="de"></i>Deitado</span></div>
+        <figcaption>Ilustração. Pacotes, itens e valores saem do seu pedido.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 4 e 5 · Condições e dados da empresa -->
+  <section class="sec" aria-labelledby="h-reg">
+    <div class="wrap">
+      <div class="intro">
+        <p class="lb sh">03 · Para cadastrar o fornecedor</p>
+        <h2 id="h-reg">O que o seu <em>financeiro</em> vai pedir.</h2>
+      </div>
+      <div class="regs">
+        <article class="reg">
+          <p class="lb">Ficha 03.A</p>
+          <h3>Condições de pagamento</h3>
+          <dl class="ft">
+            <div><dt>Sinal</dt><dd class="sp">50% + 50% <span class="pend">A confirmar</span></dd></div>
+            <div><dt>PIX</dt><dd class="sp">Aceita <span class="pend">A confirmar</span></dd></div>
+            <div><dt>Cartão</dt><dd class="sp">Aceita <span class="pend">A confirmar</span></dd></div>
+            <div><dt>Nota fiscal</dt><dd class="sp">Emite <span class="pend">A confirmar</span></dd></div>
+          </dl>
+          <p class="pnote"><b>Nota do protótipo:</b> estas condições só vão ao ar depois que o Ramom disser que pode divulgar.</p>
+        </article>
+        <article class="reg">
+          <p class="lb">Ficha 03.B</p>
+          <h3>Dados da empresa</h3>
+          <dl class="ft">
+            <div><dt>Razão social</dt><dd data-r="razao"><span class="dado">[dado do Ramom]</span></dd></div>
+            <div><dt>CNPJ ou MEI</dt><dd data-r="cnpj"><span class="dado">[dado do Ramom]</span></dd></div>
+            <div><dt>E-mail</dt><dd data-r="email"><span class="dado">[dado do Ramom]</span></dd></div>
+            <div><dt>Cidade</dt><dd data-r="cidade">Manaus <span class="dado">[confirmar]</span></dd></div>
+          </dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · Quem faz -->
+  <section class="sec" aria-labelledby="h-who">
+    <div class="wrap">
+    <p class="lb sh" id="h-who">04 · Quem faz</p>
+    <div class="who">
+      <div class="vf r45" role="img" aria-label="Foto do Ramom">
+        <img src="../base/img/ramom.webp" loading="lazy" decoding="async" width="640" height="800" alt="">
+        <i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="c c4"></i>
+        <span class="o rec">REC</span><span class="o tc">00:00:18:11</span>
+      </div>
+      <div>
+        <p class="wmbig"><span class="wm">Ramom</span><span class="wm2">Films</span></p>
+        <p class="lb mu" style="margin-bottom:16px">Filmmaker e editor de vídeo</p>
+        <div class="bio"><span class="dado" style="justify-self:start">[dado do Ramom]</span><span>Duas ou três frases, em primeira pessoa, sobre como ele trabalha com empresas: quem vai ao set, o que entrega e como combina cada etapa.</span></div>
+        <ul class="svc">
+          <li><span>01</span><b>Redes sociais e YouTube</b><small>Reels, cortes e vídeos para o canal.</small></li>
+          <li><span>02</span><b>Cursos e videoaulas</b><small>Gravação e edição de aulas.</small></li>
+          <li><span>03</span><b>Cobertura de evento</b><small>Corporativo, aniversário, feira e networking.</small></li>
+        </ul>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- 7 · Fechamento -->
+  <section class="sec fin" id="pedir" aria-labelledby="h-end">
+    <div class="wrap end">
+      <p class="lb sh">05 · Pedido</p>
+      <h2 id="h-end">Conte o que precisa. A proposta <em>volta por escrito</em>.</h2>
+      <div class="ctas">
+        <a class="btn" data-orc href="https://gabusallescontato-ai.github.io/ramom-previa/orcamento/#briefing?t=evento">Pedir orçamento de evento</a>
+        <a class="btn ghost" data-orc href="https://gabusallescontato-ai.github.io/ramom-previa/orcamento/#briefing?t=institucional">Vídeo da empresa ou publicidade</a>
+      </div>
+      <p class="meta">Os dois botões abrem o pedido completo no site de orçamento, já com o tipo marcado.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap fw">
+  <div class="row"><span><span class="wm" style="font-size:1.5rem">Ramom</span><span class="wm2">Films</span></span><span>Filmmaker e editor de vídeo · Manaus <span class="dado">[confirmar]</span></span></div>
+  <div class="row">
+    <a data-orc href="https://gabusallescontato-ai.github.io/ramom-previa/orcamento/#briefing?t=redes">Precisa de Reels para o perfil?</a>
+    <span id="whats">WhatsApp <span class="dado">[dado do Ramom]</span></span>
+    <a data-orc href="https://gabusallescontato-ai.github.io/ramom-previa/orcamento/#orcamento">Já tem um código? Abrir minha proposta</a>
+  </div>
+  <p class="small">Marcas citadas pelo nome do trabalho, sem logotipo.</p>
+</div></footer>
+
+<script>
+(()=>{'use strict';
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* DADOS DO RAMOM (mesmo bloco da base): vazio = fica o espaço marcado [dado do Ramom] */
+const RAMOM={whats:'',cidade:'',frase:'',insta:'',email:'',cnpj:'',razao:'',sinal:''};
+const ORC='https://gabusallescontato-ai.github.io/ramom-previa/orcamento/';
+/* mesmo formato da pedir() da base: #briefing?t=<tipo>&ref=<trabalho> */
+const pedir=(t,ref)=>ORC+'#briefing'+(t?'?t='+encodeURIComponent(t)+(ref?'&ref='+encodeURIComponent(ref):''):'');
+/* Portfólio real (copiado da base): título, tipo, arquivo do trecho, ID no Drive, formato (h/v), tipo do pedido, descrição */
+const PF=[['Venture Hub','Evento corporativo','venture-hub','1cNyeMzTBZ1a-CYIvp99Q3QwOYl_-KdVJ','h','evento',''],
+  ['Red Bull · Ativação universitária','Ação de marca','redbull-juca','1M3kctWkmVi8EL3D8fFCJkalAz-AsWwR-','h','evento',''],
+  ['Curso TikTok Live','Curso e videoaula','curso-tiktok-live','1Gwx1aZan3_sjFo-XIhp7UwURIZEVoC33','h','cursos',''],
+  ['Cicatricure · Making of','Publicidade','making-of-cicatricure','1E44XcBTie1fw50L4ky8iUTvdh347eB7p','h','institucional',''],
+  ['Patriani · Maquete','Reels imobiliário','patriani','1mlbfg9QjwELK7KR1lGJCuaESOS0oGn8S','v','redes',''],
+  ['Aura Beauty','Reels de marca','aura-beauty','1DeAOPWuGoKpRYol6rWoUeMYNnb-bJunu','v','redes',''],
+  ['Plano-sequência','Reels gravado sem cortes','plano-sequencia','1ndUyXLVcce60gqiQ4dxrFPdFHMUtKBfH','v','redes',''],
+  ['Ponta Negra de drone','Drone e tratamento de cor','drone-color','1Oi4oTdMuiVkd0lamDE2AwmF-8YiHc5od','v','redes',''],
+  ['Red Bull · GIF','Conteúdo para redes','redbull-gif','18JF-PQC_ZeNZnQE1KeZ_fRgSj_e2XmLD','v','redes','']];
+/* ordem do dossiê: deitados (evento e produção) antes dos em pé */
+const ORDEM=['venture-hub','redbull-juca','making-of-cicatricure','curso-tiktok-live','patriani','aura-beauty','redbull-gif','drone-color','plano-sequencia'];
+const TIPO={'making-of-cicatricure':'Making of de publicidade'};
+const DADO='<span class="dado">[dado do Ramom]</span>';
+const corners='<i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="c c4"></i>';
+function ficha(id,n){const i=PF.findIndex(d=>d[2]===id),d=PF[i],h=d[4]==='h',[nm,sub]=d[0].split(' · '),no=String(n).padStart(2,'0'),tipo=TIPO[id]||d[1];
+  return'<article class="case case-'+d[4]+'" id="caso-'+no+'">'+
+    '<div class="lbl"><p class="lb">Caso '+no+' · '+esc(tipo)+'</p><span class="no" aria-hidden="true">'+no+'</span></div>'+
+    '<button type="button" class="vf '+(h?'r169':'r916')+'" data-i="'+i+'" aria-label="Assistir ao vídeo inteiro: '+esc(d[0])+'">'+
+      '<video muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true" data-poster="../base/pf/'+d[2]+'.webp" data-src="../base/pf/'+d[2]+'.mp4"></video>'+
+      corners+'<span class="o cap'+(h?' up':'')+'"><i class="play-i"></i>'+(h?'Ver inteiro':'Ver')+'</span></button>'+
+    '<div class="fi"><div class="nmw"><h3 class="nm">'+esc(nm)+'</h3>'+(sub?'<p class="sub">'+esc(sub)+'</p>':'')+'</div>'+(d[6]?'<p class="desc">'+esc(d[6])+'</p>':'')+
+      '<dl class="ft"><div><dt>Formato</dt><dd>'+(h?'Deitado · 16:9':'Em pé · 9:16')+'</dd></div><div><dt>Papel do Ramom</dt><dd>'+DADO+'</dd></div></dl>'+
+      '<div class="acts"><a class="btn sm line" data-orc href="'+esc(pedir(d[5],d[2]))+'">Pedir um assim <span class="ar" aria-hidden="true">→</span></a>'+
+      (h?'<button type="button" class="lnk" data-i="'+i+'"><i class="tri" aria-hidden="true"></i>Assistir inteiro</button>':'')+'</div></div></article>'}
+$('#cases-h').innerHTML=ORDEM.slice(0,4).map((id,k)=>ficha(id,k+1)).join('');
+$('#cases-v').innerHTML=ORDEM.slice(4).map((id,k)=>ficha(id,k+5)).join('');
+/* dados reais substituem o espaço marcado quando o Ramom mandar */
+document.querySelectorAll('[data-r]').forEach(el=>{const v=RAMOM[el.dataset.r];if(v)el.textContent=v});
+if(RAMOM.whats){$('#whats').innerHTML='<a href="https://wa.me/'+esc(RAMOM.whats.replace(/\D/g,''))+'" target="_blank" rel="noopener">WhatsApp</a>'}
+
+/* trechos: sem som, só tocam quando aparecem na tela; quem pede menos movimento vê só a imagem parada */
+let still=false;try{still=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+let PFO=null;
+function watch(){const vs=[...document.querySelectorAll('video[data-src]')];
+  vs.forEach(v=>{v.muted=true;v.addEventListener('error',()=>v.closest('.vf').classList.add('off'));
+    v.addEventListener('playing',()=>v.closest('.vf').classList.add('play'));v.addEventListener('pause',()=>v.closest('.vf').classList.remove('play'))});
+  const poster=v=>{if(!v.getAttribute('poster'))v.poster=v.dataset.poster};
+  if(!('IntersectionObserver' in window))return vs.forEach(poster);
+  const PP=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){poster(e.target);PP.unobserve(e.target)}}),{rootMargin:'500px 0px'});vs.forEach(v=>PP.observe(v));
+  if(still)return;
+  PFO=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.getAttribute('src'))v.src=v.dataset.src;const p=v.play();if(p&&p.catch)p.catch(()=>{})}else if(!v.paused)v.pause()}),{threshold:.35});
+  vs.forEach(v=>PFO.observe(v))}
+watch();
+/* timecode do visor do topo acompanha o trecho */
+const hv=$('#hv'),tc=$('#tc'),p2=n=>String(n).padStart(2,'0');let raf=0;
+const tick=()=>{const t=hv.currentTime||0;tc.textContent='00:'+p2(Math.floor(t/60)%60)+':'+p2(Math.floor(t)%60)+':'+p2(Math.floor((t%1)*25));raf=requestAnimationFrame(tick)};
+hv.addEventListener('playing',()=>{cancelAnimationFrame(raf);tick()});hv.addEventListener('pause',()=>cancelAnimationFrame(raf));
+
+/* janela com o vídeo inteiro: player do Google Drive (pasta pública) */
+function pfOpen(i){const d=PF[+i];if(!d)return;let dg=$('#pfd');
+  if(!dg){dg=document.createElement('dialog');dg.id='pfd';dg.className='pfd';dg.setAttribute('aria-labelledby','pfd-t');
+    dg.innerHTML='<div class="pfd-b"><div class="pfd-w"><div class="pfd-top"><p id="pfd-t"></p><button type="button" class="pfd-x" aria-label="Fechar o vídeo">×</button></div><div class="pfd-f"><iframe allow="autoplay; fullscreen" allowfullscreen title="Vídeo do portfólio"></iframe></div><div class="pfd-a"><a class="btn sm pfd-ask" data-orc>Pedir um assim</a><a class="btn sm ghost pfd-dr" target="_blank" rel="noopener">Não carregou? Abrir no Google Drive</a></div></div></div>';
+    document.body.appendChild(dg);
+    dg.addEventListener('click',e=>{if(e.target.closest('.pfd-x')||!e.target.closest('.pfd-w'))dg.close()});
+    dg.addEventListener('close',()=>{$('iframe',dg).src='about:blank';if(PFO)document.querySelectorAll('video[data-src]').forEach(v=>{if(v.dataset.was)v.play().catch(()=>{})});const b=document.querySelector('[data-i="'+dg.dataset.i+'"]');if(b)b.focus()})}
+  document.querySelectorAll('video[data-src]').forEach(v=>{v.dataset.was=v.paused?'':'1';v.pause()});
+  dg.dataset.i=i;$('#pfd-t',dg).textContent=d[0]+' · '+d[1];$('.pfd-f',dg).className='pfd-f '+d[4];$('.pfd-dr',dg).href='https://drive.google.com/file/d/'+d[3]+'/view';
+  $('.pfd-ask',dg).href=pedir(d[5],d[2]);
+  $('iframe',dg).src='https://drive.google.com/file/d/'+d[3]+'/preview';
+  if(dg.showModal){if(!dg.open)dg.showModal()}else dg.setAttribute('open','');$('.pfd-x',dg).focus()}
+
+/* antes de sair para o site de orçamento, confere se ele responde (base); lento segue depois de 6 s */
+function fail(href){let b=$('#vt-fail');if(b)b.remove();const off=navigator.onLine===false;
+  b=document.createElement('div');b.id='vt-fail';b.className='vt-fail';b.setAttribute('role','alert');
+  b.innerHTML='<p><b>'+(off?'Parece que você está sem internet.':'A página do pedido não abriu agora.')+'</b> '+(off?'Confira a conexão e tente de novo.':'Pode ser a internet ou o site fora do ar por um instante. Tente de novo em alguns segundos.')+'</p><div class="row"><button type="button" class="btn sm" data-retry>Tentar de novo</button><button type="button" class="btn sm ghost" data-close>Continuar vendo os casos</button></div>';
+  document.body.appendChild(b);
+  b.querySelector('[data-retry]').addEventListener('click',()=>{b.remove();go(href)});
+  b.querySelector('[data-close]').addEventListener('click',()=>b.remove());
+  b.querySelector('[data-retry]').focus()}
+let GOING=false;
+async function go(href,a){if(GOING)return;GOING=true;if(a)a.setAttribute('aria-busy','true');let ok=null;
+  const ctl=typeof AbortController==='function'?new AbortController():null,tm=setTimeout(()=>{if(ctl)ctl.abort()},6000);
+  try{await fetch(ORC,{method:'HEAD',mode:'no-cors',cache:'no-store',signal:ctl&&ctl.signal});ok=true}catch(e){ok=ctl&&ctl.signal.aborted?null:false}
+  clearTimeout(tm);GOING=false;if(a)a.removeAttribute('aria-busy');
+  if(ok===false)return fail(href);
+  location.href=href}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-i]');if(c&&!c.closest('.pfd'))return pfOpen(c.dataset.i);
+  const a=e.target.closest('a[data-orc]');if(!a||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();const dg=$('#pfd');if(dg&&dg.open&&dg.contains(a))dg.close();go(a.href,a)});
+})();
+</script>
+</body>
+</html>

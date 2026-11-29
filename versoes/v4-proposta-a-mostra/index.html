@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="description" content="Ramom Films não tem tabela de preço: cada vídeo vira uma proposta sob medida. Veja como funciona o pedido, o que vem na proposta e para quem é.">
+<meta name="theme-color" content="#F4F0E9">
+<title>Ramom Films · Proposta sob medida</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23F4F0E9'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23786326'/%3E%3Cpath d='M13.5 11.5v9l7-4.5z' fill='%23F4F0E9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Variação 4 · "Proposta à mostra". Única das 5 com outra direção: a mesma paleta invertida (página-documento, como uma proposta em papel).
+   Creme #F4F0E9 + texto #14171A; dourado escuro #786326 para links e números (contraste 5,1:1 sobre o creme);
+   #E3C663 só nas faixas escuras. Clara de propósito: não inverte no modo escuro do aparelho. */
+:root{
+  --paper:#F4F0E9;--paper2:#ECE6DA;--sheet:#FBF9F5;--ink:#14171A;--ink2:#2B2F34;--muted:#4C5157;--line:#D9D1C3;--line2:#BDB29F;
+  --gold:#E3C663;--golddk:#786326;--night:#14171A;--night2:#1C2025;--nightln:#30353C;--nightink:#F4F0E9;--nightmut:#BDB6A9;
+  --f-s:"Cormorant Garamond",Georgia,"Times New Roman",serif;--f-b:Montserrat,"Segoe UI",system-ui,sans-serif;--f-m:"IBM Plex Mono",Consolas,monospace;
+  color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--f-b);overflow-x:hidden}
+img{max-width:100%;display:block}
+p,h1,h2,h3,ol,ul,dl,dd,figure{margin:0}
+ol,ul{padding:0;list-style:none}
+a{color:inherit}
+[hidden]{display:none!important}
+.wrap{width:100%;max-width:1120px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.skip{position:absolute;left:-9999px;top:8px;z-index:30;background:var(--ink);color:var(--paper);padding:.7rem 1rem;font-weight:700;text-decoration:none}
+.skip:focus{left:16px}
+:focus-visible{outline:3px solid var(--golddk);outline-offset:3px}
+.noite :focus-visible{outline-color:var(--gold)}
+.ic{width:1.15em;height:1.15em;flex:none}
+
+/* ===== topo ===== */
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-top:18px;padding-bottom:6px}
+.brand{text-decoration:none;display:grid;gap:2px;min-height:44px}
+.wm{font:600 2.05rem/1 var(--f-s);letter-spacing:.005em;color:var(--ink)}
+.tg{font:500 .7rem/1.3 var(--f-b);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.proto{font:500 .64rem/1 var(--f-m);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--line2);padding:.4rem .55rem;border-radius:2px;white-space:nowrap;margin-top:4px}
+
+/* ===== tipografia ===== */
+.cena{display:flex;align-items:center;gap:12px;font:500 .7rem/1.2 var(--f-m);letter-spacing:.16em;text-transform:uppercase;color:var(--golddk);margin-bottom:18px}
+.cena b{font-weight:500;color:var(--ink)}
+.cena::after{content:"";flex:1;height:1px;background:var(--line2)}
+.noite .cena{color:var(--gold)}.noite .cena b{color:var(--nightink)}.noite .cena::after{background:var(--nightln)}
+h1,h2{font-family:var(--f-s);font-weight:600;text-wrap:balance;letter-spacing:-.005em}
+h1{font-size:clamp(2.45rem,9.4vw,4.6rem);line-height:.98}
+h1 em{display:block;font-style:italic;font-weight:500;color:var(--golddk)}
+h2{font-size:clamp(2rem,7vw,3.1rem);line-height:1.02}
+h2 em{font-style:italic;font-weight:500;color:var(--golddk)}
+.noite h2 em{color:var(--gold)}
+.lead{font-size:1.02rem;color:var(--muted);max-width:58ch}
+.noite .lead{color:var(--nightmut)}
+.eyebrow{font:600 .74rem/1.3 var(--f-b);letter-spacing:.16em;text-transform:uppercase;color:var(--golddk);margin-bottom:14px}
+.ex{display:inline-block;font:600 .6rem/1 var(--f-b);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);border:1px dashed currentColor;padding:.32rem .45rem;border-radius:2px;vertical-align:middle;white-space:nowrap}
+.noite .ex{color:var(--nightmut)}
+/* espaço reservado para resposta do Ramom */
+.ph{display:inline-block;font:500 .76rem/1.35 var(--f-m);color:var(--golddk);background:repeating-linear-gradient(-45deg,rgba(120,99,38,.1) 0 6px,transparent 6px 12px);border:1px dashed var(--golddk);padding:.12rem .45rem;border-radius:2px;white-space:nowrap}
+.noite .ph{color:var(--gold);border-color:var(--gold);background:repeating-linear-gradient(-45deg,rgba(227,198,99,.12) 0 6px,transparent 6px 12px)}
+
+/* ===== botões ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:54px;padding:.85rem 1.5rem;background:var(--ink);color:var(--paper);border:1.5px solid var(--ink);border-radius:2px;font:600 1.02rem/1.2 var(--f-b);letter-spacing:.01em;text-decoration:none;cursor:pointer;text-align:center;transition:background .15s,border-color .15s,color .15s}
+.btn:hover{background:var(--golddk);border-color:var(--golddk)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.btn.gold:hover{background:var(--paper);border-color:var(--paper)}
+.btn.line{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.line:hover{background:var(--ink);color:var(--paper)}
+.btn.sm{min-height:44px;padding:.55rem .9rem;font-size:.9rem}
+a[aria-busy="true"]{cursor:progress;opacity:.7}
+.lnk{display:inline-flex;align-items:center;gap:.4em;min-height:44px;background:none;border:0;padding:0;font:600 .92rem var(--f-b);color:var(--golddk);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
+.lnk:hover{color:var(--ink)}
+.noite .lnk{color:var(--gold)}.noite .lnk:hover{color:var(--nightink)}
+/* atalhos por tipo: uma linha de 5, como a linha de uma tabela */
+.tipos-l{font:500 .78rem/1.3 var(--f-b);color:var(--muted);margin:22px 0 8px}
+.tipos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1.5px solid var(--ink);border-radius:2px;max-width:560px}
+.tipos a{display:grid;place-items:center;min-height:48px;padding:.3rem .2rem;font:600 .84rem/1.15 var(--f-b);text-decoration:none;color:var(--ink);text-align:center;border-left:1px solid var(--line2)}
+.tipos a:first-child{border-left:0}
+.tipos a:hover{background:var(--ink);color:var(--paper)}
+.noite .tipos{border-color:var(--nightln)}
+.noite .tipos a{color:var(--nightink);border-color:var(--nightln)}
+.noite .tipos a:hover{background:var(--nightink);color:var(--ink)}
+.noite .tipos-l{color:var(--nightmut)}
+
+/* ===== primeira tela ===== */
+.hero{display:grid;gap:40px;padding-top:26px;padding-bottom:64px}
+.hero>*{min-width:0}
+.hero .lead{margin-top:18px}
+.hero .go{margin-top:26px;display:grid;gap:8px;justify-items:start}
+.hero .go .btn{width:100%;max-width:560px}
+.hero .go small{font:400 .82rem/1.4 var(--f-b);color:var(--muted)}
+/* mídia: a capa de uma proposta num celular, com uma página de investimento (valores cobertos) atrás */
+.hm{position:relative;width:min(100%,360px);margin-inline:auto;aspect-ratio:36/43}
+.pg.hm-sheet{position:absolute;right:0;top:9%;width:47%;transform:rotate(5deg);box-shadow:0 18px 40px -18px rgba(20,23,26,.5);border-radius:3px}
+.phone{position:absolute;left:2%;top:0;width:60%;background:#0A0B0E;border-radius:30px;padding:9px;box-shadow:0 34px 60px -24px rgba(20,23,26,.55),inset 0 0 0 1.5px #2C3036}
+.phone-s{border-radius:22px;overflow:hidden;background:#0C0D12}
+.phone-n{height:22px;display:grid;place-items:center}
+.phone-n i{width:34%;height:7px;border-radius:6px;background:#000}
+.phone .pg{border-radius:0}
+.hm-tag{position:absolute;left:-2px;bottom:12%;z-index:2;background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);font:500 .64rem/1 var(--f-m);letter-spacing:.14em;text-transform:uppercase;padding:.45rem .6rem;transform:rotate(-4deg);box-shadow:3px 3px 0 var(--ink)}
+.hm-cap{font:400 .78rem/1.45 var(--f-b);color:var(--muted);text-align:center;max-width:300px;margin:14px auto 0}
+
+/* ===== mini página da proposta (desenhada em HTML; escala com a largura) ===== */
+.pg{container-type:inline-size;position:relative;aspect-ratio:9/16;background:#0C0D12;color:#F2F3F5;overflow:hidden;border-radius:3px;font-family:var(--f-b)}
+.pg-i{position:absolute;inset:0;display:flex;flex-direction:column;padding:7.5cqw 7.5cqw 6cqw;font-size:3.35cqw;line-height:1.38}
+.pg-h,.pg-f{display:flex;justify-content:space-between;align-items:center;gap:1em;font-size:.58em;letter-spacing:.1em;text-transform:uppercase;color:#98A1A6;white-space:nowrap}
+.pg-h{border-bottom:1px solid #2A2E39;padding-bottom:.9em;margin-bottom:1.8em}
+.pg-f{margin-top:auto;border-top:1px solid #2A2E39;padding-top:.9em}
+.pg-st{position:absolute;top:2.2cqw;right:2.2cqw;z-index:2;font:600 2.6cqw/1 var(--f-b);letter-spacing:.2em;text-transform:uppercase;color:#0C0D12;background:#F4F0E9;padding:1.2cqw 1.8cqw;border-radius:1px}
+.pg-c{font-size:.56em;letter-spacing:.24em;text-transform:uppercase;color:#B3B8C2}
+.pg-t{font:800 1.5em/1.1 var(--f-b);text-transform:uppercase;letter-spacing:.01em;color:#fff;margin:.2em 0 .7em}
+.pg-t::after{content:"";display:block;width:2.4em;height:.13em;background:#E3C663;margin-top:.25em}
+.ln{display:block;height:.5em;border-radius:1px;background:#2A2E39;margin:.55em 0}
+.tj{display:inline-block;vertical-align:-.12em;height:1em;width:4.4em;border-radius:1px;background:repeating-linear-gradient(-45deg,#454B57 0 .2em,#2C3039 .2em .4em)}
+.pg-row{display:grid;grid-template-columns:38% 1fr;gap:.8em;align-items:start;border-top:1px solid #2A2E39;padding:.75em 0}
+.pg-row>span:first-child{font-size:.56em;letter-spacing:.14em;text-transform:uppercase;color:#98A1A6;padding-top:.35em}
+.pg-row>span:last-child{font-size:.84em}
+.pg-row .ln{margin:.35em 0}
+/* capa */
+.pg-wm{display:flex;align-items:baseline;gap:.5em;margin-top:.5em}
+.pg-wm b{font:600 3.6em/1 var(--f-s);color:#E3C663}
+.pg-wm small{font-size:.5em;letter-spacing:.42em;color:#F2F3F5}
+.pg-k{font-size:.58em;letter-spacing:.2em;text-transform:uppercase;color:#F2F3F5;margin-top:2.6em}
+.pg-big{font:800 2.15em/1.06 var(--f-b);text-transform:uppercase;color:#fff;margin-top:.45em}
+.pg-sub{color:#98A1A6;margin-top:.7em}
+.pg-gh{position:absolute;left:4cqw;top:52%;font:800 15cqw/1 var(--f-b);color:transparent;-webkit-text-stroke:1px #22252E;letter-spacing:.02em;white-space:nowrap;pointer-events:none}
+.pg-tab{display:grid;grid-template-columns:1fr 1fr;border:1px solid #2A2E39;margin-top:auto;margin-bottom:1.6em}
+.pg-tab>div{padding:.6em .8em;border-top:1px solid #2A2E39;display:grid;gap:.3em}
+.pg-tab>div:nth-child(-n+2){border-top:0}
+.pg-tab>div:nth-child(even){border-left:1px solid #2A2E39}
+.pg-tab+.pg-f{margin-top:0}
+.pg-tab span{font-size:.52em;letter-spacing:.16em;text-transform:uppercase;color:#98A1A6}
+.pg-tab b{font-size:1.05em;font-weight:700}
+.pg-tab .tj{width:5em;height:.85em}
+/* quem faz / portfólio dentro da proposta */
+.pg-who{display:grid;grid-template-columns:40% 1fr;gap:.9em;align-items:start}
+.pg-who img{width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid #2A2E39}
+.pg-th{display:grid;grid-template-columns:repeat(3,1fr);gap:.55em}
+.pg-th img{width:100%;aspect-ratio:1;object-fit:cover}
+.pg-th small{display:block;font-size:.5em;letter-spacing:.06em;text-transform:uppercase;font-weight:700;margin-top:.4em;line-height:1.2}
+.pg-th small i{display:block;font-style:normal;color:#E3C663}
+/* pacotes */
+.pk{border:1px solid #2A2E39;background:#15171E;padding:.9em 1em;display:grid;gap:.35em;margin-bottom:.9em}
+.pk.rec{border:1.5px solid #E3C663}
+.pk-h{display:flex;justify-content:space-between;align-items:flex-end;gap:.6em}
+.pk-h small{display:block;font-size:.5em;letter-spacing:.2em;text-transform:uppercase;color:#98A1A6}
+.pk.rec .pk-h small{color:#E3C663}
+.pk-h b{font:800 1.2em/1.1 var(--f-b);text-transform:uppercase}
+.pk-h span{font:800 1.05em/1 var(--f-b);white-space:nowrap}
+.pk-h .tj{width:3.6em}
+.pk p{font-size:.72em;color:#98A1A6}
+.pk ul{display:grid;gap:.25em;margin-top:.2em}
+.pk li{display:flex;gap:.6em;align-items:baseline;font-size:.8em;font-weight:600}
+.pk li::before{content:"";width:.5em;height:.5em;background:#E3C663;flex:none;transform:translateY(-.05em)}
+.pg-ad{display:grid;gap:.1em;border-top:1px solid #2A2E39;padding-top:.7em}
+.pg-ad>p{font-size:.56em;letter-spacing:.2em;text-transform:uppercase;color:#98A1A6;margin-bottom:.4em}
+.pg-ad div{display:flex;align-items:center;gap:.6em;font-size:.8em;font-weight:600;padding:.25em 0}
+.pg-ad div::before{content:"";width:.8em;height:.8em;border:1px solid #B3B8C2;flex:none}
+.pg-ad div span{margin-left:auto;font-weight:800;white-space:nowrap}
+.pg-ad .tj{width:2.6em}
+.pg-gold{background:#E3C663;color:#0C0D12;padding:.9em 1em;margin-bottom:1.6em;display:grid;gap:.3em}
+.pg-gold small{font-size:.52em;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+.pg-gold b{font:800 1.55em/1 var(--f-b)}
+.pg-gold .tj{background:repeating-linear-gradient(-45deg,#0C0D12 0 .2em,#3A3523 .2em .4em);width:4.2em}
+.pg-gold .ln{background:rgba(12,13,18,.25);margin:.2em 0 0;width:80%}
+.pg-out{display:grid;gap:.2em;margin-top:.6em}
+.pg-out>p{font-size:.56em;letter-spacing:.2em;text-transform:uppercase;color:#98A1A6}
+.pg-out .ln{margin:.3em 0}
+.pg-pass{display:grid;gap:1.05em}
+.pg-pass li{display:grid;grid-template-columns:1.2em 1fr;gap:.2em .7em}
+.pg-pass b{font:600 1.45em/1 var(--f-s);color:#E3C663;grid-row:span 2}
+.pg-pass strong{font-size:.92em}
+.pg-pass .ln{margin:.25em 0 0}
+
+/* ===== seções ===== */
+.sec{padding-block:64px}
+.sec+.sec{border-top:1px solid var(--line)}
+.sec-h{display:grid;gap:14px;margin-bottom:30px;max-width:760px}
+.noite{background:var(--night);color:var(--nightink)}
+
+/* cena 01: para quem é */
+.fit{display:grid;gap:16px}
+.fit>div{background:var(--sheet);border:1px solid var(--line);border-top:3px solid var(--golddk);padding:22px 20px 20px;border-radius:2px;min-width:0}
+.fit>div.nao{border-top-color:var(--ink2);background:transparent}
+.fit h3{font:600 1.65rem/1.1 var(--f-s);margin-bottom:14px}
+.fit ul{display:grid;gap:12px}
+.fit li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start}
+.mk{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--golddk);color:var(--paper)}
+.nao .mk{background:transparent;color:var(--ink2);border:1.5px solid var(--ink2)}
+.mk svg{width:15px;height:15px}
+.fit-n{margin-top:18px;font-size:.95rem;color:var(--muted);max-width:62ch}
+.fit-n b{color:var(--ink)}
+
+/* cena 02: os 3 passos */
+.passos{display:grid;gap:0;counter-reset:p}
+.passo{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 14px;padding-bottom:34px}
+.passo:last-child{padding-bottom:0}
+.passo::before{content:"";position:absolute;left:25px;top:62px;bottom:6px;width:1px;background:var(--line2)}
+.passo:last-child::before{display:none}
+.passo-n{font:600 3.6rem/1 var(--f-s);color:var(--golddk);text-align:center}
+.passo-b{min-width:0;padding-top:8px}
+.passo h3{font:600 1.85rem/1.05 var(--f-s)}
+.passo-l{font-weight:600;margin-top:8px}
+.det{display:grid;margin-top:14px;border-top:1px solid var(--line)}
+.det>li{padding:11px 0;border-bottom:1px solid var(--line);font-size:.95rem;color:var(--muted)}
+.det>li b{color:var(--ink);font-weight:600}
+.ck{display:grid;gap:9px;margin-top:12px}
+.ck li{display:grid;grid-template-columns:20px 1fr;gap:10px;align-items:start;font-size:.95rem}
+.ck svg{width:18px;height:18px;color:var(--golddk);margin-top:3px}
+.etapas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:14px}
+.etapas li{border-top:2px solid var(--ink);padding-top:7px;font:600 .8rem/1.2 var(--f-b);min-width:0}
+.etapas li span{display:block;font:500 .66rem/1 var(--f-m);letter-spacing:.1em;color:var(--golddk);margin-bottom:5px}
+.pend{margin-top:14px;font-size:.92rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+
+/* cena 03: a proposta em miniatura (faixa escura) */
+.ex-wrap{max-width:1240px}
+.pgs-v{position:relative}
+.pgs{display:grid;grid-auto-flow:column;grid-auto-columns:min(74%,290px);gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin;scrollbar-color:var(--nightln) transparent}
+.pgs>figure{scroll-snap-align:start;display:grid;gap:10px;align-content:start;min-width:0}
+.pgs figcaption{font:400 .84rem/1.45 var(--f-b);color:var(--nightmut)}
+.pgs figcaption b{display:block;font:500 .68rem/1.2 var(--f-m);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
+.pg-shadow{box-shadow:0 0 0 1px #2A2E39,0 24px 44px -22px rgba(0,0,0,.8)}
+.swipe{font:500 .7rem/1 var(--f-m);letter-spacing:.12em;text-transform:uppercase;color:var(--nightmut);margin:4px 0 12px;display:flex;align-items:center;gap:8px}
+.ex-foot{display:grid;gap:18px;margin-top:26px;max-width:760px}
+.ex-foot p{color:var(--nightmut);font-size:.95rem}
+.ex-foot p b{color:var(--nightink);font-weight:600}
+
+/* cena 04: faixa de trabalhos */
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.arr{display:none;gap:8px}
+.arr button{width:46px;height:46px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:2px;display:grid;place-items:center;cursor:pointer}
+.arr button:hover{background:var(--ink);color:var(--paper)}
+.noite .arr button{border-color:var(--nightln);color:var(--nightink)}
+.noite .arr button:hover{background:var(--nightink);color:var(--ink)}
+.tira{display:grid;grid-auto-flow:column;grid-auto-columns:min(64%,236px);gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.tb{scroll-snap-align:start;display:grid;align-content:start;gap:10px;min-width:0}
+.tb-m{position:relative;display:block;width:100%;aspect-ratio:4/5;padding:0;border:0;border-radius:2px;overflow:hidden;background:var(--ink);cursor:pointer;color:var(--paper)}
+.tb-m img,.tb-m video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tb-m video{opacity:0;transition:opacity .25s}
+.tb-m.vis video{opacity:1}
+.tb-m::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,11,14,.62) 0%,rgba(10,11,14,0) 42%);pointer-events:none}
+.tb-p{position:absolute;left:12px;bottom:12px;z-index:1;display:flex;align-items:center;gap:8px;font:600 .68rem/1 var(--f-b);letter-spacing:.14em;text-transform:uppercase;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.tb-p i{width:36px;height:36px;border-radius:50%;background:rgba(244,240,233,.94);display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.tb-p i::before{content:"";margin-left:3px;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent var(--ink)}
+.tb-m.on .tb-p i::before{margin:0;width:10px;height:12px;border:0;border-left:3px solid var(--ink);border-right:3px solid var(--ink)}
+.tb-m.off video{display:none}
+.tb-t{display:grid;gap:2px;min-width:0}
+.tb-t em{font:600 .64rem/1.3 var(--f-b);font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--golddk)}
+.tb-t strong{font:700 .98rem/1.25 var(--f-b)}
+.tb-a{display:grid;gap:0;margin-top:6px}
+.tb-a .btn{width:100%;justify-content:space-between}
+.tb-a .lnk{font-size:.86rem}
+
+/* cena 05: perguntas */
+.faq{display:grid;border-top:1px solid var(--ink);max-width:820px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:12px 0;cursor:pointer;font:600 1.02rem/1.35 var(--f-b)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:22px;height:22px;background:linear-gradient(var(--golddk),var(--golddk)) center/14px 2px no-repeat,linear-gradient(var(--golddk),var(--golddk)) center/2px 14px no-repeat;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq summary .ph{margin-left:auto;font-size:.66rem}
+.faq .a{padding:0 0 18px;color:var(--muted);display:grid;gap:10px;max-width:66ch}
+.faq .a b{color:var(--ink);font-weight:600}
+.faq .a .lnk{min-height:0}
+
+/* cena 06: quem faz */
+.quem{display:grid;gap:30px;align-items:center}
+.quem>*{min-width:0}
+.foto{position:relative;width:min(100%,340px);margin:0}
+.foto img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:2px;box-shadow:0 26px 50px -28px rgba(20,23,26,.6)}
+.foto figcaption{font:500 .68rem/1.3 var(--f-m);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.foto::before{content:"";position:absolute;inset:12px -12px 38px 12px;border:1px solid var(--line2);border-radius:2px;z-index:-1}
+.bio{margin-top:18px;border:1px dashed var(--golddk);background:repeating-linear-gradient(-45deg,rgba(120,99,38,.06) 0 8px,transparent 8px 16px);padding:16px 18px;border-radius:2px;display:grid;gap:8px;max-width:60ch}
+.bio p{color:var(--muted);font-size:.95rem}
+.fatos{display:grid;margin-top:22px;border-top:1px solid var(--line);max-width:60ch}
+.fatos>div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:4px 14px;padding:11px 0;border-bottom:1px solid var(--line)}
+.fatos dt{font:500 .68rem/1.5 var(--f-m);letter-spacing:.12em;text-transform:uppercase;color:var(--golddk);padding-top:3px}
+.fatos dd{font-size:.95rem}
+
+/* fechamento */
+.fim{padding-block:68px 60px}
+.fim h2{max-width:16ch}
+.fim .lead{margin-top:16px}
+.fim .go{margin-top:28px;display:grid;gap:10px;justify-items:start}
+.fim .go .btn{width:100%;max-width:560px}
+.fim .go small{font-size:.84rem;color:var(--nightmut);max-width:52ch}
+.ctt{display:grid;gap:4px;margin-top:34px;padding-top:20px;border-top:1px solid var(--nightln);font-size:.92rem;color:var(--nightmut)}
+.ctt>div{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:44px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;padding-block:18px 28px;font-size:.8rem;color:var(--muted)}
+
+/* janela do vídeo inteiro (player do Google Drive) */
+.pfd{padding:0;border:0;margin:0;background:transparent;width:100%;height:100%;max-width:none;max-height:none;color:var(--nightink)}
+.pfd::backdrop{background:rgba(12,13,18,.92)}
+.pfd-b{min-height:100%;display:grid;place-items:center;padding:16px}
+.pfd-w{display:grid;gap:12px;justify-items:start;max-width:100%}
+.pfd-top{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%}
+.pfd-top p{font:600 1.5rem/1.1 var(--f-s);min-width:0}
+.pfd-x{flex:none;width:44px;height:44px;border:1.5px solid var(--nightink);border-radius:2px;background:transparent;color:var(--nightink);font-size:1.5rem;line-height:1;cursor:pointer}
+.pfd-f{background:#000;max-width:100%}
+.pfd-f.h{width:min(1100px,calc(100vw - 32px),calc((100vh - 170px)*16/9));aspect-ratio:16/9}
+.pfd-f.v{height:min(calc(100vh - 170px),calc((100vw - 32px)*16/9));aspect-ratio:9/16}
+.pfd-f iframe{display:block;width:100%;height:100%;border:0}
+.pfd-a{display:flex;flex-wrap:wrap;gap:10px}
+.pfd .btn.line{color:var(--nightink);border-color:var(--nightink)}
+.vt-fail{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;width:min(560px,calc(100% - 32px));background:var(--sheet);color:var(--ink);border:1.5px solid var(--ink);border-radius:2px;padding:16px;display:grid;gap:12px;box-shadow:0 14px 40px rgba(20,23,26,.3)}
+.vt-fail .r{display:flex;flex-wrap:wrap;gap:10px}
+
+/* ===== telas maiores ===== */
+@media (max-width:420px){
+  .tg{font-size:.64rem;letter-spacing:.1em}
+  .proto{font-size:.58rem;padding:.35rem .45rem;letter-spacing:.1em}
+  .tipos a{font-size:.78rem}
+}
+@media (max-width:350px){.tipos a{font-size:.68rem}}
+@media (min-width:560px){
+  .hero .go .btn,.fim .go .btn{width:auto}
+  .fit{grid-template-columns:1fr 1fr}
+}
+@media (min-width:760px){
+  .arr{display:flex}
+  .swipe{display:none}
+  .tira{grid-auto-columns:232px}
+}
+@media (min-width:900px){
+  .top{padding-top:26px}
+  .wm{font-size:2.4rem}
+  .hero{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:56px;align-items:center;padding-top:44px;padding-bottom:96px}
+  .hm{width:100%;max-width:430px}
+  h1{font-size:clamp(2.8rem,4.5vw,3.9rem)}
+  .sec{padding-block:96px}
+  .passos{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+  .passo{grid-template-columns:1fr;padding-bottom:0;border-top:1.5px solid var(--ink);padding-top:16px}
+  .passo::before{display:none}
+  .passo-n{text-align:left;font-size:4.4rem}
+  .passo-b{padding-top:2px}
+  .pgs{grid-auto-flow:row;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible;gap:18px}
+  .pgs-v .arr{display:none}
+  .quem{grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:64px}
+  .fim{padding-block:100px 80px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+<meta property="og:type" content="website"><meta property="og:title" content="Ramom Films · prévia 4 · Proposta à mostra"><meta property="og:description" content="Mostra o caminho até a proposta sob medida."><meta property="og:url" content="https://gabusallescontato-ai.github.io/ramom-previa/versoes/v4-proposta-a-mostra/"><meta property="og:image" content="https://gabusallescontato-ai.github.io/ramom-previa/versoes/base/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"></head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="wrap top" id="topo">
+  <a class="brand" href="#topo" aria-label="Ramom, filmmaker e editor de vídeo"><span class="wm">Ramom</span><span class="tg">Filmmaker e editor de vídeo</span></a>
+  <span class="proto">Protótipo 4 de 5</span>
+</header>
+
+<main id="conteudo" tabindex="-1">
+
+<!-- 1. A regra da casa -->
+<section class="wrap hero" aria-labelledby="h-regra">
+  <div>
+    <p class="eyebrow">Vídeo para redes, YouTube, cursos e eventos</p>
+    <h1 id="h-regra">Sem tabela de preço. <em>Cada vídeo vira uma proposta sob&nbsp;medida.</em></h1>
+    <p class="lead">Você responde 4 etapas curtas: quem você é, o objetivo e por onde o vídeo vai passar, exemplos e envio. O Ramom devolve uma proposta por escrito, com pacotes e o que está incluso.</p>
+    <div class="go">
+      <a class="btn" data-orc href="https://gabusallescontato-ai.github.io/ramom-previa/orcamento/#briefing">Começar meu pedido <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <small>A pergunta sobre verba é opcional e tem “Prefiro não dizer”.</small>
+    </div>
+    <p class="tipos-l" id="tipos-1">Ou comece pelo tipo de vídeo:</p>
+    <nav class="tipos" aria-labelledby="tipos-1">
+      <a data-orc href="https://gabusallescontato-ai.github.io/ramom-previa/orcamento/#briefing?t=redes">Reels</a>
+      <a data-orc href="https://gabusallescontato-ai.github.io/ramom-previa/orcamento/#briefing?t=youtube">YouTube</a>
+      <a data-orc href="https://gabusallescontato-ai.github.io/ramom-previa/orcamento/#briefing?t=cursos">Curso</a>
+      <a data-orc href="https://gabusallescontato-ai.github.io/ramom-previa/orcamento/#briefing?t=evento">Evento</a>
+      <a data-orc href="https://gabusallescontato-ai.github.io/ramom-previa/orcamento/#briefing?t=institucional">Empresa</a>
+    </nav>
+  </div>
+
+  <figure>
+    <div class="hm">
+      <!-- página de investimento atrás, valores cobertos -->
+      <div class="pg hm-sheet" aria-hidden="true"><div class="pg-i">
+        <div class="pg-h"><span>Ramom Films · Orçamento</span><span>04 / 06</span></div>
+        <div class="pk rec"><div class="pk-h"><div><small>Recomendado</small><b>Crescimento</b></div><span>R$ <i class="tj"></i></span></div><p>8 Reels por mês, com legendas.</p><ul><li>Meia diária de captação</li><li>Reel vertical × 4</li><li>Legendas × 4</li></ul></div>
+        <div class="pk"><div class="pk-h"><div><small>Opção</small><b>Completo</b></div><span>R$ <i class="tj"></i></span></div><p>12 Reels por mês e roteiro.</p><ul><li>Roteiro</li><li>Diária de captação</li><li>Reel vertical × 8</li></ul></div>
+        <div class="pg-f"><span>Válido por 7 dias</span><span>04 / 06</span></div>
+      </div></div>
+      <!-- celular com a capa -->
+      <div class="phone" aria-hidden="true"><div class="phone-s"><div class="phone-n"><i></i></div>
+        <div class="pg"><div class="pg-i">
+          <div class="pg-wm"><b>Ramom</b><small>FILMS</small></div>
+          <p class="pg-k">Orçamento · Reels e redes sociais</p>
+          <p class="pg-big">Reels mensais para a sua marca</p>
+          <p class="pg-sub">Proposta para a sua empresa</p>
+          <span class="pg-gh">ORÇAMENTO</span>
+          <div class="pg-tab"><div><span>Nº</span><b><i class="tj"></i></b></div><div><span>Data</span><b><i class="tj"></i></b></div><div><span>Válido</span><b>7 dias</b></div><div><span>Versão</span><b>v1</b></div></div>
+          <div class="pg-f"><span>Filmmaker e editor de vídeo</span></div>
+        </div></div>
+      </div></div>
+      <span class="hm-tag">Exemplo · sem valores</span>
+    </div>
+    <figcaption class="hm-cap">A capa de uma proposta, como ela chega no celular. Atrás, a página dos pacotes, com os valores cobertos.</figcaption>
+  </figure>
+</section>
+
+<!-- 2. Para quem é / para quem não é -->
+<section class="sec" aria-labelledby="h-quem-e">
+  <div class="wrap">
+    <div class="sec-h">
+      <p class="cena"><b>Cena 01</b> Para quem é</p>
+      <h2 id="h-quem-e">Antes de pedir, veja se <em>é para você.</em></h2>
+    </div>
+    <div class="fit">
+      <div>
+        <h3>É para você se…</h3>
+        <ul>
+          <li><span class="mk"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5L15.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>precisa de vídeo para redes sociais ou YouTube, para um curso ou para um evento;</span></li>
+          <li><span class="mk"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5L15.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>quer captação e edição, juntas ou separadas;</span></li>
+          <li><span class="mk"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5L15.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>topa receber a proposta antes de saber o valor.</span></li>
+        </ul>
+      </div>
+      <div class="nao">
+        <h3>Não é para você se…</h3>
+        <ul>
+          <li><span class="mk"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8m0-8-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>procura um preço fechado, de tabela;</span></li>
+          <li><span class="mk"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8m0-8-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>quer filmar um show.</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fit-n"><b>Ficou na dúvida?</b> Faça o pedido assim mesmo. Você só decide depois de ver a proposta.</p>
+  </div>
+</section>
+
+<!-- 3. Os 3 passos -->
+<section class="sec" aria-labelledby="h-passos" id="como">
+  <div class="wrap">
+    <div class="sec-h">
+      <p class="cena"><b>Cena 02</b> Como funciona</p>
+      <h2 id="h-passos">Do pedido à aprovação, <em>em 3 passos.</em></h2>
+    </div>
+    <ol class="passos">
+      <li class="passo">
+        <span class="passo-n" aria-hidden="true">1</span>
+        <div class="passo-b">
+          <h3>O pedido</h3>
+          <p class="passo-l">Você responde 4 etapas curtas.</p>
+          <ol class="etapas" aria-label="As 4 etapas do pedido">
+            <li><span>01</span>Sobre você</li><li><span>02</span>O projeto</li><li><span>03</span>Exemplos</li><li><span>04</span>Enviar</li>
+          </ol>
+          <ul class="det">
+            <li>O projeto começa pelo <b>objetivo</b> e por <b>onde o vídeo vai passar</b>. Depois, só o que muda o preço, como duração, local e data.</li>
+            <li>Quanto pensa em gastar é <b>opcional</b>, com a resposta <b>“Prefiro não dizer”</b>.</li>
+            <li>No fim, você confere tudo e <b>envia pelo WhatsApp</b>, numa mensagem pronta.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="passo">
+        <span class="passo-n" aria-hidden="true">2</span>
+        <div class="passo-b">
+          <h3>A proposta</h3>
+          <p class="passo-l">O Ramom monta por escrito e manda um código para você abrir.</p>
+          <ul class="ck">
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5L15.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Pacotes para comparar, com a opção recomendada marcada</span></li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5L15.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>O que está incluso e o que fica fora</span></li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5L15.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>2 rodadas de ajuste</span></li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5L15.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Validade de 7 dias</span></li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5L15.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>PDF para baixar, na vertical ou na horizontal</span></li>
+          </ul>
+          <p class="pend">Em quanto tempo chega: <span class="ph">[dado do Ramom]</span></p>
+        </div>
+      </li>
+      <li class="passo">
+        <span class="passo-n" aria-hidden="true">3</span>
+        <div class="passo-b">
+          <h3>A aprovação</h3>
+          <p class="passo-l">Você escolhe o pacote e aprova pelo WhatsApp.</p>
+          <ul class="det">
+            <li>Na página da proposta, toque em <b>Aprovar</b>. A mensagem já vai com o pacote escolhido.</li>
+            <li>Pagamento, gravação e entrega ficam escritos na própria proposta, em <b>“Próximos passos”</b>.</li>          </ul>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 4. Uma proposta de verdade, em miniatura -->
+<section class="sec noite" aria-labelledby="h-ex" id="exemplo">
+  <div class="wrap ex-wrap">
+    <div class="sec-h">
+      <p class="cena"><b>Cena 03</b> O que você recebe <span class="ex">Exemplo</span></p>
+      <h2 id="h-ex">Uma proposta de verdade, <em>em miniatura.</em></h2>
+      <p class="lead">São as 6 páginas do modelo que sai do site de orçamento. Os valores estão cobertos: os seus saem do seu pedido.</p>
+    </div>
+    <p class="swipe" aria-hidden="true">Deslize para ver as 6 páginas <svg class="ic" viewBox="0 0 20 20"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+    <div class="pgs" tabindex="0" aria-label="Páginas de uma proposta de exemplo, com os valores cobertos">
+
+      <figure>
+        <div class="pg pg-shadow" aria-hidden="true"><span class="pg-st">Exemplo</span><div class="pg-i">
+          <div class="pg-wm"><b>Ramom</b><small>FILMS</small></div>
+          <p class="pg-k">Orçamento · Reels e redes sociais</p>
+          <p class="pg-big">Reels mensais para a sua marca</p>
+          <p class="pg-sub">Proposta para a sua empresa</p>
+          <span class="pg-gh">ORÇAMENTO</span>
+          <div class="pg-tab"><div><span>Nº</span><b><i class="tj"></i></b></div><div><span>Data</span><b><i class="tj"></i></b></div><div><span>Válido</span><b>7 dias</b></div><div><span>Versão</span><b>v1</b></div></div>
+          <div class="pg-f"><span>Filmmaker e editor de vídeo</span><span>01 / 06</span></div>
+        </div></div>
+        <figcaption><b>Pág. 1 · Capa</b>Número, data, validade e versão.</figcaption>
+      </figure>
+
+      <figure>
+        <div class="pg pg-shadow" aria-hidden="true"><span class="pg-st">Exemplo</span><div class="pg-i">
+          <div class="pg-h"><span>Ramom Films · Orçamento</span></div>
+          <p class="pg-c">Cena 01</p><p class="pg-t">O projeto</p>
+          <i class="ln" style="width:96%"></i><i class="ln" style="width:88%"></i><i class="ln" style="width:64%"></i>
+          <div class="pg-row"><span>Frequência</span><span>Mensal</span></div>
+          <p class="pg-c" style="margin-top:1.1em">Cena 02</p><p class="pg-t">Quem faz</p>
+          <div class="pg-who"><img src="../base/img/ramom.webp" alt="" loading="lazy" decoding="async"><div><i class="ln" style="width:100%"></i><i class="ln" style="width:92%"></i><i class="ln" style="width:70%"></i><i class="ln" style="width:84%"></i></div></div>
+          <div class="pg-f"><span>Válido por 7 dias</span><span>02 / 06</span></div>
+        </div></div>
+        <figcaption><b>Pág. 2 · O projeto</b>O seu pedido, em palavras, e quem faz.</figcaption>
+      </figure>
+
+      <figure>
+        <div class="pg pg-shadow" aria-hidden="true"><span class="pg-st">Exemplo</span><div class="pg-i">
+          <div class="pg-h"><span>Ramom Films · Orçamento</span></div>
+          <div class="pg-th">
+            <div><img src="../base/pf/making-of-cicatricure.webp" alt="" loading="lazy" decoding="async"><small>Cicatricure<i>Publicidade</i></small></div>
+            <div><img src="../base/pf/patriani.webp" alt="" loading="lazy" decoding="async"><small>Patriani<i>Imobiliário</i></small></div>
+            <div><img src="../base/pf/aura-beauty.webp" alt="" loading="lazy" decoding="async"><small>Aura Beauty<i>Reels</i></small></div>
+          </div>
+          <p class="pg-c" style="margin-top:1.3em">Cena 03</p><p class="pg-t">Opções de investimento</p>
+          <div class="pk"><div class="pk-h"><div><small>Opção</small><b>Essencial</b></div><span>R$ <i class="tj"></i></span></div><p>4 Reels por mês, 1 gravação.</p><ul><li>Meia diária de captação</li><li>Reel vertical × 4</li></ul></div>
+          <div class="pg-f"><span>Válido por 7 dias</span><span>03 / 06</span></div>
+        </div></div>
+        <figcaption><b>Pág. 3 · Opções</b>Trabalhos parecidos e o primeiro pacote.</figcaption>
+      </figure>
+
+      <figure>
+        <div class="pg pg-shadow" aria-hidden="true"><span class="pg-st">Exemplo</span><div class="pg-i">
+          <div class="pg-h"><span>Ramom Films · Orçamento</span></div>
+          <div class="pk rec"><div class="pk-h"><div><small>Recomendado</small><b>Crescimento</b></div><span>R$ <i class="tj"></i></span></div><p>8 Reels por mês, com legendas.</p><ul><li>Meia diária de captação</li><li>Reel vertical × 4</li><li>Legendas × 4</li></ul></div>
+          <div class="pk"><div class="pk-h"><div><small>Opção</small><b>Completo</b></div><span>R$ <i class="tj"></i></span></div><ul><li>Roteiro</li><li>Diária de captação</li><li>Reel vertical × 8</li></ul></div>
+          <div class="pg-ad"><p>Adicionais opcionais</p><div>Roteiro<span>+ R$ <i class="tj"></i></span></div><div>Animações<span>+ R$ <i class="tj"></i></span></div></div>
+          <div class="pg-f"><span>Válido por 7 dias</span><span>04 / 06</span></div>
+        </div></div>
+        <figcaption><b>Pág. 4 · Pacotes</b>A opção recomendada vem marcada. Extras são opcionais.</figcaption>
+      </figure>
+
+      <figure>
+        <div class="pg pg-shadow" aria-hidden="true"><span class="pg-st">Exemplo</span><div class="pg-i">
+          <div class="pg-h"><span>Ramom Films · Orçamento</span></div>
+          <div class="pg-gold"><small>Pacote escolhido</small><b>R$ <i class="tj"></i></b><i class="ln"></i></div>
+          <p class="pg-c">Cena 04</p><p class="pg-t">Combinados</p>
+          <div class="pg-row"><span>Pagamento</span><span><i class="ln" style="width:100%"></i><i class="ln" style="width:70%"></i></span></div>
+          <div class="pg-row"><span>Ajustes</span><span>2 rodadas inclusas.</span></div>
+          <div class="pg-row"><span>Validade</span><span>Valores valem por 7 dias.</span></div>
+          <div class="pg-out"><p>Fora deste orçamento</p><i class="ln" style="width:76%"></i><i class="ln" style="width:62%"></i></div>
+          <div class="pg-f"><span>Válido por 7 dias</span><span>05 / 06</span></div>
+        </div></div>
+        <figcaption><b>Pág. 5 · Combinados</b>Ajustes, validade e o que fica fora.</figcaption>
+      </figure>
+
+      <figure>
+        <div class="pg pg-shadow" aria-hidden="true"><span class="pg-st">Exemplo</span><div class="pg-i">
+          <div class="pg-h"><span>Ramom Films · Orçamento</span></div>
+          <p class="pg-c">Cena 05</p><p class="pg-t">Próximos passos</p>
+          <ol class="pg-pass">
+            <li><b>1</b><strong>Aprove pelo WhatsApp</strong><i class="ln" style="width:86%"></i></li>
+            <li><b>2</b><strong>Pagamento</strong><i class="ln" style="width:70%"></i></li>
+            <li><b>3</b><strong>Produção</strong><i class="ln" style="width:92%"></i></li>
+            <li><b>4</b><strong>Entrega e ajustes</strong><i class="ln" style="width:80%"></i></li>
+            <li><b>5</b><strong>Arquivos finais</strong><i class="ln" style="width:66%"></i></li>
+          </ol>
+          <div class="pg-f"><span>Válido por 7 dias</span><span>06 / 06</span></div>
+        </div></div>
+        <figcaption><b>Pág. 6 · Próximos passos</b>Da aprovação aos arquivos finais.</figcaption>
+      </figure>
+    </div>
+    <div class="ex-foot">
+      <p><b>O exemplo completo, para folhear</b>, fica no começo do pedido, no link “Ver um exemplo de proposta”. Lá os valores aparecem, mas são fictícios.</p>
+      <div><a class="btn gold" data-orc href="https://gabusallescontato-ai.github.io/ramom-previa/orcamento/#briefing">Quero uma proposta assim <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Faixa de trabalhos -->
+<section class="sec" aria-labelledby="h-trab" id="trabalhos">
+  <div class="wrap">
+    <div class="sec-h sh">
+      <div style="display:grid;gap:14px;max-width:640px">
+        <p class="cena"><b>Cena 04</b> Trabalhos</p>
+        <h2 id="h-trab">O trabalho, em <em>9 vídeos reais.</em></h2>
+        <p class="lead">Toque na imagem para ver o trecho. Gostou de um? “Pedir um assim” já leva o tipo de vídeo para o pedido.</p>
+      </div>
+      <div class="arr"><button type="button" data-scroll="#tira" data-dir="-1" aria-label="Trabalhos anteriores"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H5m4-4-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-scroll="#tira" data-dir="1" aria-label="Próximos trabalhos"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    </div>
+    <ul class="tira" id="tira" tabindex="0" aria-label="9 trabalhos do Ramom"></ul>
+    <noscript><p>Para ver os trechos, ative o JavaScript. <a href="https://gabusallescontato-ai.github.io/ramom-previa/orcamento/#briefing">Começar meu pedido</a></p></noscript>
+  </div>
+</section>
+
+<!-- 6. Perguntas que travam -->
+<section class="sec" aria-labelledby="h-faq" id="perguntas">
+  <div class="wrap">
+    <div class="sec-h">
+      <p class="cena"><b>Cena 05</b> Perguntas</p>
+      <h2 id="h-faq">As perguntas que costumam <em>travar o pedido.</em></h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>Quanto custa um vídeo?</summary>
+        <div class="a"><p>Não há tabela. O preço muda com a duração, o local, a data e a quantidade de vídeos, e por isso ele vem na proposta, montado a partir do seu pedido.</p><p><span class="ph">[dado do Ramom]</span> Um valor de referência, só se ele quiser mostrar.</p></div>
+      </details>
+      <details>
+        <summary>Preciso dizer quanto quero gastar?</summary>
+        <div class="a"><p>Não. A pergunta é opcional e tem a resposta <b>“Prefiro não dizer”</b>. Se você disser, ajuda a propor o pacote certo.</p></div>
+      </details>
+      <details>
+        <summary>Por que o pedido faz tantas perguntas?</summary>
+        <div class="a"><p>Ele só pergunta o que muda o preço: objetivo, onde o vídeo vai passar, duração, local, data e quantidade. Se faltar uma resposta, o pedido avisa, mas deixa você seguir.</p></div>
+      </details>
+      <details>
+        <summary>Dá para pedir só a gravação ou só a edição?</summary>
+        <div class="a"><p>Dá. No pedido você escolhe entre <b>captação e edição</b>, <b>só captação</b> ou <b>só edição</b>.</p></div>
+      </details>
+      <details>
+        <summary>Faz drone?</summary>
+        <div class="a"><p>Há trabalho de drone no portfólio: a Ponta Negra vista de cima, com tratamento de cor.</p><p>Drone em evento: <span class="ph">[dado do Ramom]</span></p></div>
+      </details>
+      <details>
+        <summary>Filma aniversário?</summary>
+        <div class="a"><p>Aniversário está na lista de eventos que ele cobre, junto com evento corporativo, feira e networking. Ainda não há trabalho de festa no portfólio.</p></div>
+      </details>
+      <details>
+        <summary>Qual é o prazo de entrega? <span class="ph">[dado do Ramom]</span></summary>
+        <div class="a"><p><span class="ph">[dado do Ramom]</span></p><p>Enquanto a resposta não está aqui, escreva a pergunta no campo “Algo mais que seja importante?” do pedido.</p></div>
+      </details>
+      <details>
+        <summary>Onde posso usar o vídeo? (direitos de uso) <span class="ph">[dado do Ramom]</span></summary>
+        <div class="a"><p><span class="ph">[dado do Ramom]</span></p><p>Enquanto a resposta não está aqui, escreva a pergunta no campo “Algo mais que seja importante?” do pedido.</p></div>
+      </details>
+      <details>
+        <summary>Tem contrato? <span class="ph">[dado do Ramom]</span></summary>
+        <div class="a"><p><span class="ph">[dado do Ramom]</span></p><p>Enquanto a resposta não está aqui, escreva a pergunta no campo “Algo mais que seja importante?” do pedido.</p></div>
+      </details>
+      <details>
+        <summary>Emite nota fiscal? <span class="ph">[dado do Ramom]</span></summary>
+        <div class="a"><p><span class="ph">[dado do Ramom]</span></p><p>Enquanto a resposta não está aqui, escreva a pergunta no campo “Algo mais que seja importante?” do pedido.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Quem faz -->
+<section class="sec" aria-labelledby="h-quem" id="quem">
+  <div class="wrap quem">
+    <figure class="foto">
+      <img src="../base/img/ramom.webp" width="640" height="800" alt="Foto do Ramom segurando uma câmera" loading="lazy" decoding="async">
+      <figcaption>Ramom · foto real</figcaption>
+    </figure>
+    <div>
+      <p class="cena"><b>Cena 06</b> Quem faz</p>
+      <h2 id="h-quem">Quem faz: <em>Ramom.</em></h2>
+      <div class="bio">
+        <p><span class="ph">[dado do Ramom]</span></p>
+        <p>Duas ou três linhas sobre ele, nas palavras dele: como começou e como gosta de trabalhar.</p>
+      </div>
+      <dl class="fatos">
+        <div><dt>Faz</dt><dd>Redes sociais e YouTube · cursos e videoaulas · cobertura de evento (corporativo, aniversário, feira, networking)</dd></div>
+        <div><dt>No portfólio</dt><dd>Venture Hub, Red Bull, Cicatricure (making of), Patriani, Aura Beauty, curso TikTok Live</dd></div>
+        <div><dt>Onde</dt><dd>Manaus <span class="ph">confirmar</span></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Fechamento -->
+<section class="noite fim" aria-labelledby="h-fim">
+  <div class="wrap">
+    <p class="cena"><b>Fim</b> Seu pedido</p>
+    <h2 id="h-fim">Sem tabela, mas com <em>tudo por escrito.</em></h2>
+    <p class="lead">4 etapas curtas. A verba é opcional, e você só decide depois de ver a proposta.</p>
+    <div class="go">
+      <a class="btn gold" data-orc href="https://gabusallescontato-ai.github.io/ramom-previa/orcamento/#briefing">Começar meu pedido <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <small>O pedido abre no site de orçamento do Ramom, de fundo escuro, igual ao da proposta.</small>
+    </div>
+    <p class="tipos-l" id="tipos-2">Ou comece pelo tipo de vídeo:</p>
+    <nav class="tipos" aria-labelledby="tipos-2">
+      <a data-orc href="https://gabusallescontato-ai.github.io/ramom-previa/orcamento/#briefing?t=redes">Reels</a>
+      <a data-orc href="https://gabusallescontato-ai.github.io/ramom-previa/orcamento/#briefing?t=youtube">YouTube</a>
+      <a data-orc href="https://gabusallescontato-ai.github.io/ramom-previa/orcamento/#briefing?t=cursos">Curso</a>
+      <a data-orc href="https://gabusallescontato-ai.github.io/ramom-previa/orcamento/#briefing?t=evento">Evento</a>
+      <a data-orc href="https://gabusallescontato-ai.github.io/ramom-previa/orcamento/#briefing?t=institucional">Empresa</a>
+    </nav>
+    <div class="ctt">
+      <div>Prefere conversar antes? WhatsApp <span class="ph">[dado do Ramom]</span></div>
+      <div>Instagram e e-mail <span class="ph">[dado do Ramom]</span></div>
+      <div><a class="lnk" data-orc href="https://gabusallescontato-ai.github.io/ramom-previa/orcamento/#orcamento">Já tem um código? Abrir minha proposta</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap foot">
+  <span>Ramom Films · Filmmaker e editor de vídeo</span>
+  <span>Protótipo 4 de 5 · “Proposta à mostra”</span>
+</footer>
+
+<script>
+(()=>{'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* pedido completo no site de orçamento; mesmo formato da função pedir() da vitrine: #briefing?t=redes&ref=aura-beauty */
+const ORC='https://gabusallescontato-ai.github.io/ramom-previa/orcamento/';
+const pedir=(t,ref)=>ORC+'#briefing'+(t?'?t='+encodeURIComponent(t)+(ref?'&ref='+encodeURIComponent(ref):''):'');
+/* portfólio real (copiado do PF da vitrine): título, tipo, arquivo do trecho, ID no Drive, formato, tipo do pedido */
+const PF=[['Venture Hub','Evento corporativo','venture-hub','1cNyeMzTBZ1a-CYIvp99Q3QwOYl_-KdVJ','h','evento'],
+  ['Red Bull · Ativação universitária','Ação de marca','redbull-juca','1M3kctWkmVi8EL3D8fFCJkalAz-AsWwR-','h','evento'],
+  ['Curso TikTok Live','Curso e videoaula','curso-tiktok-live','1Gwx1aZan3_sjFo-XIhp7UwURIZEVoC33','h','cursos'],
+  ['Cicatricure · Making of','Publicidade','making-of-cicatricure','1E44XcBTie1fw50L4ky8iUTvdh347eB7p','h','institucional'],
+  ['Patriani · Maquete','Reels imobiliário','patriani','1mlbfg9QjwELK7KR1lGJCuaESOS0oGn8S','v','redes'],
+  ['Aura Beauty','Reels de marca','aura-beauty','1DeAOPWuGoKpRYol6rWoUeMYNnb-bJunu','v','redes'],
+  ['Plano-sequência','Reels gravado sem cortes','plano-sequencia','1ndUyXLVcce60gqiQ4dxrFPdFHMUtKBfH','v','redes'],
+  ['Ponta Negra de drone','Drone e tratamento de cor','drone-color','1Oi4oTdMuiVkd0lamDE2AwmF-8YiHc5od','v','redes'],
+  ['Red Bull · GIF','Conteúdo para redes','redbull-gif','18JF-PQC_ZeNZnQE1KeZ_fRgSj_e2XmLD','v','redes']];
+const M='../base/pf/';
+let still=false;try{still=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+const AR='<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+/* faixa de trabalhos: imagem parada; o trecho (sem som) toca quando a pessoa toca, e para quando sai da tela */
+const tira=$('#tira');
+tira.innerHTML=PF.map((d,i)=>'<li class="tb"><button type="button" class="tb-m" data-i="'+i+'" aria-pressed="false" aria-label="Tocar o trecho sem som: '+esc(d[0])+'">'+
+  '<img src="'+M+d[2]+'.webp" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true" data-src="'+M+d[2]+'.mp4"></video>'+
+  '<span class="tb-p" aria-hidden="true"><i></i><span class="tb-pl">Trecho</span></span></button>'+
+  '<div class="tb-t"><em>'+esc(d[1])+'</em><strong>'+esc(d[0])+'</strong><div class="tb-a"><a class="btn sm line" data-orc href="'+esc(pedir(d[5],d[2]))+'">Pedir um assim '+AR+'</a>'+
+  '<button type="button" class="lnk" data-full="'+i+'">Ver o vídeo inteiro</button></div></div></li>').join('');
+
+function setPlay(b,on){const v=$('video',b),lb=$('.tb-pl',b),d=PF[+b.dataset.i];
+  if(on){if(!v.getAttribute('src'))v.src=v.dataset.src;v.muted=true;const p=v.play();if(p&&p.catch)p.catch(()=>{});}
+  else if(!v.paused)v.pause();
+  b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');
+  b.setAttribute('aria-label',(on?'Parar o trecho: ':'Tocar o trecho sem som: ')+d[0]);lb.textContent=on?'Pausar':'Trecho'}
+$$('.tb-m').forEach(b=>{const v=$('video',b);
+  v.addEventListener('playing',()=>b.classList.add('vis'));
+  v.addEventListener('error',()=>{b.classList.add('off');setPlay(b,false)})});
+let VO=null;
+if('IntersectionObserver' in window){VO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting&&e.target.classList.contains('on'))setPlay(e.target,false)}),{threshold:.35});$$('.tb-m').forEach(b=>VO.observe(b))}
+
+/* rolagem da faixa pelas setas (tela grande) */
+document.addEventListener('click',e=>{const s=e.target.closest('[data-scroll]');if(!s)return;const el=$(s.dataset.scroll);if(el)el.scrollBy({left:(+s.dataset.dir)*el.clientWidth*.8,behavior:still?'auto':'smooth'})});
+
+/* janela com o vídeo inteiro: player do Google Drive (pasta pública, abre sem login) */
+function pfOpen(i){const d=PF[+i];if(!d)return;let dg=$('#pfd');
+  if(!dg){dg=document.createElement('dialog');dg.id='pfd';dg.className='pfd';dg.setAttribute('aria-labelledby','pfd-t');
+    dg.innerHTML='<div class="pfd-b"><div class="pfd-w"><div class="pfd-top"><p id="pfd-t"></p><button type="button" class="pfd-x" aria-label="Fechar o vídeo">×</button></div><div class="pfd-f"><iframe allow="autoplay; fullscreen" allowfullscreen title="Vídeo do portfólio"></iframe></div><div class="pfd-a"><a class="btn sm gold pfd-ask" data-orc>Pedir um assim</a><a class="btn sm line pfd-dr" target="_blank" rel="noopener">Não carregou? Abrir no Google Drive</a></div></div></div>';
+    document.body.appendChild(dg);
+    dg.addEventListener('click',e=>{if(e.target.closest('.pfd-x')||!e.target.closest('.pfd-w'))dg.close()});
+    dg.addEventListener('close',()=>{$('iframe',dg).src='about:blank';const b=$('[data-full="'+dg.dataset.i+'"]');if(b)b.focus()})}
+  $$('.tb-m.on').forEach(b=>setPlay(b,false));
+  dg.dataset.i=i;$('#pfd-t',dg).textContent=d[0];$('.pfd-f',dg).className='pfd-f '+d[4];
+  $('.pfd-dr',dg).href='https://drive.google.com/file/d/'+d[3]+'/view';$('.pfd-ask',dg).href=pedir(d[5],d[2]);
+  $('iframe',dg).src='https://drive.google.com/file/d/'+d[3]+'/preview';
+  if(dg.showModal){if(!dg.open)dg.showModal()}else dg.setAttribute('open','');$('.pfd-x',dg).focus()}
+
+/* antes de sair para o site de orçamento, confere se ele responde; se não responder, a pessoa fica aqui com um aviso (como na vitrine) */
+function fail(href){let b=$('#vt-fail');if(b)b.remove();const off=navigator.onLine===false;
+  b=document.createElement('div');b.id='vt-fail';b.className='vt-fail';b.setAttribute('role','alert');
+  b.innerHTML='<p><b>'+(off?'Parece que você está sem internet.':'A página do pedido não abriu agora.')+'</b> '+(off?'Confira a conexão e tente de novo.':'Pode ser a internet ou o site fora do ar por um instante. Tente de novo em alguns segundos.')+'</p><div class="r"><button type="button" class="btn sm" data-retry>Tentar de novo</button><button type="button" class="btn sm line" data-close>Continuar aqui</button></div>';
+  document.body.appendChild(b);
+  $('[data-retry]',b).addEventListener('click',()=>{b.remove();go(href)});
+  $('[data-close]',b).addEventListener('click',()=>b.remove());
+  $('[data-retry]',b).focus()}
+let GOING=false;
+async function go(href,a){if(GOING)return;GOING=true;if(a)a.setAttribute('aria-busy','true');let ok=null;
+  const ctl=typeof AbortController==='function'?new AbortController():null,tm=setTimeout(()=>{if(ctl)ctl.abort()},6000);
+  try{await fetch(ORC,{method:'HEAD',mode:'no-cors',cache:'no-store',signal:ctl&&ctl.signal});ok=true}catch(e){ok=ctl&&ctl.signal.aborted?null:false}
+  clearTimeout(tm);GOING=false;if(a)a.removeAttribute('aria-busy');
+  if(ok===false)return fail(href);
+  location.href=href}
+
+document.addEventListener('click',e=>{
+  const m=e.target.closest('.tb-m');if(m)return setPlay(m,!m.classList.contains('on'));
+  const f=e.target.closest('[data-full]');if(f)return pfOpen(f.dataset.full);
+  const a=e.target.closest('a[data-orc]');if(!a||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();const dg=$('#pfd');if(dg&&dg.open&&dg.contains(a))dg.close();go(a.href,a)});
+})();
+</script>
+</body>
+</html>

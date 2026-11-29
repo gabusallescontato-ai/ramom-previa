@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="description" content="Dois toques e o seu pedido de orçamento de vídeo com o Ramom Films já começa com o tipo marcado.">
+<meta name="theme-color" content="#0C0D12">
+<title>Ramom Films · Filmmaker e editor de vídeo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314171A'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23E3C663'/%3E%3Cpath d='M13.5 11.5v9l7-4.5z' fill='%2314171A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+/* Protótipo 1 de 5 · "Escolha o seu": a página pergunta antes de mostrar. Identidade aprovada: fundo escuro, dourado #E3C663, creme #F4F0E9, "Ramom" em Cormorant Garamond. */
+:root{
+  --bg:#0C0D12;--surface:#15171E;--soft:#1D2029;--ink:#F2F3F5;--muted:#B3B8C2;--line:#2A2E39;
+  --gold:#E3C663;--gold-dk:#786326;--cream:#F4F0E9;--c-line:#DDD5C5;--c-ink:#15161B;--c-mut:#58544A;
+  --f:Montserrat,"Segoe UI",system-ui,sans-serif;--f-wm:"Cormorant Garamond",Georgia,serif;
+  color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--f);-webkit-font-smoothing:antialiased}
+img,video,svg{display:block;max-width:100%}
+p,h1,h2,h3,ol,ul{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1:focus,h2:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:100%;max-width:1072px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* topo */
+.top{border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:8px}
+.brand{display:grid;gap:3px;min-width:0}
+.wm{font:600 1.75rem/1 var(--f-wm);color:var(--gold);letter-spacing:.005em}
+.tag{font:500 .74rem/1.25 var(--f);letter-spacing:.06em;color:var(--muted)}
+.proto{flex:none;font:600 .6rem/1 var(--f);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);border:1px dashed #4A4F5C;border-radius:2px;padding:.5rem .55rem;white-space:nowrap}
+
+/* perguntas */
+.quiz{padding-top:14px;padding-bottom:48px}
+.step{display:grid;gap:12px}
+.step>*{min-width:0}
+.anim{animation:in .32s cubic-bezier(.2,.7,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.prog{display:flex;align-items:center;gap:12px;min-height:24px}
+.prog-t{font:700 .74rem/1 var(--f);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+.prog-b{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:112px;height:4px;flex:none}
+.prog-b i{background:var(--line);border-radius:2px}
+.prog-b i.on{background:var(--gold)}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 0;margin:-8px 0;background:none;border:0;border-right:1px solid var(--line);color:var(--ink);font-weight:600;font-size:.95rem;cursor:pointer}
+.back svg{width:18px;height:18px}
+.back:hover{color:var(--gold)}
+.kick{font:700 .74rem/1.2 var(--f);letter-spacing:.18em;text-transform:uppercase;color:var(--cream)}
+.q-h{font:700 clamp(1.7rem,6.4vw,2.7rem)/1.12 var(--f);letter-spacing:-.015em;text-wrap:balance;margin-top:2px}
+.sub{font-size:1rem;color:var(--muted);max-width:62ch;text-wrap:pretty;margin-top:-2px}
+
+/* pergunta 1: cartões creme */
+.c1s{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:6px}
+.c1{appearance:none;-webkit-appearance:none;margin:0;border:0;width:100%;display:grid;grid-template-columns:52px minmax(0,1fr) 22px;align-items:center;gap:14px;min-height:68px;padding:8px 14px 8px 8px;background:var(--cream);color:var(--c-ink);border-radius:4px;text-align:left;cursor:pointer;transition:transform .16s ease,box-shadow .16s ease}
+.c1 .th{position:relative;width:52px;height:52px;border-radius:2px;overflow:hidden;background:var(--soft)}
+.c1 .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.th.ic,.ic{display:grid;place-items:center;color:var(--gold);background:radial-gradient(130% 120% at 25% 15%,#2C3140 0%,#15171E 70%)}
+.th.ic svg{width:30px;height:30px}
+.c1 b{display:block;font:700 1.125rem/1.22 var(--f)}
+.c1 small{display:block;font:500 .94rem/1.3 var(--f);color:var(--c-mut);margin-top:3px}
+.c1 .ar{display:grid;place-items:center;width:22px;color:var(--c-ink);opacity:.55;transition:transform .16s ease,opacity .16s}
+.c1 .ar svg{width:22px;height:22px}
+@media (hover:hover){.c1:hover,.c2:hover{box-shadow:0 0 0 2px rgba(227,198,99,.6)}.c1:hover .ar{opacity:1;transform:translateX(3px)}.btn:hover{background:#EED67F}.btn:hover svg{transform:translateX(3px)}.btn.ghost:hover{background:transparent;border-color:var(--gold);color:var(--gold)}.pfc:hover{border-color:var(--gold)}}
+.c1:active,.c2:active{transform:scale(.99)}
+.c1.sel,.c2.sel{box-shadow:0 0 0 3px var(--gold),0 10px 30px -12px rgba(227,198,99,.45)}
+.down{justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--muted);font-weight:600;text-decoration:underline;text-decoration-color:var(--gold-dk);text-underline-offset:5px}
+.down svg{width:18px;height:18px}
+.down:hover{color:var(--gold)}
+
+/* pergunta 2: os trabalhos do tipo escolhido */
+.c2s{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 12px;margin-top:4px}
+.o2{display:grid;grid-template-rows:1fr auto;gap:2px;min-width:0}
+.o2.h{grid-column:span 2}
+.o2.n{grid-column:span 2;grid-template-rows:1fr}
+.o2.n.cm{grid-column:span 1;grid-template-rows:1fr auto}
+.o2 .sp{display:none;height:44px}
+.o2.n.cm .sp{display:block}
+.c2{appearance:none;-webkit-appearance:none;margin:0;border:0;position:relative;width:100%;display:grid;align-content:start;gap:10px;padding:6px 6px 14px;background:var(--cream);color:var(--c-ink);border-radius:4px;text-align:left;cursor:pointer;transition:transform .16s ease,box-shadow .16s ease}
+.c2 .md{position:relative;display:block;border-radius:2px;overflow:hidden;background:var(--soft)}
+.o2.v .md{aspect-ratio:9/16}.o2.h .md{aspect-ratio:16/9}
+.c2 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.c2 .tx{display:grid;gap:3px;padding:0 6px}
+.c2 b{font:700 1.125rem/1.22 var(--f);overflow-wrap:break-word;hyphens:auto}
+.c2 small{font:500 .94rem/1.3 var(--f);color:var(--c-mut)}
+.ck{position:absolute;top:8px;right:8px;z-index:2;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--c-ink);display:none;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.ck svg{width:18px;height:18px}
+.sel .ck{display:grid}
+.c2n{align-content:center;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:14px;min-height:76px;padding:12px 16px 12px 12px}
+.c2n .ic{width:44px;height:44px;border-radius:50%}
+.c2n .ic svg{width:22px;height:22px}
+.c2n .tx{padding:0}
+.c2n .ck{top:50%;margin-top:-15px;right:14px}
+.o2.n.cm .c2n{grid-template-columns:1fr;justify-items:start;align-content:center;padding:16px 14px}
+.vi{justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 6px 0 2px;background:none;border:0;color:var(--muted);font-weight:600;font-size:.95rem;cursor:pointer}
+.vi svg{width:16px;height:16px;color:var(--gold)}
+.vi:hover{color:var(--gold)}
+
+/* saída honesta */
+.fora{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:2px;padding:16px 18px;display:grid;gap:10px;margin-top:6px}
+.fora h2{font:700 .74rem/1.2 var(--f);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.fora ul{list-style:none;padding:0;display:grid;gap:10px}
+.fora li{color:var(--muted);font-size:.98rem}
+.fora b{color:var(--ink);font-weight:600}
+.dado{display:inline-block;font:600 .8rem/1.4 var(--f);letter-spacing:.02em;color:var(--gold);border:1px dashed var(--gold-dk);border-radius:2px;padding:.05rem .45rem}
+
+/* resultado */
+.s3g{display:grid;gap:26px;margin-top:4px}
+.s3g>*{min-width:0}
+.s3a{display:grid;gap:14px;align-content:start}
+.res{background:var(--cream);color:var(--c-ink);border-radius:4px;padding:12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;box-shadow:0 0 0 3px var(--gold)}
+.rth{position:relative;width:92px;aspect-ratio:16/10;border-radius:2px;overflow:hidden;background:var(--soft)}
+.rth.v{width:58px;aspect-ratio:9/16}
+.rth.ic{width:64px;aspect-ratio:1}
+.rth.ic svg{width:30px;height:30px}
+.rth img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rtx{display:grid;gap:3px}
+.rtx small{font:700 .7rem/1.2 var(--f);letter-spacing:.16em;text-transform:uppercase;color:var(--c-mut)}
+.rtx b{font:800 1.3rem/1.15 var(--f)}
+.rtx span{font:500 1.05rem/1.3 var(--f)}
+.rtx span b{font:700 1.05rem/1.3 var(--f)}
+.obs{grid-column:1/-1;border-top:1px solid var(--c-line);padding-top:10px;font:500 .92rem/1.45 var(--f);color:var(--c-mut)}
+.obs q{color:var(--c-ink);font-style:italic;quotes:"“" "”"}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:.9rem 1.4rem;background:var(--gold);color:var(--c-ink);border:2px solid var(--gold);border-radius:4px;font:700 1.08rem/1.2 var(--f);letter-spacing:.01em;text-decoration:none;cursor:pointer;text-align:center;transition:background .16s,transform .16s}
+.btn svg{width:22px;height:22px;transition:transform .16s}
+.btn.ghost{background:transparent;color:var(--ink);border-color:#4A4F5C;min-height:48px;font-size:1rem}
+.btn.sm{min-height:44px;padding:.55rem 1rem;font-size:.95rem}
+.note{font-size:.9rem;color:var(--muted)}
+.next{display:grid;gap:14px;align-content:start}
+.next h2{font:700 .74rem/1.2 var(--f);letter-spacing:.18em;text-transform:uppercase;color:var(--cream)}
+.next ol{list-style:none;padding:0;display:grid;gap:14px;counter-reset:s}
+.next li{counter-increment:s;display:grid;grid-template-columns:32px minmax(0,1fr);gap:2px 12px;align-items:start}
+.next li::before{content:counter(s);grid-row:span 2;width:30px;height:30px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;font:700 .9rem/1 var(--f);color:var(--gold)}
+.next li b{font-weight:700;color:var(--ink);line-height:1.3;padding-top:4px}
+.next li span{color:var(--muted);font-size:.97rem;line-height:1.45}
+.lnk{justify-self:start;display:inline-flex;align-items:center;min-height:44px;padding:0;background:none;border:0;color:var(--muted);font-weight:600;text-decoration:underline;text-decoration-color:var(--gold-dk);text-underline-offset:5px;cursor:pointer}
+.lnk:hover{color:var(--gold)}
+
+/* sem JavaScript */
+.nojs{list-style:none;padding:0;display:grid;gap:10px}
+.nojs a{display:flex;align-items:center;min-height:56px;padding:12px 16px;background:var(--cream);color:var(--c-ink);border-radius:4px;font-weight:700;font-size:1.125rem;text-decoration:none}
+
+/* faixas abaixo da dobra */
+.band{display:grid;gap:16px;padding-block:44px;border-top:1px solid var(--line)}
+.band>*{min-width:0}
+.big{font:800 clamp(1.55rem,4.6vw,2.4rem)/1.1 var(--f);letter-spacing:-.005em;text-wrap:balance}
+.big span{color:var(--gold)}
+.lead{color:var(--muted);font-size:1.05rem;max-width:56ch}
+
+/* portfólio completo (mesma grade da vitrine atual) */
+.pfh{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pfv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:14px}
+@media (max-width:820px){.pfv{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.pfh{grid-template-columns:1fr}.pfv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pfc{position:relative;display:block;width:100%;padding:0;margin:0;border:1px solid var(--line);border-radius:2px;background:var(--soft) center/cover no-repeat;overflow:hidden;cursor:pointer;color:var(--ink);text-align:left;font:inherit;min-width:0}
+.pf-h{aspect-ratio:16/9}.pf-v{aspect-ratio:9/16}
+.pfc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:var(--soft)}
+.pfc.off video{display:none}
+.pfc::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,9,13,.97) 0%,rgba(8,9,13,.88) 26%,rgba(8,9,13,.4) 50%,rgba(8,9,13,0) 74%);pointer-events:none}
+.pfc-t{position:absolute;left:0;right:0;bottom:0;padding:12px 14px;display:grid;gap:3px;z-index:1;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+.pfc-t strong{font:700 .95rem/1.2 var(--f)}
+.pfc-t em{font:600 .62rem var(--f);font-style:normal;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.pfc-p{position:absolute;top:10px;right:10px;z-index:1;width:34px;height:34px;border-radius:50%;background:rgba(8,9,13,.6);border:1px solid var(--gold);display:grid;place-items:center}
+.pfc-p::before{content:"";margin-left:3px;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent var(--gold)}
+.pfx{display:none;aspect-ratio:9/16;align-content:end;gap:10px;padding:16px;background:var(--cream);color:var(--c-ink);border-radius:2px;text-decoration:none;min-width:0}
+.pfx b{font:700 1.125rem/1.25 var(--f)}
+.pfx span{display:inline-flex;align-items:center;gap:8px;font:600 .95rem/1.3 var(--f);color:var(--c-mut)}
+.pfx svg{width:20px;height:20px;flex:none}
+@media (max-width:820px){.pfx{display:grid}.again{display:none!important}}
+.again{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-top:10px;padding:18px 20px;background:var(--surface);border:1px solid var(--line);border-radius:2px}
+.again p{color:var(--muted);max-width:54ch}
+.again b{color:var(--ink)}
+
+/* quem faz */
+.about{grid-template-columns:minmax(0,1fr);gap:28px}
+.vf{position:relative;aspect-ratio:4/5;width:100%;max-width:300px;border:1px solid var(--line);background:var(--soft);overflow:hidden}
+.vf>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vf i{position:absolute;z-index:1;width:22px;height:22px;border:2px solid var(--ink);filter:drop-shadow(0 0 2px rgba(0,0,0,.6))}
+.vf i:nth-of-type(1){top:12px;left:12px;border-right:0;border-bottom:0}.vf i:nth-of-type(2){top:12px;right:12px;border-left:0;border-bottom:0}
+.vf i:nth-of-type(3){bottom:12px;left:12px;border-right:0;border-top:0}.vf i:nth-of-type(4){bottom:12px;right:12px;border-left:0;border-top:0}
+.vf-r{position:absolute;z-index:1;top:17px;left:46px;font:700 .64rem var(--f);letter-spacing:.22em;color:var(--gold);text-shadow:0 1px 3px rgba(0,0,0,.75)}
+.about .stack{display:grid;gap:16px;align-content:center}
+.about h2 .wmi{font:600 1.18em/1 var(--f-wm);color:var(--gold);letter-spacing:0}
+.ph-b{border:1px dashed #4A4F5C;border-radius:2px;padding:14px 16px;color:var(--muted);display:grid;gap:6px;justify-items:start;max-width:60ch}
+.svcs{list-style:none;padding:0;display:grid;gap:0;max-width:60ch;counter-reset:sv}
+.svcs li{counter-increment:sv;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.svcs li:last-child{border-bottom:1px solid var(--line)}
+.svcs li::before{content:"0" counter(sv);font:800 .95rem/1.5 var(--f);color:var(--gold)}
+.svcs b{font-weight:700}
+.svcs span span{color:var(--muted)}
+
+/* rodapé */
+.foot{border-top:1px solid var(--line)}
+.fbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px;padding-block:18px 28px;font-size:.9rem;color:var(--muted)}
+.fbar a{display:inline-flex;align-items:center;min-height:44px}
+.fbar .wm{font-size:1.3rem;margin-right:4px}
+
+/* janela do vídeo inteiro (player do Google Drive) */
+.pfd{padding:0;border:0;margin:0;background:transparent;width:100%;height:100%;max-width:none;max-height:none;color:var(--ink)}
+.pfd::backdrop{background:rgba(5,6,8,.92)}
+.pfd-b{min-height:100%;display:grid;place-items:center;align-content:center;padding:16px}
+.pfd-w{display:grid;gap:10px;justify-items:start;max-width:100%}
+.pfd-top{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%}
+.pfd-top p{font:700 .85rem var(--f);letter-spacing:.1em;text-transform:uppercase;margin:0;min-width:0}
+.pfd-x{flex:none;width:44px;height:44px;border:1.5px solid var(--ink);border-radius:2px;background:transparent;color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer}
+.pfd-x:hover{border-color:var(--gold);color:var(--gold)}
+.pfd-f{background:#000;max-width:100%}
+.pfd-f.h{width:min(1100px,calc(100vw - 32px),calc((100vh - 150px)*16/9));aspect-ratio:16/9}
+.pfd-f.v{height:min(calc(100vh - 150px),calc((100vw - 32px)*16/9));aspect-ratio:9/16}
+.pfd-f iframe{display:block;width:100%;height:100%;border:0}
+.pfd-a{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+@media (min-width:760px){
+  .bar{padding-block:14px}
+  .brand{display:flex;align-items:baseline;gap:14px}
+  .wm{font-size:2rem}.tag{font-size:.8rem}
+  .proto{font-size:.64rem}
+  .quiz{padding-top:34px;padding-bottom:64px}
+  .step{gap:16px}
+  .c1s{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .c1{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;gap:0;padding:0;align-items:stretch}
+  .c1 .th{grid-column:1/-1;width:100%;height:auto;aspect-ratio:2.6/1;border-radius:4px 4px 0 0}
+  .c1 .th.ic svg{width:52px;height:52px}
+  .c1 .tx{padding:14px 0 16px 16px;align-self:center}
+  .c1 .ar{margin:0 16px 0 12px;align-self:center}
+  .c2s{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+  .o2.v{grid-column:span 1}.o2.h{grid-column:span 3}
+  .o2.n,.o2.n.cm{grid-column:1/-1;grid-template-rows:1fr}
+  .o2.n.cm .sp{display:none}
+  .o2.n.cm .c2n{grid-template-columns:44px minmax(0,1fr);justify-items:stretch;padding:12px 16px 12px 12px}
+  .o2.n.cd{grid-column:span var(--nd);grid-template-rows:1fr auto}
+  .o2.n.cd .sp{display:block}
+  .o2.n.cd .c2n{grid-template-columns:1fr;justify-items:start;align-content:center;padding:20px 18px}
+  .s3g{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px}
+  .res{padding:14px;gap:18px}
+  .rth{width:128px}.rth.v{width:72px}.rth.ic{width:72px}
+  .rtx b{font-size:1.5rem}
+  .band{padding-block:64px}
+  .about{grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:48px;align-items:center}
+  .vf{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<meta property="og:type" content="website"><meta property="og:title" content="Ramom Films · prévia 1 · Escolha o seu"><meta property="og:description" content="Começa perguntando o que você precisa filmar."><meta property="og:url" content="https://gabusallescontato-ai.github.io/ramom-previa/versoes/v1-escolha-o-seu/"><meta property="og:image" content="https://gabusallescontato-ai.github.io/ramom-previa/versoes/base/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"></head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <div class="brand"><span class="wm">Ramom</span><span class="tag">Filmmaker e editor de vídeo</span></div>
+    <span class="proto" title="Protótipo para avaliação, não publicado">Protótipo 1 de 5</span>
+  </div>
+</header>
+<main>
+  <section class="wrap quiz" id="quiz" aria-label="Pedido de orçamento em dois toques">
+    <noscript>
+      <div class="step">
+        <p class="prog-t">Pedido de orçamento</p>
+        <h1 class="q-h">O que você precisa filmar?</h1>
+        <p class="sub">Toque no tipo: o pedido de orçamento abre com ele já marcado.</p>
+        <ul class="nojs">
+          <li><a href="https://gabusallescontato-ai.github.io/ramom-previa/orcamento/#briefing?t=redes">Reels e redes</a></li>
+          <li><a href="https://gabusallescontato-ai.github.io/ramom-previa/orcamento/#briefing?t=youtube">YouTube</a></li>
+          <li><a href="https://gabusallescontato-ai.github.io/ramom-previa/orcamento/#briefing?t=cursos">Curso ou videoaulas</a></li>
+          <li><a href="https://gabusallescontato-ai.github.io/ramom-previa/orcamento/#briefing?t=evento">Evento</a></li>
+          <li><a href="https://gabusallescontato-ai.github.io/ramom-previa/orcamento/#briefing?t=institucional">Vídeo da empresa ou publicidade</a></li>
+          <li><a href="https://gabusallescontato-ai.github.io/ramom-previa/orcamento/#briefing?t=outro">Outro</a></li>
+        </ul>
+      </div>
+    </noscript>
+  </section>
+
+  <section class="wrap band" id="trabalhos" aria-labelledby="tr-h">
+    <p class="kick">Portfólio</p>
+    <h2 class="big" id="tr-h" tabindex="-1">Todos os <span>trabalhos</span></h2>
+    <p class="lead">Toque em um trabalho para ver o vídeo inteiro.</p>
+    <div id="pfg"></div>
+    <noscript>
+      <ul class="nojs">
+        <li><a href="https://drive.google.com/file/d/1cNyeMzTBZ1a-CYIvp99Q3QwOYl_-KdVJ/view">Venture Hub · Evento corporativo</a></li>
+        <li><a href="https://drive.google.com/file/d/1M3kctWkmVi8EL3D8fFCJkalAz-AsWwR-/view">Red Bull · Ativação universitária</a></li>
+        <li><a href="https://drive.google.com/file/d/1Gwx1aZan3_sjFo-XIhp7UwURIZEVoC33/view">Curso TikTok Live</a></li>
+        <li><a href="https://drive.google.com/file/d/1E44XcBTie1fw50L4ky8iUTvdh347eB7p/view">Cicatricure · Making of</a></li>
+        <li><a href="https://drive.google.com/file/d/1mlbfg9QjwELK7KR1lGJCuaESOS0oGn8S/view">Patriani · Maquete</a></li>
+        <li><a href="https://drive.google.com/file/d/1DeAOPWuGoKpRYol6rWoUeMYNnb-bJunu/view">Aura Beauty</a></li>
+        <li><a href="https://drive.google.com/file/d/1ndUyXLVcce60gqiQ4dxrFPdFHMUtKBfH/view">Plano-sequência</a></li>
+        <li><a href="https://drive.google.com/file/d/1Oi4oTdMuiVkd0lamDE2AwmF-8YiHc5od/view">Ponta Negra de drone</a></li>
+        <li><a href="https://drive.google.com/file/d/18JF-PQC_ZeNZnQE1KeZ_fRgSj_e2XmLD/view">Red Bull · GIF</a></li>
+      </ul>
+    </noscript>
+    <div class="again">
+      <p><b>Achou um com a cara do seu?</b> Toque nele e use “Pedir um assim”, ou volte para as duas perguntas.</p>
+      <a class="btn ghost" href="#quiz" data-quiz>Voltar para as perguntas</a>
+    </div>
+  </section>
+
+  <section class="wrap band about" aria-labelledby="qf-h">
+    <div class="vf"><img src="../base/img/ramom.webp" loading="lazy" decoding="async" width="640" height="800" alt="Foto do Ramom"><i></i><i></i><i></i><i></i><span class="vf-r">● REC</span></div>
+    <div class="stack">
+      <p class="kick">Quem faz</p>
+      <h2 class="big" id="qf-h"><span class="wmi">Ramom</span>, filmmaker e editor de vídeo</h2>
+      <div class="ph-b"><span class="dado">[dado do Ramom]</span><span>Duas ou três frases dele sobre quem é e como trabalha. Entra aqui quando ele mandar o texto.</span></div>
+      <ol class="svcs">
+        <li><span><b>Redes sociais e YouTube</b></span></li>
+        <li><span><b>Cursos e videoaulas</b></span></li>
+        <li><span><b>Cobertura de evento</b> <span>· corporativo, aniversário, feira, networking</span></span></li>
+      </ol>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap fbar">
+    <span><span class="wm">Ramom</span> Films · Filmmaker e editor de vídeo</span>
+    <span class="dado">[dado do Ramom: cidade, Instagram, e-mail e CNPJ]</span>
+    <span id="wa" hidden></span>
+    <a href="https://gabusallescontato-ai.github.io/ramom-previa/orcamento/#orcamento">Já tem um código? Abrir minha proposta</a>
+  </div>
+</footer>
+<script>
+(()=>{'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* Dados do Ramom: vazio = não aparece. whats só com números, com 55 e DDD. */
+const RAMOM={whats:''};
+/* Pedido completo no site de orçamento (prévia). Mesmo formato da pedir() da vitrine atual: #briefing?t=redes&ref=aura-beauty */
+const ORC='https://gabusallescontato-ai.github.io/ramom-previa/orcamento/';
+const pedir=(t,ref)=>ORC+'#briefing'+(t?'?t='+encodeURIComponent(t)+(ref?'&ref='+encodeURIComponent(ref):''):'');
+const M='../base/pf/';
+/* Portfólio real (igual ao PF da vitrine atual): título, tipo, arquivo do trecho, ID no Drive, formato (h deitado, v em pé), tipo de pedido, descrição */
+const PF=[['Venture Hub','Evento corporativo','venture-hub','1cNyeMzTBZ1a-CYIvp99Q3QwOYl_-KdVJ','h','evento',''],
+  ['Red Bull · Ativação universitária','Ação de marca','redbull-juca','1M3kctWkmVi8EL3D8fFCJkalAz-AsWwR-','h','evento',''],
+  ['Curso TikTok Live','Curso e videoaula','curso-tiktok-live','1Gwx1aZan3_sjFo-XIhp7UwURIZEVoC33','h','cursos',''],
+  ['Cicatricure · Making of','Publicidade','making-of-cicatricure','1E44XcBTie1fw50L4ky8iUTvdh347eB7p','h','institucional',''],
+  ['Patriani · Maquete','Reels imobiliário','patriani','1mlbfg9QjwELK7KR1lGJCuaESOS0oGn8S','v','redes',''],
+  ['Aura Beauty','Reels de marca','aura-beauty','1DeAOPWuGoKpRYol6rWoUeMYNnb-bJunu','v','redes',''],
+  ['Plano-sequência','Reels gravado sem cortes','plano-sequencia','1ndUyXLVcce60gqiQ4dxrFPdFHMUtKBfH','v','redes',''],
+  ['Ponta Negra de drone','Drone e tratamento de cor','drone-color','1Oi4oTdMuiVkd0lamDE2AwmF-8YiHc5od','v','redes',''],
+  ['Red Bull · GIF','Conteúdo para redes','redbull-gif','18JF-PQC_ZeNZnQE1KeZ_fRgSj_e2XmLD','v','redes','']];
+const W=Object.fromEntries(PF.map(d=>[d[2],d]));
+/* Pergunta 1 define o t (tipos do site de orçamento); a pergunta 2 mostra só os trechos daquele tipo e define o ref */
+const Q=[
+  {t:'redes',l:'Reels e redes',s:'Conteúdo para o perfil',img:'aura-beauty',refs:['aura-beauty','patriani','plano-sequencia','drone-color','redbull-gif'],q2:'São trabalhos reais do Ramom. Toque no que mais combina com o seu.'},
+  {t:'youtube',l:'YouTube',s:'Vídeos para o canal',ic:'yt',refs:['plano-sequencia','drone-color','redbull-gif'],estilo:1,q2:'Ainda não há vídeo de YouTube no portfólio. Estes três mostram o estilo de edição e cor.'},
+  {t:'cursos',l:'Curso ou videoaulas',s:'Gravação e edição de aulas',img:'curso-tiktok-live',refs:['curso-tiktok-live'],none:['Ainda não tenho referência','Sem problema: você conta no pedido o que imagina.'],q2:'Este é o curso que está no portfólio. Se não for parecido com o seu, tudo bem.'},
+  {t:'evento',l:'Evento',s:'Corporativo, aniversário, feira, networking',img:'venture-hub',refs:['venture-hub','redbull-juca'],q2:'Dois eventos que o Ramom filmou. Toque no que mais combina.'},
+  {t:'institucional',l:'Vídeo da empresa ou publicidade',s:'Institucional ou comercial',img:'making-of-cicatricure',refs:['making-of-cicatricure','patriani'],q2:'Os bastidores de uma publicidade e um vídeo imobiliário. Toque no que mais combina.'},
+  {t:'outro',l:'Outro',s:'Você explica no pedido',ic:'mais'}];
+const qOf=t=>Q.find(q=>q.t===t);
+const sv=(p,v='0 0 24 24')=>'<svg viewBox="'+v+'" aria-hidden="true" focusable="false">'+p+'</svg>';
+const st='fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
+const IC={
+  yt:sv('<rect x="6" y="12" width="36" height="25" rx="7" '+st+'/><path d="M20.5 19.5v10l8.5-5z" fill="currentColor"/>','0 0 48 49'),
+  mais:sv('<circle cx="13" cy="24" r="3.2" fill="currentColor"/><circle cx="24" cy="24" r="3.2" fill="currentColor"/><circle cx="35" cy="24" r="3.2" fill="currentColor"/>','0 0 48 48'),
+  ar:sv('<path d="M4.5 12h14M13 6l6 6-6 6" '+st+'/>'),
+  back:sv('<path d="M19.5 12h-14M11 6l-6 6 6 6" '+st+'/>'),
+  down:sv('<path d="M12 4.5v14M6 13l6 6 6-6" '+st+'/>'),
+  pen:sv('<path d="M4 20h4.2L19.4 8.8a2.1 2.1 0 0 0 0-3l-1.2-1.2a2.1 2.1 0 0 0-3 0L4 15.8z" '+st+'/><path d="M13.5 6.5l4 4" '+st+'/>'),
+  ck:sv('<path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>'),
+  play:sv('<path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/>')};
+let RM=false;try{RM=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+
+let S={s:1,t:null,ref:null};
+const prog=(n,label,back)=>'<div class="prog">'+(back?'<button type="button" class="back" data-back>'+IC.back+'Voltar</button>':'')+
+  '<span class="prog-t">'+label+'</span><span class="prog-b" aria-hidden="true"><i class="on"></i><i'+(n>1?' class="on"':'')+'></i></span></div>';
+const fora=()=>'<aside class="fora" aria-labelledby="fora-h"><h2 id="fora-h">Antes de seguir</h2><ul>'+
+  '<li><b>Procura tabela de preço?</b> Não tem. Cada projeto vira uma proposta por escrito, em pacotes, montada a partir do seu pedido.</li>'+
+  '<li><b>Quer filmar um show?</b> <span class="dado">[dado do Ramom: resposta para quem quer show, com a redação dele]</span></li></ul></aside>';
+
+function s1(){return prog(1,'Pergunta 1 de 2')+
+  '<h1 class="q-h" tabindex="-1">O que você precisa filmar?</h1><p class="sub">Dois toques e o seu pedido de orçamento já começa com o tipo marcado.</p>'+
+  '<div class="c1s">'+Q.map(q=>'<button type="button" class="c1'+(S.t===q.t?' sel':'')+'" data-t="'+q.t+'"><span class="th'+(q.ic?' ic':'')+'">'+
+    (q.img?'<img src="'+M+q.img+'.webp" alt="" decoding="async">':IC[q.ic])+'</span><span class="tx"><b>'+esc(q.l)+'</b><small>'+esc(q.s)+'</small></span><span class="ar">'+IC.ar+'</span></button>').join('')+'</div>'+
+  '<a class="down" href="#trabalhos" data-ver>Só quero ver os trabalhos'+IC.down+'</a>'}
+
+function s2(){const q=qOf(S.t),hs=q.refs.filter(r=>W[r][4]==='h'),vs=q.refs.filter(r=>W[r][4]==='v'),n=q.none||['Nenhum parecido, quero explicar','Você conta com as suas palavras no pedido.'];
+  const used=hs.length*3+vs.length,nd=used%6?6-used%6:0;
+  const card=r=>{const d=W[r];return'<div class="o2 '+d[4]+'"><button type="button" class="c2'+(S.ref===r?' sel':'')+'" data-ref="'+r+'"><span class="md"><video muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true" poster="'+M+r+'.webp" data-src="'+M+r+'.mp4"></video><span class="ck">'+IC.ck+'</span></span>'+
+    '<span class="tx"><b>'+esc(d[0])+'</b><small>'+esc(q.estilo?'Estilo de edição e cor':d[1])+'</small></span></button>'+
+    '<button type="button" class="vi" data-i="'+PF.indexOf(d)+'">'+IC.play+'Ver inteiro<span class="sr">: '+esc(d[0])+'</span></button></div>'};
+  return prog(2,'Pergunta 2 de 2',true)+'<p class="kick">'+esc(q.l)+'</p><h1 class="q-h" tabindex="-1">Qual destes tem mais a cara do que você quer?</h1><p class="sub">'+esc(q.q2)+'</p>'+
+  '<div class="c2s">'+hs.map(card).join('')+vs.map(card).join('')+
+  '<div class="o2 n'+(vs.length%2?' cm':'')+(nd?' cd" style="--nd:'+nd:'')+'"><button type="button" class="c2 c2n'+(S.ref===''?' sel':'')+'" data-ref=""><span class="ic">'+IC.pen+'</span><span class="tx"><b>'+esc(n[0])+'</b><small>'+esc(n[1])+'</small></span><span class="ck">'+IC.ck+'</span></button><span class="sp" aria-hidden="true"></span></div></div>'+fora()}
+
+function s3(){const q=qOf(S.t),d=S.ref?W[S.ref]:null,href=pedir(S.t,d?S.ref:'');
+  const th=d?'<span class="rth'+(d[4]==='v'?' v':'')+'"><img src="'+M+S.ref+'.webp" alt=""></span>':'<span class="rth ic">'+(q.ic?IC[q.ic]:IC.pen)+'</span>';
+  const ref=d?'parecido com <b>'+esc(d[0])+'</b>':(S.t==='outro'?'você conta no pedido o que precisa':'sem referência: você explica no pedido');
+  const obs=d?'<p class="obs">Nas observações do pedido já vai escrito: <q>Quero algo parecido com o trabalho "'+esc(d[0])+'" do portfólio.</q></p>':'';
+  const passos=[['Sobre você','Seu nome. O tipo de vídeo já vem marcado.'],
+    ['O projeto',S.t==='outro'?'Você conta o que precisa, a data e o local.':'Começa pelo objetivo e por onde o vídeo vai passar.'+(S.t==='evento'?' Se for aniversário ou festa, você marca aqui.':'')],
+    ['Exemplos',(d?'A sua referência já está escrita. ':'Se quiser, cole links de vídeos de que você gostou. ')+'A verba é opcional e tem “Prefiro não dizer”.'],
+    ['Enviar','Você confere e envia. O Ramom responde com uma proposta por escrito, em pacotes.']];
+  return prog(3,'Pronto',true)+'<h1 class="q-h" tabindex="-1">Seu pedido começa assim</h1>'+
+  '<div class="s3g"><div class="s3a"><div class="res">'+th+'<span class="rtx"><small>Tipo marcado</small><b>'+esc(q.l)+'</b><span>'+ref+'</span></span>'+obs+'</div>'+
+  '<a class="btn" href="'+esc(href)+'" data-pedido>Continuar meu pedido'+IC.ar+'</a><p class="note">Abre o pedido completo no site de orçamento do Ramom.</p></div>'+
+  '<div class="next"><h2>O que vem a seguir · 4 etapas</h2><ol>'+passos.map(p=>'<li><b>'+p[0]+'</b><span>'+p[1]+'</span></li>').join('')+'</ol>'+
+  '<button type="button" class="lnk" data-reset>Começar de novo</button></div></div>'+(S.t==='outro'?fora():'')}
+
+/* trechos: só carregam e tocam quando aparecem na tela; sem som; quem pede menos movimento vê só a imagem parada */
+let IO=null,IP=null;
+function watch(root){const vs=$$('video[data-src]',root);if(!vs.length)return;
+  vs.forEach(v=>{v.muted=true;v.addEventListener('error',()=>{const c=v.closest('.pfc');if(c)c.classList.add('off')},{once:true})});
+  const lazy=vs.filter(v=>v.dataset.poster);
+  if(!('IntersectionObserver' in window)){lazy.forEach(v=>v.poster=v.dataset.poster);return}
+  IP=IP||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.poster=e.target.dataset.poster;IP.unobserve(e.target)}}),{rootMargin:'400px 0px'});
+  lazy.forEach(v=>IP.observe(v));
+  if(RM)return;
+  IO=IO||new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.getAttribute('src'))v.src=v.dataset.src;const p=v.play();if(p&&p.catch)p.catch(()=>{})}else if(!v.paused)v.pause()}),{threshold:.35});
+  vs.forEach(v=>IO.observe(v))}
+function unwatch(root){$$('video',root).forEach(v=>{if(IO)IO.unobserve(v);v.pause();if(v.getAttribute('src')){v.removeAttribute('src');v.load()}})}
+
+function render(move){const el=$('#quiz');unwatch(el);
+  el.innerHTML='<div class="step s'+S.s+(move?' anim':'')+'">'+(S.s===1?s1():S.s===2?s2():s3())+'</div>';watch(el);
+  if(!move)return;const top=el.getBoundingClientRect().top;
+  if(top<0)scrollTo({top:0,behavior:RM?'auto':'smooth'});
+  const h=$('h1',el);if(h)h.focus({preventScroll:true})}
+function step(ns){S={...S,...ns};render(true);try{history.pushState({q:S},'')}catch(e){}}
+addEventListener('popstate',e=>{const q=e.state&&e.state.q;S=q?{...q}:{s:1,t:null,ref:null};render(true)});
+
+const pfCard=i=>{const d=PF[i];return'<button type="button" class="pfc pf-'+d[4]+'" data-i="'+i+'" style="background-image:url('+M+d[2]+'.webp)" aria-label="Assistir ao vídeo inteiro: '+esc(d[0])+'"><video muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true" data-poster="'+M+d[2]+'.webp" data-src="'+M+d[2]+'.mp4"></video><span class="pfc-t"><em>'+esc(d[1])+'</em><strong>'+esc(d[0])+'</strong></span><i class="pfc-p" aria-hidden="true"></i></button>'};
+const ix=o=>PF.map((d,i)=>d[4]===o?i:-1).filter(i=>i>=0);
+
+/* janela com o vídeo inteiro: player do Google Drive (pasta pública). Aberta da pergunta 2, oferece "Escolher este"; da galeria, "Pedir um assim". */
+let OPENER=null;
+function pfOpen(i,from,btn){const d=PF[+i];if(!d)return;let dg=$('#pfd');
+  if(!dg){dg=document.createElement('dialog');dg.id='pfd';dg.className='pfd';dg.setAttribute('aria-labelledby','pfd-t');
+    dg.innerHTML='<div class="pfd-b"><div class="pfd-w"><div class="pfd-top"><p id="pfd-t"></p><button type="button" class="pfd-x" aria-label="Fechar o vídeo">×</button></div><div class="pfd-f"><iframe allow="autoplay; fullscreen" allowfullscreen title="Vídeo do portfólio"></iframe></div><div class="pfd-a"><button type="button" class="btn sm pfd-pick">Escolher este</button><a class="btn sm pfd-ask">Pedir um assim</a><a class="btn sm ghost pfd-dr" target="_blank" rel="noopener">Não carregou? Abrir no Google Drive</a></div></div></div>';
+    document.body.appendChild(dg);
+    dg.addEventListener('click',e=>{if(e.target.closest('.pfd-x')||!e.target.closest('.pfd-w'))return dg.close();
+      if(e.target.closest('.pfd-pick')){const r=dg.dataset.ref;OPENER=null;dg.close();const b=$('.c2[data-ref="'+r+'"]');if(b)b.click()}});
+    dg.addEventListener('close',()=>{$('iframe',dg).src='about:blank';if(!RM)$$('video').forEach(v=>{if(v.dataset.was){v.dataset.was='';v.play().catch(()=>{})}});if(OPENER&&OPENER.isConnected)OPENER.focus()})}
+  OPENER=btn||null;
+  $$('video').forEach(v=>{v.dataset.was=v.paused?'':'1';v.pause()});
+  dg.dataset.ref=d[2];$('#pfd-t',dg).textContent=d[0];$('.pfd-f',dg).className='pfd-f '+d[4];
+  $('.pfd-pick',dg).hidden=from!=='q';$('.pfd-ask',dg).hidden=from==='q';$('.pfd-ask',dg).href=pedir(d[5],d[2]);
+  $('.pfd-dr',dg).href='https://drive.google.com/file/d/'+d[3]+'/view';
+  $('iframe',dg).src='https://drive.google.com/file/d/'+d[3]+'/preview';
+  if(dg.showModal){if(!dg.open)dg.showModal()}else dg.setAttribute('open','');$('.pfd-x',dg).focus()}
+
+let LOCK=false;
+const choose=(el,fn)=>{if(LOCK)return;LOCK=true;$$('.sel',el.parentElement.closest('.c1s,.c2s')).forEach(x=>x.classList.remove('sel'));el.classList.add('sel');setTimeout(()=>{LOCK=false;fn()},RM?90:260)};
+const goTo=(sel,h)=>{const t=$(sel);if(!t)return;t.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});const f=$(h,t);if(f)f.focus({preventScroll:true})};
+document.addEventListener('click',e=>{
+  const c1=e.target.closest('.c1[data-t]');if(c1){const t=c1.dataset.t;return choose(c1,()=>t==='outro'?step({s:3,t,ref:''}):step({s:2,t,ref:S.t===t?S.ref:null}))}
+  const c2=e.target.closest('.c2[data-ref]');if(c2){const r=c2.dataset.ref;return choose(c2,()=>step({s:3,ref:r}))}
+  const vi=e.target.closest('.vi[data-i]');if(vi)return pfOpen(vi.dataset.i,'q',vi);
+  const pc=e.target.closest('.pfc[data-i]');if(pc)return pfOpen(pc.dataset.i,'g',pc);
+  if(e.target.closest('[data-back]'))return step(S.s===3&&S.t!=='outro'?{s:2}:{s:1});
+  if(e.target.closest('[data-reset]'))return step({s:1,t:null,ref:null});
+  if(e.target.closest('[data-ver]')){e.preventDefault();return goTo('#trabalhos','h2')}
+  if(e.target.closest('[data-quiz]')){e.preventDefault();return goTo('#quiz','h1')}});
+
+$('#pfg').innerHTML='<div class="pfh">'+ix('h').map(pfCard).join('')+'</div><div class="pfv">'+ix('v').map(pfCard).join('')+(ix('v').length%2?'<a class="pfx" href="#quiz" data-quiz><b>Achou um com a cara do seu?</b><span>Volte para as duas perguntas'+IC.ar+'</span></a>':'')+'</div>';
+watch($('#pfg'));
+if(RAMOM.whats){const w=$('#wa');w.innerHTML='<a href="https://wa.me/'+esc(RAMOM.whats)+'" target="_blank" rel="noopener">WhatsApp</a>';w.hidden=false}
+render(false);
+try{history.replaceState({q:S},'')}catch(e){}
+})();
+</script>
+</body>
+</html>
