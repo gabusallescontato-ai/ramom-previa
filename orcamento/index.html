@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Peça seu orçamento de vídeo e abra a proposta com seu código, no celular ou no computador.">
+<meta name="description" content="Peça seu orçamento de vídeo em poucos minutos e receba uma proposta clara, para ver no celular ou no computador.">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ramom Films">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://gabusallescontato-ai.github.io/ramom-previa/orcamento/">
 <meta property="og:title" content="Prévia · Ramom Films · Orçamento de vídeo">
-<meta property="og:description" content="Peça seu orçamento de vídeo e abra a proposta com seu código, no celular ou no computador.">
+<meta property="og:description" content="Peça seu orçamento de vídeo em poucos minutos e receba uma proposta clara, para ver no celular ou no computador.">
 <meta property="og:image" content="https://gabusallescontato-ai.github.io/ramom-previa/orcamento/img/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Ramom Films: seu orçamento de vídeo, sem vai e vem.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Prévia · Ramom Films · Orçamento de vídeo">
-<meta name="twitter:description" content="Peça seu orçamento de vídeo e abra a proposta com seu código, no celular ou no computador.">
+<meta name="twitter:description" content="Peça seu orçamento de vídeo em poucos minutos e receba uma proposta clara, para ver no celular ou no computador.">
 <meta name="twitter:image" content="https://gabusallescontato-ai.github.io/ramom-previa/orcamento/img/og.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314171A'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23E3C663'/%3E%3C/svg%3E">
 <title>Prévia · Ramom Films</title>
@@ -107,7 +107,6 @@ textarea{resize:vertical;line-height:1.45}
 .sendbar{position:sticky;bottom:0;z-index:2;background:var(--bg);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
 .pk-it{grid-column:1/-1;margin:8px 0 2px;display:grid;gap:6px;color:var(--ink)}.pk-it>span{display:block}
 .pk-it small{display:block;color:var(--muted)}
-.foot a.adm{font-size:.72rem;color:var(--muted);text-decoration:none}
 .foot a.vt{color:var(--muted)}
 .intro{margin-top:6px}
 .pfd-a{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -333,16 +332,60 @@ const pickSt=s=>{const o={};if(!s)return o;['name','tagline','city','whats','ins
 const safeUrl=u=>/^https?:\/\//i.test(u)?u:'https://'+String(u).replace(/^[a-z]+:/i,'').replace(/^\/+/,'');
 /*@ini pf*/
 /* Portfólio real (pasta pública do Ramom no Google Drive): título, tipo, arquivo do trecho em pf/, ID do vídeo no Drive, formato (h deitado, v em pé),
-   tipo de pedido que o botão "Pedir um assim" marca, e uma linha de descrição (vazia até o Ramom mandar; vazia não aparece). */
-const PF=[['Venture Hub','Evento corporativo','venture-hub','1cNyeMzTBZ1a-CYIvp99Q3QwOYl_-KdVJ','h','evento',''],
-  ['Red Bull · Ativação universitária','Ação de marca','redbull-juca','1M3kctWkmVi8EL3D8fFCJkalAz-AsWwR-','h','evento',''],
-  ['Curso TikTok Live','Curso e videoaula','curso-tiktok-live','1Gwx1aZan3_sjFo-XIhp7UwURIZEVoC33','h','cursos',''],
-  ['Cicatricure · Making of','Publicidade','making-of-cicatricure','1E44XcBTie1fw50L4ky8iUTvdh347eB7p','h','institucional',''],
-  ['Patriani · Maquete','Reels imobiliário','patriani','1mlbfg9QjwELK7KR1lGJCuaESOS0oGn8S','v','redes',''],
-  ['Aura Beauty','Reels de marca','aura-beauty','1DeAOPWuGoKpRYol6rWoUeMYNnb-bJunu','v','redes',''],
-  ['Plano-sequência','Reels gravado sem cortes','plano-sequencia','1ndUyXLVcce60gqiQ4dxrFPdFHMUtKBfH','v','redes',''],
-  ['Ponta Negra de drone','Drone e tratamento de cor','drone-color','1Oi4oTdMuiVkd0lamDE2AwmF-8YiHc5od','v','redes',''],
-  ['Red Bull · GIF','Conteúdo para redes','redbull-gif','18JF-PQC_ZeNZnQE1KeZ_fRgSj_e2XmLD','v','redes','']];
+   tipo de pedido que o botão "Pedir um assim" marca, uma linha de descrição (vazia até o Ramom mandar; vazia não aparece) e a pasta do Drive
+   (h HORIZONTAL, v VERTICAL, rb REDBULL - GIFS; é o filtro da vitrine). Os PF_DEST primeiros são os destaques: aparecem primeiro na vitrine
+   e são os únicos que entram na proposta e no PDF. Os outros aparecem na vitrine em "Ver mais trabalhos". */
+const PF=[['Venture Hub','Evento corporativo','venture-hub','1cNyeMzTBZ1a-CYIvp99Q3QwOYl_-KdVJ','h','evento','','h'],
+  ['Red Bull · Ativação universitária','Ação de marca','redbull-juca','1M3kctWkmVi8EL3D8fFCJkalAz-AsWwR-','h','evento','','h'],
+  ['Curso TikTok Live','Curso e videoaula','curso-tiktok-live','1Gwx1aZan3_sjFo-XIhp7UwURIZEVoC33','h','cursos','','h'],
+  ['Cicatricure · Making of','Publicidade','making-of-cicatricure','1E44XcBTie1fw50L4ky8iUTvdh347eB7p','h','institucional','','h'],
+  ['Patriani · Maquete','Reels imobiliário','patriani','1mlbfg9QjwELK7KR1lGJCuaESOS0oGn8S','v','redes','','v'],
+  ['Aura Beauty','Reels de marca','aura-beauty','1DeAOPWuGoKpRYol6rWoUeMYNnb-bJunu','v','redes','','v'],
+  ['Plano-sequência','Reels gravado sem cortes','plano-sequencia','1ndUyXLVcce60gqiQ4dxrFPdFHMUtKBfH','v','redes','','v'],
+  ['Ponta Negra de drone','Drone e tratamento de cor','drone-color','1Oi4oTdMuiVkd0lamDE2AwmF-8YiHc5od','v','redes','','v'],
+  ['Red Bull · GIF','Conteúdo para redes','redbull-gif','18JF-PQC_ZeNZnQE1KeZ_fRgSj_e2XmLD','v','redes','','rb'],
+  ['Tim Log · Aula de logística','Curso e videoaula','tim-log','1TD7PzyGzNtC8T3k4dDFwxDkMHYk1BvQm','h','cursos','','h'],
+  ['Tim Log · Aula 2','Curso e videoaula','tim-log-2','1D2wmHgMIktuJrRyayVWKy0pBGH-gU4dE','h','cursos','','h'],
+  ['Cohab · Treinamento de compliance','Treinamento corporativo','cohab-compliance','1lqfu80PZvGEK_17v29Me5kBfjaKr5vfN','h','cursos','','h'],
+  ['Red Bull · Parque Portugal','Ação de marca','redbull-parque-portugal','1JiQzD0qUmjnuwa_4IlAOpZx_GUW9u6Li','h','evento','','h'],
+  ['Curso TikTok Live · Página de vendas','Vídeo de vendas','pagina-de-vendas-tiktok-live','1-DIk9p-FjAH1bdpXlDM8oARBQHbOkdIK','h','institucional','','h'],
+  ['TikTok Shop · Vídeo para o YouTube','YouTube','tiktok-shop-youtube','1ZGtjzxBuY0_fjQ7XzmRiQs_CLKoUiFuW','h','youtube','','h'],
+  ['Genomma · Making of 25 anos','Publicidade','genomma-25-anos','18yTXTzW8tH0VrYFi8NPSvPTOp5XwmifI','h','institucional','','h'],
+  ['Tío Nacho · Making of','Publicidade','tio-nacho','1cY05kgmCcNS-t23lQ9TnBoeBoO-tNSSi','h','institucional','','h'],
+  ['Aniversário · Aftermovie','Cobertura de festa','aniversario-rosana','17vTLDCZ2ZwWOzStuiBAb0CDl5c3bEHod','h','evento','','h'],
+  ['Ponta Negra · Drone 4K','Drone','drone-ponta-negra','1EQlbVXpLq8g2hcppEZvPt-K6s2sJqpGk','h','outro','','h'],
+  ['Patriani · Parque Prado','Reels imobiliário','patriani-parque-prado-reels','1Erad_RDSoPR_Sp5dAS8uc_bzX5Vxko1S','v','redes','','v'],
+  ['Patriani · Parque Prado, produto','Vídeo de produto','patriani-parque-prado-produto','1ee8ldOKc3gxhbw54JkVhLx1bAnACDSxm','v','redes','','v'],
+  ['Patriani · Maquete do produto','Vídeo de produto','maquete-patriani-produto','1nbt1zqRt1jo7YHjWUVVLqm0EXU0MpI_C','v','redes','','v'],
+  ['Eduardo Maquete · Produto','Vídeo de produto','eduardo-maquete-produto','1vEk1L2SNVE0FYAjB6ToOccx2ATB3LPcR','v','redes','','v'],
+  ['Eduardo Maquete · Trend','Trend para redes','eduardo-maquete-trend','1tTYliAEVvMNr4-MPFiT7LSN_I2tCY9eG','v','redes','','v'],
+  ['Eduardo Maquete · Processo','Trend para redes','processo-maquete','11VhlUSmpy9s6SCmcYElaamp4yGPz4Elv','v','redes','','v'],
+  ['Eduardo Maquete · O que são','Trend para redes','eduardo-maquete-o-que-sao','1ckRVaM6QzJotSly3_tXwY-uwOTtemtb5','v','redes','','v'],
+  ['Óticas Gazzeta · Experiência','Reels de marca','oticas-gazzeta-experiencia','15YotCCUdi1opkDNkzMxUsgR3BjA-3Ch_','v','redes','','v'],
+  ['Óticas Gazzeta · Coleção Triazz','Reels de produto','oticas-gazzeta-triazz','1v0IBT_pqFnsjBcJG3sn9p75ZYK9ldrHs','v','redes','','v'],
+  ['Óticas Gazzeta · Publicidade','Publicidade para redes','oticas-gazzeta-publicidade','1J0r3iLrO_bHgQLeWojfLupVSDYVcv6c9','v','redes','','v'],
+  ['Ideal Veículos','Reels de produto','ideal-veiculos','1ieHzp_rPmGFxniyUJDPuMrMNryI0a8Rj','v','redes','','v'],
+  ['Calendário Helena Ferrari','Reels de produto','calendario-helena-ferrari','1hpl-4E__qDf-Z5052qUqxuv1TyYMbpGK','v','redes','','v'],
+  ['IA da Agência Access','Reels de produto','ia-agencia-access','1aCTH4h6kVGBuDLctkIP1kmAtar_TNWR-','v','redes','','v'],
+  ['Recrutamento Access','Vídeo para anúncio','vsl-recrutamento-access','17AtJWM6X9RNMhnp5PVOjdzYeX1MIm_xc','v','institucional','','v'],
+  ['Monetizando com o TikTok','Série para redes','monetizando-ttk','1AGPCe2KfddPAmQGq1fWu8ssXSI-Bh_y3','v','redes','','v'],
+  ['Streamer TikTok Live','Entrevista','streamer-tiktok-live','1456-iiNb0ijtePFKYC-pyRhjkN6DDW6r','v','redes','','v'],
+  ['Rinoplastia','Medicina','rinoplastia','1IsMqlvrPEvhSjN_BCc8Y-5ZcpeDTOfbn','v','institucional','','v'],
+  ['Floripa Festival','Trend de evento','floripa-festival','1UP79XXZv31I4Lg4zUe48vrrMPnZSXR2F','v','evento','','v'],
+  ['Aniversário de superação','Cobertura de evento','aniversario-superacao','1-5wlyl8aBmsaRn57Jvop5QcuA1BoiTXl','v','evento','','v'],
+  ['Anúncio de atração','Anúncio de festa','anuncio-atracao','1Qu2mmi8BwYqFE28YffyX8WsdczVZypnE','v','redes','','v'],
+  ['Feliz sem Glúten','Trend de comida','feliz-sem-gluten','1bqE3rn9426Gt9Q6jk-hKj_uucC2vAnzS','v','redes','','v'],
+  ['Placa de 5 anos','Trend para redes','placa-5-anos','1vbQyPO-661NM9sZ73UrhPQ7gByQ8e9mu','v','redes','','v'],
+  ['HBAR · Campanha viral','Campanha para redes','hbar','18oB41492oSSY6WBtiauxyG2vDGI05_Ze','v','redes','','v'],
+  ['Série estilo The Office','Série para redes','serie-the-office','19MWJXadt52Ptz4ztaRtcnDoBD5rI70aZ','v','redes','','v'],
+  ['Série Live TikTok','Série para redes','serie-live-tiktok','1DixumcLxbcKs_jOgNxjM43X5Rjq7T6wy','v','redes','','v'],
+  ['5 erros no TikTok Shop','Reels viral','cinco-erros-tiktokshop','1IDfT0Uja_1S3oETDYJL4Mc2MAQPdvmYp','v','redes','','v'],
+  ['Morango do amor','Reels viral','morango-do-amor','1Op3oSvjtO3HVcnxJ4sqzvSySsWLQ4ECC','v','redes','','v'],
+  ['Depoimento','Reels de depoimento','depoimento-reels','1WcNzvSF-ACMiUlahXwdYuJD_nfJV1O6j','v','redes','','v'],
+  ['Color grading · Reels','Tratamento de cor','color-reels-rf','1v36M8ZpSdF6LiVnCN-q-9mtYgA535Ohc','v','redes','','v'],
+  ['Red Bull · GIF Poco Loco','Conteúdo para redes','redbull-gif-poco-loco','1mQzj2fJIxDHD8wV2B-ufmZk7iMI_kaQv','v','redes','','rb'],
+  ['Red Bull · GIF Trote','Conteúdo para redes','redbull-gif-trote-3','1zcAKYLSFhag7qbiFGv92Hgr2JE6SW42f','v','redes','','rb']];
+const PF_DEST=Math.min(9,PF.length);
 /*@fim pf*/
 const ytThumb=u=>{const m=String(u).match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/)([\w-]{11})/);return m?'https://i.ytimg.com/vi/'+m[1]+'/hqdefault.jpg':''};
 /* junta o bloco RAMOM (no código) com as Configurações: o que está nas Configurações vale primeiro; o bloco preenche o que falta */
@@ -623,7 +666,7 @@ const stepB=(n,title,desc,fm)=>{let L;const lh=fm.b*1.38,ind=fm.h2*.95;return{af
     c.font=fo(400,fm.b*.95,FB);c.fillStyle=MUT;lines(c,L,x+ind,y+fm.b*1.5,fm.b*.95,lh)}}};
 /* imagens paradas do portfólio para a proposta; em arquivo aberto direto do disco o navegador bloqueia ler o canvas, então ali sai só o título */
 const PFIMG={};
-const pfImgs=()=>Promise.all(PF.map(d=>PFIMG[d[2]]||(PFIMG[d[2]]=new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src='pf/'+d[2]+'.jpg'}))));
+const pfImgs=()=>Promise.all(PF.slice(0,PF_DEST).map(d=>PFIMG[d[2]]||(PFIMG[d[2]]=new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src='pf/'+d[2]+'.jpg'}))));
 /* foto de "Quem faz" na proposta: mesmo arquivo do quadro da página inicial */
 let RIMG;const retImg=()=>RIMG||(RIMG=new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src='img/ramom.jpg'}));
 const aboutB=(im,bio,fm)=>{let L,H,pw,ph;const lh=fm.b*1.48,g=fm.b*1.1;return{after:fm.b*.9,
@@ -663,7 +706,7 @@ function buildBlocks(P,x,fm){const B=[],t=P.terms||{},tot=totalOf(P,x.sel),many=
   const sx=x.studio||{},dep=(sx.depo||[]).filter(d=>d[0]),por=(sx.portfolio||[]).filter(d=>d[1]),pim=x.pfi||[];
   {H('Quem faz');if(x.ret)B.push(aboutB(x.ret,sx.bio||'',fm));else if(sx.bio)B.push(body(sx.bio));
     dep.forEach(d=>{B.push(tx('“'+d[0]+'”',{f:fo(500,fm.b*1.05,FB),fs:fm.b*1.05,lh:fm.b*1.55,pre:fm.b*.4,after:fm.b*.25}));B.push(tx(String(d[1]||'').toUpperCase(),{f:fo(600,fm.s,FD),fs:fm.s,lh:fm.s*1.7,col:CY,after:fm.b*.7}))});
-    B.push(sub('Portfólio · vídeos completos no site',fm));for(let i=0;i<PF.length;i+=3)B.push(pfRow(PF.slice(i,i+3).map((d,k)=>({d,im:pim[i+k]})),fm));
+    B.push(sub('Portfólio · vídeos completos no site',fm));for(let i=0;i<PF_DEST;i+=3)B.push(pfRow(PF.slice(i,Math.min(i+3,PF_DEST)).map((d,k)=>({d,im:pim[i+k]})),fm));
     if(por.length){B.push(sub('Mais vídeos',fm));por.forEach(d=>B.push(kv(d[0]||'Vídeo',String(d[1]).replace(/^https?:\/\//,''),fm)))}}
   H(many?'Opções de investimento':'Investimento');
   P.packages.forEach((k,i)=>B.push(pkg(k,{per:per(P),chosen:many&&i===x.sel.pkg,prices:P.showPrices,tag:!many?'O QUE ESTÁ INCLUSO':i===x.sel.pkg?(x.picked?'SUA ESCOLHA':'RECOMENDADO'):i===P.rec?'RECOMENDADO':'OPÇÃO'},fm)));
@@ -778,10 +821,10 @@ const slateForm=()=>'<form class="slate" data-f="openCode"><div class="clap" ari
 /* ---------- telas públicas ---------- */
 const wordmark=()=>{const n=String(pub().name||'').trim().split(/\s+/);return'<span class="wm">'+esc(n[0]||'')+'</span>'+(n.length>1?'<span class="wm2">'+esc(n.slice(1).join(' '))+'</span>':'')};
 const exTag='<span class="ex">Exemplo</span>';
-function shell(inner){const st=pub(),tel=telTxt();return'<a class="skip" href="#app" data-a="skip">Pular para o conteúdo</a><header class="top"><div class="wrap bar"><a href="#briefing" class="brand">'+wordmark()+'</a><nav>'+
+function shell(inner){const st=pub(),tel=telTxt();return'<a class="skip" href="#app" data-a="skip">Pular para o conteúdo</a><header class="top"><div class="wrap bar"><a href="'+URLS.vitrine+'" class="brand">'+wordmark()+'</a><nav>'+
   (V.name==='estudio'?'<a href="#briefing">Ver o site</a>':'<a href="#briefing">Pedir orçamento</a><a href="#orcamento">Meu orçamento</a>')+'</nav></div></header><main class="wrap" id="conteudo">'+inner+
   (X.copy?'<div class="card"><p><b>Selecione e copie o texto:</b></p><textarea id="copybox" readonly rows="7">'+esc(X.copy)+'</textarea><div><button type="button" class="btn sm ghost" data-a="closeCopy">Fechar</button></div></div>':'')+
-  '</main><footer class="wrap foot"><span>'+esc([st.name,st.city,st.insta,st.email].filter(Boolean).join(' · '))+'</span>'+(idLine(st)?'<span>'+esc(idLine(st))+'</span>':'')+(tel?'<a target="_blank" rel="noopener" href="https://wa.me/'+waNum()+'">WhatsApp '+tel+'</a>':'')+'<a class="vt" href="'+URLS.vitrine+'">Ver trabalhos</a><a class="adm" href="#estudio">Área do profissional</a></footer><div id="toast" role="status" aria-live="polite"></div>'}
+  '</main><footer class="wrap foot"><span>'+esc([st.name,st.city,st.insta,st.email].filter(Boolean).join(' · '))+'</span>'+(idLine(st)?'<span>'+esc(idLine(st))+'</span>':'')+(tel?'<a target="_blank" rel="noopener" href="https://wa.me/'+waNum()+'">WhatsApp '+tel+'</a>':'')+'<a class="vt" href="'+URLS.vitrine+'#trabalhos">Ver trabalhos</a></footer><div id="toast" role="status" aria-live="polite"></div>'}
 const pfCards=por=>'<div class="pfg">'+por.map((d,i)=>{const im=ytThumb(d[1]),st=' style="--h:'+((200+i*47)%360)+(im?';--img:url('+im+')':'')+'"';
   return'<a class="pf"'+st+' target="_blank" rel="noopener" href="'+esc(safeUrl(d[1]))+'"><b>'+String(i+1).padStart(2,'0')+'</b><h3>'+esc(d[0]||'Vídeo')+'</h3><span>Assistir</span></a>'}).join('')+'</div>';
 function vBrief(){const d=D,st=V.step||0,names=['Sobre você','O projeto','Exemplos','Enviar'],bad=k=>st===0&&X.bad.includes(k);let body='';
@@ -795,13 +838,13 @@ function vBrief(){const d=D,st=V.step||0,names=['Sobre você','O projeto','Exemp
     '<p class="note">O botão abre o WhatsApp'+(telTxt()?' de '+esc(pub().name)+', no número '+telTxt()+',':'')+' com as respostas já escritas'+(waNum()?'':'. Escolha o contato de '+esc(pub().name))+'. É só tocar em enviar. O código no fim da mensagem é o do seu pedido: não apague, ele monta o orçamento automaticamente.</p>'+
     '<div class="row sendbar"><a class="btn" target="_blank" rel="noopener" data-sent="brief" href="'+esc(wa(msg))+'">Enviar pelo WhatsApp</a><button type="button" class="btn ghost" data-a="copyBrief">Copiar respostas</button></div>'}
   const miss=X.miss&&st===1?'<div class="note warn" id="miss" role="alert"><p><b>Faltou:</b> '+esc(X.miss.join(', '))+'. Essas respostas ajudam a acertar o preço. Quer continuar mesmo assim?</p><div class="row"><button type="button" class="btn sm" data-a="briefSkip">Continuar mesmo assim</button><button type="button" class="btn sm ghost" data-a="briefFill">Vou preencher</button></div></div>':'';
-  return'<section class="narrow"><div><p class="eyebrow">Etapa '+(st+1)+' de 4 · '+names[st]+'</p><h1>'+(st===3?(X.sent==='brief'?'Quase lá':'Confira e envie'):'Pedir orçamento')+'</h1>'+(st===0?'<p class="meta intro">Leva uns dois minutos. <button type="button" class="lnk" data-a="demo">Ver um exemplo de proposta</button> · <a href="'+URLS.vitrine+'">Ver trabalhos</a></p>':'')+'</div>'+
+  return'<section class="narrow"><div><p class="eyebrow">Etapa '+(st+1)+' de 4 · '+names[st]+'</p><h1>'+(st===3?(X.sent==='brief'?'Quase lá':'Confira e envie'):'Pedir orçamento')+'</h1>'+(st===0?'<p class="meta intro">Leva uns dois minutos.</p>':'')+'</div>'+
     (X.restored&&!X.reset?'<p class="note" data-restored>Recuperamos o que você já tinha preenchido neste aparelho. <button type="button" class="lnk" data-a="briefReset">Começar de novo</button></p>':'')+(X.err?'<p class="err" id="brief-err">'+esc(X.err)+'</p>':'')+
     '<form data-f="briefNext" class="stack">'+body+'<div class="row">'+(st>0?'<button type="button" class="btn ghost" data-a="briefBack">Voltar</button>':'')+(st<3?'<button class="btn">Continuar</button>':'')+'</div>'+miss+(X.err?'<p class="err" role="alert">'+esc(X.err)+'</p>':'')+'</form>'+
     (X.reset?'<div class="note reset" role="group" aria-label="Começar de novo"><p><b>Apagar todas as respostas?</b> Não dá para desfazer.</p><div class="row"><button type="button" class="btn sm" data-a="briefResetGo">Sim, apagar</button><button type="button" class="btn sm ghost" data-a="briefResetNo">Cancelar</button></div></div>':
      st===3?'<p class="reset"><button type="button" class="lnk danger" data-a="briefReset">Começar de novo</button></p>':'')+'</section>'}
 function vClient(){PAINT=null;
-  if(!C)return'<section class="narrow"><div><p class="eyebrow">Meu orçamento</p><h1>Abrir minha proposta</h1></div><p class="lead">Esta parte é para quem já recebeu a proposta: digite o código que veio na mensagem. Ainda não pediu? <a href="#briefing">Peça o seu orçamento</a>.</p>'+slateForm()+'<p class="meta">Quer ver como fica uma proposta? <button type="button" class="lnk" data-a="demo">Ver um exemplo</button></p></section>';
+  if(!C)return'<section class="narrow"><div><p class="eyebrow">Meu orçamento</p><h1>Abrir minha proposta</h1></div>'+slateForm()+'<p class="meta">Quer ver como fica uma proposta? <button type="button" class="lnk" data-a="demo">Ver um exemplo</button></p></section>';
   const ps=C.data.props;if(!ps.length)return'<section class="narrow"><h1>Olá, '+esc(C.data.name)+'</h1><p class="lead">Seu orçamento ainda está sendo preparado. Assim que ficar pronto, ele aparece aqui com este mesmo código.</p><div><button type="button" class="lnk" data-a="leave">Usar outro código</button></div></section>';
   const P=ps.find(p=>p.id===V.pid)||ps[ps.length-1];V.pid=P.id;const s=getSel(P),tot=totalOf(P,s),o=V.orient||P.orient||(innerWidth<760?'v':'h'),many=P.packages.length>1;
   PAINT={P,x:{orient:o,client:C.data.name,sel:s,studio:pub(),picked:!!SELMEM[P.id]||!!(ls.get('rs-sel')||{})[P.id]}};
@@ -1002,9 +1045,9 @@ document.addEventListener('input',e=>{const el=e.target,p=el.dataset&&el.dataset
   setp(p,v);touched(p);calcAll();if(R.c&&R.c.sentSig)document.querySelectorAll('[data-sn]').forEach(x=>x.innerHTML=sentNote(R.c));if(X.bad.length){X.bad=[];document.querySelectorAll('[aria-invalid="true"]').forEach(x=>x.removeAttribute('aria-invalid'));document.querySelectorAll('.fld.bad').forEach(x=>x.classList.remove('bad'))}});
 document.addEventListener('change',e=>{const el=e.target;if(!el.dataset)return;if(el.dataset.ch)run(CH[el.dataset.ch],el);else if(el.dataset.re!=null)setTimeout(render,0)});
 /* tipo de vídeo marcado vindo da vitrine: #briefing?t=redes&ref=aura-beauty (t = chave de TYPES; ref = arquivo do trabalho no PF, opcional).
-   Faz o mesmo que o antigo "Pedir um assim": marca o tipo e, se as observações estiverem vazias, cita o trabalho. Depois limpa o endereço. */
+   Marca o tipo e põe o trabalho, com o link do vídeo, no campo "Tem algum vídeo que você gostou?" (refs), sem repetir. Depois limpa o endereço. */
 function preBrief(qs){let p;try{p=new URLSearchParams(qs)}catch(e){return false}const t=p.get('t'),w=PF.find(d=>d[2]===p.get('ref'));if(!TYPES[t])return false;
-  D.t=t;if(w&&!D.obs)D.obs='Quero algo parecido com o trabalho "'+w[0]+'" do portfólio.';ls.set('rs-draft',D);return true}
+  D.t=t;if(w){const u='https://drive.google.com/file/d/'+w[3]+'/view',r=String(D.refs||'').trim();if(!r.includes(u))D.refs=(r?r+'\n':'')+'Quero algo parecido com "'+w[0]+'" do portfólio: '+u}ls.set('rs-draft',D);return true}
 function readHash(){let h=location.hash.slice(1),pre=false;
   if(h.startsWith('o=')){if(LINK!==h.slice(2))C=null;LINK=h.slice(2);ls.set('rs-link',LINK);V.name='orcamento';return true}
   if(h.startsWith('b=')){try{OV=pickSt(JSON.parse(td.decode(unb64(h.slice(2)))));ss.set('rs-st',OV)}catch(e){}V.name='briefing';return true}
