@@ -236,6 +236,10 @@ a[aria-busy="true"]{cursor:progress;opacity:.7}
 .noite .arr button{border-color:var(--nightln);color:var(--nightink)}
 .noite .arr button:hover{background:var(--nightink);color:var(--ink)}
 .tira{display:grid;grid-auto-flow:column;grid-auto-columns:min(64%,236px);gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.tmais{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;scroll-snap-type:none;margin-top:18px}
+@media (min-width:760px){.tmais{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1100px){.tmais{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.tmb{margin-top:10px}
 .tb{scroll-snap-align:start;display:grid;align-content:start;gap:10px;min-width:0}
 .tb-m{position:relative;display:block;width:100%;aspect-ratio:4/5;padding:0;border:0;border-radius:2px;overflow:hidden;background:var(--ink);cursor:pointer;color:var(--paper)}
 .tb-m img,.tb-m video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -345,7 +349,7 @@ a[aria-busy="true"]{cursor:progress;opacity:.7}
   *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
 </style>
-<meta property="og:type" content="website"><meta property="og:title" content="Ramom Films · prévia 4 · Proposta à mostra"><meta property="og:description" content="Mostra o caminho até a proposta sob medida."><meta property="og:url" content="https://gabusallescontato-ai.github.io/ramom-previa/versoes/v4-proposta-a-mostra/"><meta property="og:image" content="https://gabusallescontato-ai.github.io/ramom-previa/versoes/base/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"></head>
+<meta property="og:type" content="website"><meta property="og:title" content="Ramom Films · prévia 4 · Proposta à mostra"><meta property="og:description" content="Mostra o caminho até a proposta sob medida."><meta property="og:url" content="https://gabusallescontato-ai.github.io/ramom-previa/versoes/v4-proposta-a-mostra/"><meta property="og:image" content="https://gabusallescontato-ai.github.io/ramom-previa/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"></head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
@@ -514,7 +518,7 @@ a[aria-busy="true"]{cursor:progress;opacity:.7}
           <i class="ln" style="width:96%"></i><i class="ln" style="width:88%"></i><i class="ln" style="width:64%"></i>
           <div class="pg-row"><span>Frequência</span><span>Mensal</span></div>
           <p class="pg-c" style="margin-top:1.1em">Cena 02</p><p class="pg-t">Quem faz</p>
-          <div class="pg-who"><img src="../base/img/ramom.webp" alt="" loading="lazy" decoding="async"><div><i class="ln" style="width:100%"></i><i class="ln" style="width:92%"></i><i class="ln" style="width:70%"></i><i class="ln" style="width:84%"></i></div></div>
+          <div class="pg-who"><img src="../../img/ramom.webp" alt="" loading="lazy" decoding="async"><div><i class="ln" style="width:100%"></i><i class="ln" style="width:92%"></i><i class="ln" style="width:70%"></i><i class="ln" style="width:84%"></i></div></div>
           <div class="pg-f"><span>Válido por 7 dias</span><span>02 / 06</span></div>
         </div></div>
         <figcaption><b>Pág. 2 · O projeto</b>O seu pedido, em palavras, e quem faz.</figcaption>
@@ -524,9 +528,9 @@ a[aria-busy="true"]{cursor:progress;opacity:.7}
         <div class="pg pg-shadow" aria-hidden="true"><span class="pg-st">Exemplo</span><div class="pg-i">
           <div class="pg-h"><span>Ramom Films · Orçamento</span></div>
           <div class="pg-th">
-            <div><img src="../base/pf/making-of-cicatricure.webp" alt="" loading="lazy" decoding="async"><small>Cicatricure<i>Publicidade</i></small></div>
-            <div><img src="../base/pf/patriani.webp" alt="" loading="lazy" decoding="async"><small>Patriani<i>Imobiliário</i></small></div>
-            <div><img src="../base/pf/aura-beauty.webp" alt="" loading="lazy" decoding="async"><small>Aura Beauty<i>Reels</i></small></div>
+            <div><img src="../../pf/making-of-cicatricure.webp" alt="" loading="lazy" decoding="async"><small>Cicatricure<i>Publicidade</i></small></div>
+            <div><img src="../../pf/patriani.webp" alt="" loading="lazy" decoding="async"><small>Patriani<i>Imobiliário</i></small></div>
+            <div><img src="../../pf/aura-beauty.webp" alt="" loading="lazy" decoding="async"><small>Aura Beauty<i>Reels</i></small></div>
           </div>
           <p class="pg-c" style="margin-top:1.3em">Cena 03</p><p class="pg-t">Opções de investimento</p>
           <div class="pk"><div class="pk-h"><div><small>Opção</small><b>Essencial</b></div><span>R$ <i class="tj"></i></span></div><p>4 Reels por mês, 1 gravação.</p><ul><li>Meia diária de captação</li><li>Reel vertical × 4</li></ul></div>
@@ -577,7 +581,7 @@ a[aria-busy="true"]{cursor:progress;opacity:.7}
       </figure>
     </div>
     <div class="ex-foot">
-      <p><b>O exemplo completo, para folhear</b>, fica no começo do pedido, no link “Ver um exemplo de proposta”. Lá os valores aparecem, mas são fictícios.</p>
+      <p><b>O exemplo completo, para folhear</b>, fica no site do pedido, em <a class="lnk" data-orc href="https://gabusallescontato-ai.github.io/ramom-previa/orcamento/#orcamento">Abrir minha proposta</a> › “Ver um exemplo”. Lá os valores aparecem, mas são fictícios.</p>
       <div><a class="btn gold" data-orc href="https://gabusallescontato-ai.github.io/ramom-previa/orcamento/#briefing">Quero uma proposta assim <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
     </div>
   </div>
@@ -589,12 +593,13 @@ a[aria-busy="true"]{cursor:progress;opacity:.7}
     <div class="sec-h sh">
       <div style="display:grid;gap:14px;max-width:640px">
         <p class="cena"><b>Cena 04</b> Trabalhos</p>
-        <h2 id="h-trab">O trabalho, em <em>9 vídeos reais.</em></h2>
+        <h2 id="h-trab">O trabalho, em <em>vídeos reais.</em></h2>
         <p class="lead">Toque na imagem para ver o trecho. Gostou de um? “Pedir um assim” já leva o tipo de vídeo para o pedido.</p>
       </div>
       <div class="arr"><button type="button" data-scroll="#tira" data-dir="-1" aria-label="Trabalhos anteriores"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H5m4-4-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-scroll="#tira" data-dir="1" aria-label="Próximos trabalhos"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     </div>
-    <ul class="tira" id="tira" tabindex="0" aria-label="9 trabalhos do Ramom"></ul>
+    <ul class="tira" id="tira" tabindex="0" aria-label="Trabalhos em destaque do Ramom"></ul>
+    <div id="tmais"></div>
     <noscript><p>Para ver os trechos, ative o JavaScript. <a href="https://gabusallescontato-ai.github.io/ramom-previa/orcamento/#briefing">Começar meu pedido</a></p></noscript>
   </div>
 </section>
@@ -655,7 +660,7 @@ a[aria-busy="true"]{cursor:progress;opacity:.7}
 <section class="sec" aria-labelledby="h-quem" id="quem">
   <div class="wrap quem">
     <figure class="foto">
-      <img src="../base/img/ramom.webp" width="640" height="800" alt="Foto do Ramom segurando uma câmera" loading="lazy" decoding="async">
+      <img src="../../img/ramom.webp" width="640" height="800" alt="Foto do Ramom segurando uma câmera" loading="lazy" decoding="async">
       <figcaption>Ramom · foto real</figcaption>
     </figure>
     <div>
@@ -710,30 +715,134 @@ a[aria-busy="true"]{cursor:progress;opacity:.7}
 (()=>{'use strict';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-/* pedido completo no site de orçamento; mesmo formato da função pedir() da vitrine: #briefing?t=redes&ref=aura-beauty */
-const ORC='https://gabusallescontato-ai.github.io/ramom-previa/orcamento/';
+/* Endereço de cada site (item 136). Publicado, valem os do GitHub. Aberto na própria máquina (localhost, pelo servir.mjs),
+   um aponta para o outro nas portas locais, sem mudar o código. O build.mjs lê daqui o endereço da prévia do link (og:url). */
+const SITES={orcamento:'https://gabusallescontato-ai.github.io/ramom-previa/orcamento/',vitrine:'https://gabusallescontato-ai.github.io/ramom-previa/'};
+const LOCAL={orcamento:'http://localhost:8150/orcamento/',vitrine:'http://localhost:8150/'};
+const URLS=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?LOCAL:SITES;
+/* Comum às 5 versões da vitrine (item 136, rodada 4). O build.mjs --previa põe este bloco no lugar do marcador "ir" de cada versão,
+   logo depois do bloco de endereços (marcador "sites", vindo de site/index.html). Usa só SITES e URLS daquele bloco.
+   Ida ao pedido igual à vitrine da prévia (rodada 3): a página do orçamento é pré-carregada quando a versão termina de abrir;
+   ao tocar num botão de pedido aparece na hora "Abrindo o pedido…" e a página segue direto. Só confere se o site responde
+   quando a pré-carga falhou ou o aparelho está sem internet; aí, sem resposta, a pessoa fica aqui com um aviso. */
+const ORC=URLS.orcamento;
+/* pedido completo no site de orçamento; "Pedir um assim" leva o tipo (t) e o trabalho (ref): #briefing?t=redes&ref=aura-beauty */
 const pedir=(t,ref)=>ORC+'#briefing'+(t?'?t='+encodeURIComponent(t)+(ref?'&ref='+encodeURIComponent(ref):''):'');
-/* portfólio real (copiado do PF da vitrine): título, tipo, arquivo do trecho, ID no Drive, formato, tipo do pedido */
-const PF=[['Venture Hub','Evento corporativo','venture-hub','1cNyeMzTBZ1a-CYIvp99Q3QwOYl_-KdVJ','h','evento'],
-  ['Red Bull · Ativação universitária','Ação de marca','redbull-juca','1M3kctWkmVi8EL3D8fFCJkalAz-AsWwR-','h','evento'],
-  ['Curso TikTok Live','Curso e videoaula','curso-tiktok-live','1Gwx1aZan3_sjFo-XIhp7UwURIZEVoC33','h','cursos'],
-  ['Cicatricure · Making of','Publicidade','making-of-cicatricure','1E44XcBTie1fw50L4ky8iUTvdh347eB7p','h','institucional'],
-  ['Patriani · Maquete','Reels imobiliário','patriani','1mlbfg9QjwELK7KR1lGJCuaESOS0oGn8S','v','redes'],
-  ['Aura Beauty','Reels de marca','aura-beauty','1DeAOPWuGoKpRYol6rWoUeMYNnb-bJunu','v','redes'],
-  ['Plano-sequência','Reels gravado sem cortes','plano-sequencia','1ndUyXLVcce60gqiQ4dxrFPdFHMUtKBfH','v','redes'],
-  ['Ponta Negra de drone','Drone e tratamento de cor','drone-color','1Oi4oTdMuiVkd0lamDE2AwmF-8YiHc5od','v','redes'],
-  ['Red Bull · GIF','Conteúdo para redes','redbull-gif','18JF-PQC_ZeNZnQE1KeZ_fRgSj_e2XmLD','v','redes']];
-const M='../base/pf/';
+/* links escritos no HTML apontam para o orçamento publicado; aberto na máquina (localhost), passam a apontar para o local */
+if(ORC!==SITES.orcamento)document.querySelectorAll('a[href^="'+SITES.orcamento+'"]').forEach(a=>{a.href=ORC+a.getAttribute('href').slice(SITES.orcamento.length)});
+(()=>{const s=document.createElement('style');
+  s.textContent='.vt-go{position:fixed;inset:0 0 auto;z-index:90;height:3px;overflow:hidden;background:rgba(227,198,99,.25);pointer-events:none}'+
+  '.vt-go i{display:block;height:100%;width:40%;background:#E3C663;animation:vtgo 1.1s ease-in-out infinite}@keyframes vtgo{from{transform:translateX(-100%)}to{transform:translateX(250%)}}'+
+  '.vt-gom{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:90;background:#F4F0E9;color:#0C0D12;padding:.7rem 1.1rem;border-radius:2px;font:700 15px/1.3 Montserrat,system-ui,sans-serif;max-width:calc(100% - 32px);box-shadow:0 10px 40px rgba(0,0,0,.5)}'+
+  '.vt-fail{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:90;width:min(560px,calc(100% - 32px));background:#1D2029;color:#F2F3F5;border:1px solid #E3C663;border-radius:2px;padding:16px;display:grid;gap:10px;box-shadow:0 10px 40px rgba(0,0,0,.5)}'+
+  '.vt-fail p{margin:0}.vt-fail .row{display:flex;flex-wrap:wrap;gap:10px}a[aria-busy="true"]{cursor:progress;opacity:.75}'+
+  '@media (prefers-reduced-motion:reduce){.vt-go i{animation:none;width:100%}}';
+  document.head.insertBefore(s,document.head.firstChild)})();
+let PRE='';
+function prefetch(){if(PRE)return;let sd=false;try{sd=!!(navigator.connection&&navigator.connection.saveData)}catch(e){}if(sd){PRE='off';return}PRE='wait';
+  const l=document.createElement('link');
+  if(l.relList&&l.relList.supports&&l.relList.supports('prefetch')){l.rel='prefetch';l.href=ORC;l.onload=()=>{PRE='ok'};l.onerror=()=>{PRE='fail'};document.head.appendChild(l)}
+  else fetch(ORC,{mode:'no-cors',credentials:'omit'}).then(()=>{PRE='ok'},()=>{PRE='fail'})}
+function busy(on){['vt-go','vt-gom'].forEach(id=>{const g=document.getElementById(id);if(g)g.remove()});if(!on)return;
+  let g=document.createElement('div');g.id='vt-go';g.className='vt-go';g.innerHTML='<i></i>';document.body.appendChild(g);
+  g=document.createElement('div');g.id='vt-gom';g.className='vt-gom';g.setAttribute('role','status');g.textContent='Abrindo o pedido…';document.body.appendChild(g)}
+function fail(href){busy(false);let b=document.getElementById('vt-fail');if(b)b.remove();const off=navigator.onLine===false;
+  b=document.createElement('div');b.id='vt-fail';b.className='vt-fail';b.setAttribute('role','alert');
+  b.innerHTML='<p><b>'+(off?'Parece que você está sem internet.':'A página do pedido não abriu agora.')+'</b> '+(off?'Confira a conexão e tente de novo.':'Pode ser a internet ou o site fora do ar por um instante. Tente de novo em alguns segundos.')+'</p>'+
+    '<div class="row"><button type="button" class="btn sm" data-retry>Tentar de novo</button><button type="button" class="btn sm ghost line gh" data-close>Continuar vendo os trabalhos</button></div>';
+  document.body.appendChild(b);
+  b.querySelector('[data-retry]').addEventListener('click',()=>{b.remove();go(href)});
+  b.querySelector('[data-close]').addEventListener('click',()=>b.remove());
+  b.querySelector('[data-retry]').focus()}
+let GOING=false;
+async function go(href,a){if(GOING)return;GOING=true;if(a)a.setAttribute('aria-busy','true');busy(true);
+  if(navigator.onLine===false||PRE==='fail'){let ok=null;
+    const ctl=typeof AbortController==='function'?new AbortController():null,tm=setTimeout(()=>{if(ctl)ctl.abort()},6000);
+    try{await fetch(ORC,{method:'HEAD',mode:'no-cors',cache:'no-store',signal:ctl&&ctl.signal});ok=true}catch(e){ok=ctl&&ctl.signal.aborted?null:false}
+    clearTimeout(tm);if(ok===false){GOING=false;if(a)a.removeAttribute('aria-busy');return fail(href)}if(ok)PRE='ok'}
+  location.href=href}
+/* voltar do pedido pelo botão do navegador: a página pode voltar da memória com o aviso ainda na tela */
+addEventListener('pageshow',()=>{GOING=false;busy(false);document.querySelectorAll('a[aria-busy]').forEach(a=>a.removeAttribute('aria-busy'))});
+{const idle=f=>'requestIdleCallback' in window?requestIdleCallback(f,{timeout:3000}):setTimeout(f,1500);
+  if(document.readyState==='complete')idle(prefetch);else addEventListener('load',()=>idle(prefetch))}
+document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('a[data-orc]'))prefetch()});
+/* todo botão de pedido (a[data-orc]) passa por go(); se estiver dentro da janela do vídeo, ela fecha antes */
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-orc]');if(!a||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();const dg=document.getElementById('pfd');if(dg&&dg.open&&dg.contains(a))dg.close();go(a.href,a)});
+
+/* portfólio real: vem de site/index.html no build (o mesmo da vitrine da prévia, 50 trabalhos; os PF_DEST primeiros são os destaques).
+   Campos: título, tipo, arquivo do trecho, ID no Drive, formato, tipo do pedido, descrição, pasta do Drive */
+/* Portfólio real (pasta pública do Ramom no Google Drive): título, tipo, arquivo do trecho em pf/, ID do vídeo no Drive, formato (h deitado, v em pé),
+   tipo de pedido que o botão "Pedir um assim" marca, uma linha de descrição (vazia até o Ramom mandar; vazia não aparece) e a pasta do Drive
+   (h HORIZONTAL, v VERTICAL, rb REDBULL - GIFS; é o filtro da vitrine). Os PF_DEST primeiros são os destaques: aparecem primeiro na vitrine
+   e são os únicos que entram na proposta e no PDF. Os outros aparecem na vitrine em "Ver mais trabalhos". */
+const PF=[['Venture Hub','Evento corporativo','venture-hub','1cNyeMzTBZ1a-CYIvp99Q3QwOYl_-KdVJ','h','evento','','h'],
+  ['Red Bull · Ativação universitária','Ação de marca','redbull-juca','1M3kctWkmVi8EL3D8fFCJkalAz-AsWwR-','h','evento','','h'],
+  ['Curso TikTok Live','Curso e videoaula','curso-tiktok-live','1Gwx1aZan3_sjFo-XIhp7UwURIZEVoC33','h','cursos','','h'],
+  ['Cicatricure · Making of','Publicidade','making-of-cicatricure','1E44XcBTie1fw50L4ky8iUTvdh347eB7p','h','institucional','','h'],
+  ['Patriani · Maquete','Reels imobiliário','patriani','1mlbfg9QjwELK7KR1lGJCuaESOS0oGn8S','v','redes','','v'],
+  ['Aura Beauty','Reels de marca','aura-beauty','1DeAOPWuGoKpRYol6rWoUeMYNnb-bJunu','v','redes','','v'],
+  ['Plano-sequência','Reels gravado sem cortes','plano-sequencia','1ndUyXLVcce60gqiQ4dxrFPdFHMUtKBfH','v','redes','','v'],
+  ['Ponta Negra de drone','Drone e tratamento de cor','drone-color','1Oi4oTdMuiVkd0lamDE2AwmF-8YiHc5od','v','redes','','v'],
+  ['Red Bull · GIF','Conteúdo para redes','redbull-gif','18JF-PQC_ZeNZnQE1KeZ_fRgSj_e2XmLD','v','redes','','rb'],
+  ['Tim Log · Aula de logística','Curso e videoaula','tim-log','1TD7PzyGzNtC8T3k4dDFwxDkMHYk1BvQm','h','cursos','','h'],
+  ['Tim Log · Aula 2','Curso e videoaula','tim-log-2','1D2wmHgMIktuJrRyayVWKy0pBGH-gU4dE','h','cursos','','h'],
+  ['Cohab · Treinamento de compliance','Treinamento corporativo','cohab-compliance','1lqfu80PZvGEK_17v29Me5kBfjaKr5vfN','h','cursos','','h'],
+  ['Red Bull · Parque Portugal','Ação de marca','redbull-parque-portugal','1JiQzD0qUmjnuwa_4IlAOpZx_GUW9u6Li','h','evento','','h'],
+  ['Curso TikTok Live · Página de vendas','Vídeo de vendas','pagina-de-vendas-tiktok-live','1-DIk9p-FjAH1bdpXlDM8oARBQHbOkdIK','h','institucional','','h'],
+  ['TikTok Shop · Vídeo para o YouTube','YouTube','tiktok-shop-youtube','1ZGtjzxBuY0_fjQ7XzmRiQs_CLKoUiFuW','h','youtube','','h'],
+  ['Genomma · Making of 25 anos','Publicidade','genomma-25-anos','18yTXTzW8tH0VrYFi8NPSvPTOp5XwmifI','h','institucional','','h'],
+  ['Tío Nacho · Making of','Publicidade','tio-nacho','1cY05kgmCcNS-t23lQ9TnBoeBoO-tNSSi','h','institucional','','h'],
+  ['Aniversário · Aftermovie','Cobertura de festa','aniversario-rosana','17vTLDCZ2ZwWOzStuiBAb0CDl5c3bEHod','h','evento','','h'],
+  ['Ponta Negra · Drone 4K','Drone','drone-ponta-negra','1EQlbVXpLq8g2hcppEZvPt-K6s2sJqpGk','h','outro','','h'],
+  ['Patriani · Parque Prado','Reels imobiliário','patriani-parque-prado-reels','1Erad_RDSoPR_Sp5dAS8uc_bzX5Vxko1S','v','redes','','v'],
+  ['Patriani · Parque Prado, produto','Vídeo de produto','patriani-parque-prado-produto','1ee8ldOKc3gxhbw54JkVhLx1bAnACDSxm','v','redes','','v'],
+  ['Patriani · Maquete do produto','Vídeo de produto','maquete-patriani-produto','1nbt1zqRt1jo7YHjWUVVLqm0EXU0MpI_C','v','redes','','v'],
+  ['Eduardo Maquete · Produto','Vídeo de produto','eduardo-maquete-produto','1vEk1L2SNVE0FYAjB6ToOccx2ATB3LPcR','v','redes','','v'],
+  ['Eduardo Maquete · Trend','Trend para redes','eduardo-maquete-trend','1tTYliAEVvMNr4-MPFiT7LSN_I2tCY9eG','v','redes','','v'],
+  ['Eduardo Maquete · Processo','Trend para redes','processo-maquete','11VhlUSmpy9s6SCmcYElaamp4yGPz4Elv','v','redes','','v'],
+  ['Eduardo Maquete · O que são','Trend para redes','eduardo-maquete-o-que-sao','1ckRVaM6QzJotSly3_tXwY-uwOTtemtb5','v','redes','','v'],
+  ['Óticas Gazzeta · Experiência','Reels de marca','oticas-gazzeta-experiencia','15YotCCUdi1opkDNkzMxUsgR3BjA-3Ch_','v','redes','','v'],
+  ['Óticas Gazzeta · Coleção Triazz','Reels de produto','oticas-gazzeta-triazz','1v0IBT_pqFnsjBcJG3sn9p75ZYK9ldrHs','v','redes','','v'],
+  ['Óticas Gazzeta · Publicidade','Publicidade para redes','oticas-gazzeta-publicidade','1J0r3iLrO_bHgQLeWojfLupVSDYVcv6c9','v','redes','','v'],
+  ['Ideal Veículos','Reels de produto','ideal-veiculos','1ieHzp_rPmGFxniyUJDPuMrMNryI0a8Rj','v','redes','','v'],
+  ['Calendário Helena Ferrari','Reels de produto','calendario-helena-ferrari','1hpl-4E__qDf-Z5052qUqxuv1TyYMbpGK','v','redes','','v'],
+  ['IA da Agência Access','Reels de produto','ia-agencia-access','1aCTH4h6kVGBuDLctkIP1kmAtar_TNWR-','v','redes','','v'],
+  ['Recrutamento Access','Vídeo para anúncio','vsl-recrutamento-access','17AtJWM6X9RNMhnp5PVOjdzYeX1MIm_xc','v','institucional','','v'],
+  ['Monetizando com o TikTok','Série para redes','monetizando-ttk','1AGPCe2KfddPAmQGq1fWu8ssXSI-Bh_y3','v','redes','','v'],
+  ['Streamer TikTok Live','Entrevista','streamer-tiktok-live','1456-iiNb0ijtePFKYC-pyRhjkN6DDW6r','v','redes','','v'],
+  ['Rinoplastia','Medicina','rinoplastia','1IsMqlvrPEvhSjN_BCc8Y-5ZcpeDTOfbn','v','institucional','','v'],
+  ['Floripa Festival','Trend de evento','floripa-festival','1UP79XXZv31I4Lg4zUe48vrrMPnZSXR2F','v','evento','','v'],
+  ['Aniversário de superação','Cobertura de evento','aniversario-superacao','1-5wlyl8aBmsaRn57Jvop5QcuA1BoiTXl','v','evento','','v'],
+  ['Anúncio de atração','Anúncio de festa','anuncio-atracao','1Qu2mmi8BwYqFE28YffyX8WsdczVZypnE','v','redes','','v'],
+  ['Feliz sem Glúten','Trend de comida','feliz-sem-gluten','1bqE3rn9426Gt9Q6jk-hKj_uucC2vAnzS','v','redes','','v'],
+  ['Placa de 5 anos','Trend para redes','placa-5-anos','1vbQyPO-661NM9sZ73UrhPQ7gByQ8e9mu','v','redes','','v'],
+  ['HBAR · Campanha viral','Campanha para redes','hbar','18oB41492oSSY6WBtiauxyG2vDGI05_Ze','v','redes','','v'],
+  ['Série estilo The Office','Série para redes','serie-the-office','19MWJXadt52Ptz4ztaRtcnDoBD5rI70aZ','v','redes','','v'],
+  ['Série Live TikTok','Série para redes','serie-live-tiktok','1DixumcLxbcKs_jOgNxjM43X5Rjq7T6wy','v','redes','','v'],
+  ['5 erros no TikTok Shop','Reels viral','cinco-erros-tiktokshop','1IDfT0Uja_1S3oETDYJL4Mc2MAQPdvmYp','v','redes','','v'],
+  ['Morango do amor','Reels viral','morango-do-amor','1Op3oSvjtO3HVcnxJ4sqzvSySsWLQ4ECC','v','redes','','v'],
+  ['Depoimento','Reels de depoimento','depoimento-reels','1WcNzvSF-ACMiUlahXwdYuJD_nfJV1O6j','v','redes','','v'],
+  ['Color grading · Reels','Tratamento de cor','color-reels-rf','1v36M8ZpSdF6LiVnCN-q-9mtYgA535Ohc','v','redes','','v'],
+  ['Red Bull · GIF Poco Loco','Conteúdo para redes','redbull-gif-poco-loco','1mQzj2fJIxDHD8wV2B-ufmZk7iMI_kaQv','v','redes','','rb'],
+  ['Red Bull · GIF Trote','Conteúdo para redes','redbull-gif-trote-3','1zcAKYLSFhag7qbiFGv92Hgr2JE6SW42f','v','redes','','rb']];
+const PF_DEST=Math.min(9,PF.length);
+const M='../../pf/';
 let still=false;try{still=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
 const AR='<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 /* faixa de trabalhos: imagem parada; o trecho (sem som) toca quando a pessoa toca, e para quando sai da tela */
+/* a faixa mostra os destaques; "Ver mais trabalhos" abre os outros numa grade embaixo (imagem só baixa quando aparece) */
 const tira=$('#tira');
-tira.innerHTML=PF.map((d,i)=>'<li class="tb"><button type="button" class="tb-m" data-i="'+i+'" aria-pressed="false" aria-label="Tocar o trecho sem som: '+esc(d[0])+'">'+
+const tb=(d,i)=>'<li class="tb"><button type="button" class="tb-m" data-i="'+i+'" aria-pressed="false" aria-label="Tocar o trecho sem som: '+esc(d[0])+'">'+
   '<img src="'+M+d[2]+'.webp" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true" data-src="'+M+d[2]+'.mp4"></video>'+
   '<span class="tb-p" aria-hidden="true"><i></i><span class="tb-pl">Trecho</span></span></button>'+
   '<div class="tb-t"><em>'+esc(d[1])+'</em><strong>'+esc(d[0])+'</strong><div class="tb-a"><a class="btn sm line" data-orc href="'+esc(pedir(d[5],d[2]))+'">Pedir um assim '+AR+'</a>'+
-  '<button type="button" class="lnk" data-full="'+i+'">Ver o vídeo inteiro</button></div></div></li>').join('');
+  '<button type="button" class="lnk" data-full="'+i+'">Ver o vídeo inteiro</button></div></div></li>';
+tira.innerHTML=PF.slice(0,PF_DEST).map((d,i)=>tb(d,i)).join('');
+const NM=PF.length-PF_DEST;
+if(NM>0)$('#tmais').innerHTML='<button type="button" class="btn sm line tmb" data-tm aria-controls="tm-l" aria-expanded="false">Ver mais trabalhos ('+NM+')</button>'+
+  '<ul class="tira tmais" id="tm-l" hidden aria-label="Mais trabalhos do Ramom">'+PF.slice(PF_DEST).map((d,k)=>tb(d,k+PF_DEST)).join('')+'</ul>';
 
 function setPlay(b,on){const v=$('video',b),lb=$('.tb-pl',b),d=PF[+b.dataset.i];
   if(on){if(!v.getAttribute('src'))v.src=v.dataset.src;v.muted=true;const p=v.play();if(p&&p.catch)p.catch(()=>{});}
@@ -752,7 +861,7 @@ document.addEventListener('click',e=>{const s=e.target.closest('[data-scroll]');
 /* janela com o vídeo inteiro: player do Google Drive (pasta pública, abre sem login) */
 function pfOpen(i){const d=PF[+i];if(!d)return;let dg=$('#pfd');
   if(!dg){dg=document.createElement('dialog');dg.id='pfd';dg.className='pfd';dg.setAttribute('aria-labelledby','pfd-t');
-    dg.innerHTML='<div class="pfd-b"><div class="pfd-w"><div class="pfd-top"><p id="pfd-t"></p><button type="button" class="pfd-x" aria-label="Fechar o vídeo">×</button></div><div class="pfd-f"><iframe allow="autoplay; fullscreen" allowfullscreen title="Vídeo do portfólio"></iframe></div><div class="pfd-a"><a class="btn sm gold pfd-ask" data-orc>Pedir um assim</a><a class="btn sm line pfd-dr" target="_blank" rel="noopener">Não carregou? Abrir no Google Drive</a></div></div></div>';
+    dg.innerHTML='<div class="pfd-b"><div class="pfd-w"><div class="pfd-top"><p id="pfd-t"></p><button type="button" class="pfd-x" aria-label="Fechar o vídeo">×</button></div><div class="pfd-f"><iframe allow="autoplay; fullscreen" title="Vídeo do portfólio"></iframe></div><div class="pfd-a"><a class="btn sm gold pfd-ask" data-orc>Pedir um assim</a><a class="btn sm line pfd-dr" target="_blank" rel="noopener">Não carregou? Abrir no Google Drive</a></div></div></div>';
     document.body.appendChild(dg);
     dg.addEventListener('click',e=>{if(e.target.closest('.pfd-x')||!e.target.closest('.pfd-w'))dg.close()});
     dg.addEventListener('close',()=>{$('iframe',dg).src='about:blank';const b=$('[data-full="'+dg.dataset.i+'"]');if(b)b.focus()})}
@@ -762,27 +871,11 @@ function pfOpen(i){const d=PF[+i];if(!d)return;let dg=$('#pfd');
   $('iframe',dg).src='https://drive.google.com/file/d/'+d[3]+'/preview';
   if(dg.showModal){if(!dg.open)dg.showModal()}else dg.setAttribute('open','');$('.pfd-x',dg).focus()}
 
-/* antes de sair para o site de orçamento, confere se ele responde; se não responder, a pessoa fica aqui com um aviso (como na vitrine) */
-function fail(href){let b=$('#vt-fail');if(b)b.remove();const off=navigator.onLine===false;
-  b=document.createElement('div');b.id='vt-fail';b.className='vt-fail';b.setAttribute('role','alert');
-  b.innerHTML='<p><b>'+(off?'Parece que você está sem internet.':'A página do pedido não abriu agora.')+'</b> '+(off?'Confira a conexão e tente de novo.':'Pode ser a internet ou o site fora do ar por um instante. Tente de novo em alguns segundos.')+'</p><div class="r"><button type="button" class="btn sm" data-retry>Tentar de novo</button><button type="button" class="btn sm line" data-close>Continuar aqui</button></div>';
-  document.body.appendChild(b);
-  $('[data-retry]',b).addEventListener('click',()=>{b.remove();go(href)});
-  $('[data-close]',b).addEventListener('click',()=>b.remove());
-  $('[data-retry]',b).focus()}
-let GOING=false;
-async function go(href,a){if(GOING)return;GOING=true;if(a)a.setAttribute('aria-busy','true');let ok=null;
-  const ctl=typeof AbortController==='function'?new AbortController():null,tm=setTimeout(()=>{if(ctl)ctl.abort()},6000);
-  try{await fetch(ORC,{method:'HEAD',mode:'no-cors',cache:'no-store',signal:ctl&&ctl.signal});ok=true}catch(e){ok=ctl&&ctl.signal.aborted?null:false}
-  clearTimeout(tm);GOING=false;if(a)a.removeAttribute('aria-busy');
-  if(ok===false)return fail(href);
-  location.href=href}
-
 document.addEventListener('click',e=>{
   const m=e.target.closest('.tb-m');if(m)return setPlay(m,!m.classList.contains('on'));
   const f=e.target.closest('[data-full]');if(f)return pfOpen(f.dataset.full);
-  const a=e.target.closest('a[data-orc]');if(!a||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
-  e.preventDefault();const dg=$('#pfd');if(dg&&dg.open&&dg.contains(a))dg.close();go(a.href,a)});
+  const t=e.target.closest('[data-tm]');if(t){const l=$('#tm-l'),open=l.hidden;l.hidden=!open;t.setAttribute('aria-expanded',String(open));t.textContent=open?'Mostrar menos':'Ver mais trabalhos ('+NM+')';
+    if(!open){$$('.tb-m.on',l).forEach(b=>setPlay(b,false));$('#trabalhos').scrollIntoView()}}});
 })();
 </script>
 </body>
