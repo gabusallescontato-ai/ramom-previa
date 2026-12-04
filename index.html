@@ -408,6 +408,9 @@ const STUDIO={"name":"Ramom Films","tagline":"Filmmaker e editor de vídeo","cit
    Onde aparece: rodapé dos dois sites (orçamento e vitrine), frase no topo da vitrine; capa, rodapé das páginas e "Combinados" da proposta e do PDF.
    O que estiver em Configurações vale primeiro (só no site de orçamento). A vitrine copia este bloco no build: preencher só aqui. */
 const RAMOM={whats:'',cidade:'',frase:'',insta:'',email:'',cnpj:'',razao:'',sinal:''};
+/* Texto de "Quem faz" aprovado pelo Ramom (vídeo de 04/12; 7 anos contados desde o CNPJ). Vale na vitrine e na proposta (tela e PDF)
+   sempre que "Quem sou eu" das Configurações estiver vazio; se ele preencher lá, vale o dele (rodada 5, decisão A). */
+const BIO='Sou o Ramom, filmmaker e editor. Há sete anos ajudo marcas, professores e empresas a transformar ideias em vídeos que as pessoas assistem até o fim.\n\nGravação e edição, com cada etapa combinada por escrito e com prazo e valor fechados antes de começar.';
 /* Endereço de cada site (item 136). Publicado, valem os do GitHub. Aberto na própria máquina (localhost, pelo servir.mjs),
    um aponta para o outro nas portas locais, sem mudar o código. O build.mjs lê daqui o endereço da prévia do link (og:url). */
 const SITES={orcamento:'https://gabusallescontato-ai.github.io/ramom-previa/orcamento/',vitrine:'https://gabusallescontato-ai.github.io/ramom-previa/'};
@@ -470,9 +473,7 @@ const PF=[['Cicatricure · Making of','Publicidade','making-of-cicatricure','1E4
   ['Red Bull · GIF Poco Loco','Conteúdo para redes','redbull-gif-poco-loco','1mQzj2fJIxDHD8wV2B-ufmZk7iMI_kaQv','v','redes','','rb',''],
   ['Red Bull · GIF Trote','Conteúdo para redes','redbull-gif-trote-3','1zcAKYLSFhag7qbiFGv92Hgr2JE6SW42f','v','redes','','rb','']];
 const PF_DEST=Math.min(9,PF.length);
-/* Texto de "Quem faz" aprovado pelo Ramom (vídeo de 04/12): 7 anos de profissão, contados desde o CNPJ. Não entra na proposta (lá vale a bio das Configurações).
-   Os depoimentos de exemplo saíram em 04/12: voltam quando o Ramom tiver avaliações no Google. */
-const BIO='Sou o Ramom, filmmaker e editor. Há sete anos ajudo marcas, professores e empresas a transformar ideias em vídeos que as pessoas assistem até o fim.\n\nGravação e edição, com cada etapa combinada por escrito e com prazo e valor fechados antes de começar.';
+/* Depoimentos de exemplo saíram em 04/12: voltam quando o Ramom tiver avaliações no Google. O texto de "Quem faz" (BIO) vem do bloco RAMOM. */
 const ST={...STUDIO,tagline:RAMOM.frase||STUDIO.tagline,city:RAMOM.cidade||STUDIO.city,insta:RAMOM.insta||STUDIO.insta,email:RAMOM.email||STUDIO.email};
 const ORC=URLS.orcamento;
 /* "Pedir orçamento" (sem tipo) abre o site de orçamento sem # = a tela "Escolha o seu" (item 139), a porta do pedido.

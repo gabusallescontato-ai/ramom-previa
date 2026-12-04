@@ -574,6 +574,9 @@ function briefMsg(b){
    Onde aparece: rodapé dos dois sites (orçamento e vitrine), frase no topo da vitrine; capa, rodapé das páginas e "Combinados" da proposta e do PDF.
    O que estiver em Configurações vale primeiro (só no site de orçamento). A vitrine copia este bloco no build: preencher só aqui. */
 const RAMOM={whats:'',cidade:'',frase:'',insta:'',email:'',cnpj:'',razao:'',sinal:''};
+/* Texto de "Quem faz" aprovado pelo Ramom (vídeo de 04/12; 7 anos contados desde o CNPJ). Vale na vitrine e na proposta (tela e PDF)
+   sempre que "Quem sou eu" das Configurações estiver vazio; se ele preencher lá, vale o dele (rodada 5, decisão A). */
+const BIO='Sou o Ramom, filmmaker e editor. Há sete anos ajudo marcas, professores e empresas a transformar ideias em vídeos que as pessoas assistem até o fim.\n\nGravação e edição, com cada etapa combinada por escrito e com prazo e valor fechados antes de começar.';
 /*@fim ramom*/
 /*@ini sites*/
 /* Endereço de cada site (item 136). Publicado, valem os do GitHub. Aberto na própria máquina (localhost, pelo servir.mjs),
@@ -792,7 +795,7 @@ function buildBlocks(P,x,fm){const B=[],t=P.terms||{},tot=totalOf(P,x.sel),many=
   const H=l=>B.push(head(++n,l,fm)),body=s=>tx(s,{f:fo(400,fm.b,FB),fs:fm.b,lh:fm.b*1.48,after:fm.b*.8});
   H('O projeto');if(P.intro)B.push(body(P.intro));(P.facts||[]).filter(f=>f[0]&&f[1]).forEach(f=>B.push(kv(f[0],f[1],fm)));
   const sx=x.studio||{},dep=(sx.depo||[]).filter(d=>d[0]),por=(sx.portfolio||[]).filter(d=>d[1]),pim=x.pfi||[];
-  {H('Quem faz');if(x.ret)B.push(aboutB(x.ret,sx.bio||'',fm));else if(sx.bio)B.push(body(sx.bio));
+  {H('Quem faz');const bio=String(sx.bio||'').trim()||BIO;if(x.ret)B.push(aboutB(x.ret,bio,fm));else B.push(body(bio));
     dep.forEach(d=>{B.push(tx('“'+d[0]+'”',{f:fo(500,fm.b*1.05,FB),fs:fm.b*1.05,lh:fm.b*1.55,pre:fm.b*.4,after:fm.b*.25}));B.push(tx(String(d[1]||'').toUpperCase(),{f:fo(600,fm.s,FD),fs:fm.s,lh:fm.s*1.7,col:CY,after:fm.b*.7}))});
     B.push(sub('Portfólio · vídeos completos no site',fm));for(let i=0;i<PF_DEST;i+=3)B.push(pfRow(PF.slice(i,Math.min(i+3,PF_DEST)).map((d,k)=>({d,im:pim[i+k]})),fm));
     if(por.length){B.push(sub('Mais vídeos',fm));por.forEach(d=>B.push(kv(d[0]||'Vídeo',String(d[1]).replace(/^https?:\/\//,''),fm)))}}
