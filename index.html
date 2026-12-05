@@ -410,10 +410,10 @@ const STUDIO={"name":"Ramom Films","tagline":"Ramom Brito · Videomaker e editor
    cnpj:   CNPJ ou MEI · razao: razão social · sinal: como receber o sinal (ex.: 'PIX, chave CNPJ')
    Onde aparece: rodapé dos dois sites (orçamento e vitrine), frase no topo da vitrine; capa, rodapé das páginas e "Combinados" da proposta e do PDF.
    O que estiver em Configurações vale primeiro (só no site de orçamento). A vitrine copia este bloco no build: preencher só aqui. */
-const RAMOM={whats:'',cidade:'',frase:'',insta:'',email:'',cnpj:'',razao:'',sinal:''};
+const RAMOM={whats:'5511927819572',cidade:'',frase:'',insta:'',email:'',cnpj:'',razao:'',sinal:''};
 /* Texto de "Quem faz" aprovado pelo Ramom (vídeo de 04/12; 7 anos contados desde o CNPJ). Vale na vitrine e na proposta (tela e PDF)
    sempre que "Quem sou eu" das Configurações estiver vazio; se ele preencher lá, vale o dele (rodada 5, decisão A). */
-const BIO='Ramom Brito é videomaker e editor. Há sete anos auxilia empresas, criadores de conteúdo e profissionais a transformar ideias em vídeos que as pessoas assistem até o fim.\n\nGravação, edição, com cada etapa combinada por escrito, com prazo e valor fechados antes de começar.';
+const BIO='Ramom Brito é videomaker e editor. Há sete anos auxilia empresas, criadores de conteúdo e profissionais a transformarem ideias em vídeos a que as pessoas assistem até o fim.\n\nGravação, edição, com cada etapa combinada por escrito, com prazo e valor fechados antes de começar.';
 /* Endereço de cada site (item 136). Publicado, valem os do GitHub. Aberto na própria máquina (localhost, pelo servir.mjs),
    um aponta para o outro nas portas locais, sem mudar o código. O build.mjs lê daqui o endereço da prévia do link (og:url). */
 const SITES={orcamento:'https://gabusallescontato-ai.github.io/ramom-previa/orcamento/',vitrine:'https://gabusallescontato-ai.github.io/ramom-previa/'};
@@ -481,7 +481,7 @@ const ST={...STUDIO,tagline:RAMOM.frase||STUDIO.tagline,city:RAMOM.cidade||STUDI
 const ORC=URLS.orcamento;
 /* rodada 7: "Ramom Brito · Videomaker e editor de vídeo"; no celular o nome fica numa linha e a função na de baixo */
 const tagHtml=t=>{const i=t.indexOf(' · ');return i<0?esc(t):'<span>'+esc(t.slice(0,i))+'</span><span class="tg-s"> · </span><span class="tg-f">'+esc(t.slice(i+3))+'</span>'};
-/* "Pedir orçamento" (sem tipo) abre o site de orçamento sem # = a tela "Escolha o seu" (item 139), a porta do pedido.
+/* "Solicitar proposta" (sem tipo) abre o site de orçamento sem # = a tela "Escolha o seu" (item 139), a porta do pedido.
    "Pedir um assim" vai direto ao pedido com o tipo (t) e o trabalho (ref): #briefing?t=redes&ref=aura-beauty */
 const pedir=(t,ref)=>t?ORC+'#briefing?t='+encodeURIComponent(t)+(ref?'&ref='+encodeURIComponent(ref):''):ORC;
 const first=String(ST.name||'').trim().split(/\s+/)[0]||'';
@@ -497,7 +497,7 @@ const FOLD=[['todos','Todos'],...TIPOS,['h','Horizontal'],['v','Vertical'],['rb'
 let PFF='todos',PFM=false;
 const pfCard=i=>{const d=PF[i];return'<button type="button" class="pfc pf-'+d[4]+'" data-i="'+i+'" aria-label="Assistir ao vídeo inteiro: '+esc(d[0])+'"><video muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true" data-poster="pf/'+d[2]+'.webp" data-src="pf/'+d[2]+'.mp4"></video><span class="pfc-t"><em>'+esc(d[1])+'</em><strong>'+esc(d[0])+'</strong></span><i class="pfc-p" aria-hidden="true"></i></button>'};
 const pfReal=()=>{const ix=o=>PF.map((d,i)=>d[4]===o?i:-1).filter(i=>i>=0);
-  return(PF.length>PF_DEST&&FOLD.length>2?'<div class="seg pff" role="group" aria-label="Filtrar trabalhos por formato">'+FOLD.map(f=>'<button type="button" data-pff="'+f[0]+'" aria-pressed="'+(f[0]===PFF)+'">'+f[1]+'<small>'+f[2]+'</small></button>').join('')+'</div>':'')+
+  return(PF.length>PF_DEST&&FOLD.length>2?'<div class="seg pff" role="group" aria-label="Filtrar trabalhos por tipo e formato">'+FOLD.map(f=>'<button type="button" data-pff="'+f[0]+'" aria-pressed="'+(f[0]===PFF)+'">'+f[1]+'<small>'+f[2]+'</small></button>').join('')+'</div>':'')+
   '<div class="pfh">'+ix('h').map(pfCard).join('')+'</div><div class="pfv">'+ix('v').map(pfCard).join('')+'</div>'+
   (PF.length>PF_DEST?'<button type="button" class="btn ghost sm pfmore" data-pfm aria-controls="trabalhos"></button>':'')};
 function pfShow(){let hid=0;
@@ -510,15 +510,15 @@ function page(){const words=['Reels','YouTube','Cursos','Videoaulas','Eventos','
   '<main class="wrap" id="conteudo" tabindex="-1">'+
   '<section class="hero open"><div class="hero-t"><p class="gw" aria-hidden="true">Films</p><p class="wmbig">'+wordmark()+'</p><p class="eyebrow tg">'+tagHtml(ST.tagline||'Ramom Brito · Videomaker e editor de vídeo')+'</p>'+
   '<p class="kick">Quem faz</p><h1>Do roteiro à <span>entrega</span>.</h1><p class="bio">'+esc(ST.bio||BIO)+'</p></div>'+
-  '<div class="vf ph"><img src="img/ramom.webp" decoding="async" width="640" height="800" alt="Foto de '+esc(first)+'"><i></i><i></i><i></i><i></i><span class="vf-r">● REC</span><span class="vf-t">00:00:18:11</span></div></section>'+
+  '<div class="vf ph"><img src="img/ramom.webp" decoding="async" width="640" height="800" alt="Foto do '+esc(first)+'"><i></i><i></i><i></i><i></i><span class="vf-r">● REC</span><span class="vf-t">00:00:18:11</span></div></section>'+
   '<section class="band"><p class="kick">O que o Ramom faz</p><h2 class="big">Vídeo para <span>cada momento</span> do seu negócio</h2><div class="svc">'+
-  [['Redes sociais e YouTube','Reels, cortes e vídeos para o canal, da captação à edição.'],['Cursos e videoaulas','Gravação e edição de aulas, com vinheta, letterings e o mesmo padrão do começo ao fim.'],['Cobertura de eventos','Corporativos, aniversários, feiras e encontros de negócios.']].map((v,i)=>'<article><b>0'+(i+1)+'</b><h3>'+v[0]+'</h3><p>'+v[1]+'</p></article>').join('')+'</div></section>'+
+  [['Redes sociais e YouTube','Reels, cortes e vídeos para o canal, da captação à edição.'],['Cursos e videoaulas','Gravação e edição de aulas, com vinheta, letterings e o mesmo padrão do começo ao fim.'],['Cobertura de eventos','Eventos corporativos, aniversários, feiras e encontros de negócios.']].map((v,i)=>'<article><b>0'+(i+1)+'</b><h3>'+v[0]+'</h3><p>'+v[1]+'</p></article>').join('')+'</div></section>'+
   '<div class="mq" aria-hidden="true"><div>'+[0,1].map(()=>words.map(w=>'<span>'+w+'</span>').join('')).join('')+'</div></div>'+
   '<section class="band" id="trabalhos"><p class="kick">'+PF.length+' trabalhos · toque para assistir</p><h2 class="big">Portfólio</h2>'+pfReal()+'</section>'+
   '<section><h2>Como funciona</h2><ol class="steps"><li><b>Você conta o que precisa</b><span>Perguntas diretas sobre data, local, duração e formato. Leva uns dois minutos.</span></li>'+
   '<li><b>'+esc(ST.name)+' monta a proposta</b><span>Com pacotes, o que está incluso, prazo e condições, tudo por escrito.</span></li>'+
   '<li><b>Você recebe a proposta em PDF no <span class="nw">e-mail</span> ou no WhatsApp</b><span>A aprovação pode ser feita por <span class="nw">e-mail</span> ou pelo WhatsApp, da maneira que você achar melhor.</span></li></ol></section>'+
-  '<section class="cta fim"><h2 class="big">Solicite sua proposta comercial</h2><p>Responda algumas perguntas rápidas e receba uma proposta clara, para abrir no celular ou no computador e baixar quando quiser.</p>'+
+  '<section class="cta fim"><h2 class="big">Solicite sua proposta comercial</h2><p>Responda a algumas perguntas rápidas e receba uma proposta clara, para abrir no celular ou no computador e baixar quando quiser.</p>'+
   '<div class="row"><a class="btn" href="'+esc(pedir())+'" data-orc>Solicitar proposta</a><a class="btn ghost" href="#trabalhos">Ver trabalhos</a></div></section></main>'+
   '<footer class="wrap foot"><span>'+esc([ST.name,ST.city,ST.insta,ST.email].filter(Boolean).join(' · '))+'</span>'+(idLine?'<span>'+esc(idLine)+'</span>':'')+
   '<a href="'+esc(ORC+'#orcamento')+'" data-orc>Já tem um código? Abrir minha proposta</a></footer>'}
@@ -546,7 +546,7 @@ function pfOpen(i){const d=PF[+i];if(!d)return;let dg=$('#pfd');
   $('iframe',dg).src='https://drive.google.com/file/d/'+d[3]+'/preview';
   if(dg.showModal){if(!dg.open)dg.showModal()}else dg.setAttribute('open','');$('.pfd-x',dg).focus()}
 /* Ida para o pedido (item 136, rodada 3). Quando a vitrine termina de carregar, o navegador já baixa a página do orçamento
-   (prefetch, sem gastar se o aparelho pede economia de dados), e a passagem fica rápida. Ao tocar em "Pedir orçamento", aparece
+   (prefetch, sem gastar se o aparelho pede economia de dados), e a passagem fica rápida. Ao tocar em "Solicitar proposta", aparece
    na hora "Abrindo o pedido…" e a página segue direto. Só confere se o site responde quando a pré-carga falhou ou o aparelho
    está sem internet: aí, se não responder, a pessoa fica aqui com um aviso e opções, em vez de cair numa página de erro. */
 let PRE='';

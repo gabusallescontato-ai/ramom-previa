@@ -15,7 +15,7 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Ramom Films: sua proposta de vídeo, sem vai e vem.">
+<meta property="og:image:alt" content="Ramom Films: sua proposta de vídeo, sem vaivém.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Prévia · Ramom Films · Proposta de vídeo">
 <meta name="twitter:description" content="Solicite sua proposta de vídeo em poucos minutos e receba tudo por escrito, para ver no celular ou no computador.">
@@ -495,7 +495,7 @@ const setp=(p,v)=>{const ks=p.split('.'),last=ks.pop();ks.reduce((o,k)=>o[k],R)[
 /* ---------- perguntas do briefing: só o que muda o preço ---------- */
 const TYPES={redes:'Reels e redes sociais',youtube:'YouTube',cursos:'Cursos e videoaulas',evento:'Cobertura de evento',institucional:'Institucional ou comercial',outro:'Outro projeto'};
 const STATUS={rascunho:'Rascunho',enviado:'Aguardando resposta',aprovado:'Aprovado',recusado:'Encerrado'};
-const fServ={k:'servico',l:'O que você precisa?',s:'Serviço',t:'choice',o:['Captação e edição','Só captação','Só edição'],re:1,h:'Captação é a gravação. Edição é a montagem do vídeo final.'};
+const fServ={k:'servico',l:'Do que você precisa?',s:'Serviço',t:'choice',o:['Captação e edição','Só captação','Só edição'],re:1,h:'Captação é a gravação. Edição é a montagem do vídeo final.'};
 const fLocal={k:'local',l:'Cidade e local da gravação',s:'Local',t:'text',p:'Ex.: Manaus, salão do Hotel X',if:b=>b.servico!=='Só edição'};
 const fPrazo={k:'prazo',l:'Para quando precisa do material pronto?',s:'Prazo desejado',t:'text',p:'Ex.: até 7 dias depois da gravação'};
 const Q={
@@ -527,7 +527,7 @@ const Q={
   {k:'diarias',l:'Quantos dias de gravação você imagina?',s:'Dias de gravação',t:'choice',o:['Meio dia','1 dia','2 dias','3 ou mais','Não sei'],if:b=>b.servico!=='Só edição'},
   {k:'data',l:'Data prevista de gravação',s:'Data',t:'date',if:b=>b.servico!=='Só edição'},
   fLocal,
-  {k:'recursos',l:'O que o vídeo vai precisar?',s:'Recursos',t:'multi',o:['Entrevistas','Roteiro','Locução','Atores ou modelos','Drone','Animações']},
+  {k:'recursos',l:'De que o vídeo vai precisar?',s:'Recursos',t:'multi',o:['Entrevistas','Roteiro','Locução','Atores ou modelos','Drone','Animações']},
   
   fPrazo],
  cursos:[fServ,
@@ -537,24 +537,24 @@ const Q={
   fLocal,
   {k:'extras',l:'Precisa de algo além disso?',s:'Extras',t:'multi',o:['Vinheta e identidade do curso','Letterings e slides','Legendas','Cortes para divulgação']},
   fPrazo],
- outro:[fServ,{k:'descricao',l:'Conte o que você precisa',s:'Pedido',t:'area',p:'Quanto mais detalhe, mais certeira a proposta.'},{k:'data',l:'Data prevista',s:'Data',t:'date'},fLocal,fPrazo]};
+ outro:[fServ,{k:'descricao',l:'Conte do que você precisa',s:'Pedido',t:'area',p:'Quanto mais detalhe, mais certeira a proposta.'},{k:'data',l:'Data prevista',s:'Data',t:'date'},fLocal,fPrazo]};
 const PRE=[
- {k:'objetivo',l:'Qual é o objetivo do vídeo ou projeto?',s:'Objetivo',t:'area',p:'Ex.: vender o curso novo, registrar o evento, crescer o canal',h:'É a resposta que mais ajuda a acertar a proposta.'},
+ {k:'objetivo',l:'Qual é o objetivo do vídeo ou projeto?',s:'Objetivo',t:'area',p:'Ex.: vender o curso novo, registrar o evento, fazer o canal crescer',h:'É a resposta que mais ajuda a acertar a proposta.'},
  {k:'veiculacao',l:'Onde vai publicar ou mostrar o vídeo?',s:'Onde vai publicar',t:'multi',o:['Instagram e TikTok','YouTube','Plataforma de cursos','Site','TV ou telão','Anúncios pagos','No próprio evento'],if:b=>!(b.t==='evento'&&/Aniversário|Casamento/.test(b.tipoEvento||''))}];
 /* exemplos prontos para o campo "objetivo" (toque para usar) */
 const OBJEX={evento:['Registrar o evento e divulgar a próxima edição','Guardar a lembrança da festa para a família','Mostrar o evento para patrocinadores'],
-  redes:['Crescer o perfil no Instagram','Divulgar meus produtos ou serviços','Postar vídeos toda semana sem eu precisar gravar'],
+  redes:['Fazer o perfil crescer no Instagram','Divulgar meus produtos ou serviços','Postar vídeos toda semana sem eu precisar gravar'],
   youtube:['Lançar ou retomar o canal','Deixar os vídeos com cara mais profissional'],
   cursos:['Gravar e lançar meu curso online','Regravar aulas antigas com mais qualidade'],
   institucional:['Apresentar a empresa para novos clientes','Mostrar a equipe e a estrutura'],outro:[]};
 /* respostas que mais mudam o preço: se faltarem, o pedido avisa (sem travar) */
 const KEY={evento:['tipoEvento','horas','convidados'],redes:['qtd','frequencia'],youtube:['minutos','frequencia'],cursos:['aulas','minutos'],institucional:['minutos'],outro:['descricao']};
 const COMMON=[
- {k:'refs',l:'Tem algum vídeo que você gostou? Cole o link',s:'Vídeos de exemplo',t:'area',p:'Links do Instagram, YouTube ou TikTok, um por linha',h:'Opcional. Um exemplo ajuda mais que uma descrição longa.'},
+ {k:'refs',l:'Tem algum vídeo de que você gostou? Cole o link',s:'Vídeos de exemplo',t:'area',p:'Links do Instagram, YouTube ou TikTok, um por linha',h:'Opcional. Um exemplo ajuda mais que uma descrição longa.'},
  {k:'verba',l:'Quanto pensa em gastar? (opcional)',s:'Quanto pensa em gastar',t:'choice',o:['Até R$ 1.000','R$ 1.000 a 3.000','R$ 3.000 a 6.000','Acima de R$ 6.000','Prefiro não dizer'],h:'Ajuda a propor o pacote certo.'},
- {k:'formato',l:'Vai abrir a proposta mais no celular ou no computador?',s:'Proposta no',t:'choice',o:['No celular','No computador','Tanto faz'],h:'Dá para trocar depois, na página da proposta.'},
+ {k:'formato',l:'Vai abrir a proposta mais no celular ou no computador?',s:'Onde vai abrir a proposta',t:'choice',o:['No celular','No computador','Tanto faz'],h:'Dá para trocar depois, na página da proposta.'},
  {k:'obs',l:'Algo mais que seja importante?',s:'Observações',t:'area'}];
-const val=(b,f)=>{let v=b[f.k];if(Array.isArray(v))v=v.join(', ');if(f.t==='date'&&v)v=fdate(v);return v===''||v==null?'':String(v)+(f.u?' '+f.u:'')};
+const val=(b,f)=>{let v=b[f.k];if(Array.isArray(v))v=v.join(', ');if(f.t==='date'&&v)v=fdate(v);return v===''||v==null?'':String(v)+(f.u?' '+(+v===1&&/s$/.test(f.u)?f.u.slice(0,-1):f.u):'')};
 const active=(b,list)=>list.filter(f=>!f.if||f.if(b));
 const proj=b=>active(b,b.t==='evento'?[PRE[0],Q.evento[0],PRE[1],...Q.evento.slice(1)]:[...PRE,...(Q[b.t]||[])]);
 /* rodada 7: "Como quer receber a proposta?" (rec: whats ou email). Pedido antigo, sem rec, não mostra a linha */
@@ -562,8 +562,8 @@ const recTxt=b=>b.rec==='email'?'e-mail ('+String(b.email||'').trim()+')':b.rec=
 const idRows=b=>[['Nome',b.nome],['Empresa',b.empresa],...(b.t==='institucional'?[['CNPJ',b.cnpj],...(b.rec==='email'?[]:[['E-mail',b.email]])]:[]),['Receber proposta por',recTxt(b)]].filter(r=>String(r[1]||'').trim());
 const EMAIL_OK=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v||'').trim());
 /* data perto ou passada: aviso na tela e marca na mensagem */
-const dateNote=iso=>{if(!iso)return'';const n=dleft(iso);if(isNaN(n))return'';return n<0?'<p class="err" role="status">Essa data já passou ('+fdate(iso)+'). Confira o dia.</p>':n<15?'<p class="note warn" role="status"><b>Prazo curto:</b> '+(n===0?'é hoje':'faltam '+n+' dia'+(n===1?'':'s'))+'. '+esc(who())+' confirma a agenda com você em breve.</p>':''};
-const urgTag=b=>{if(!b.data)return'';const n=dleft(b.data);return isNaN(n)?'':n<0?'[DATA JÁ PASSOU: '+fdate(b.data)+' · confirmar]':n<15?'[URGENTE · '+(n===0?'é hoje':'faltam '+n+' dia'+(n===1?'':'s'))+']':''};
+const dateNote=iso=>{if(!iso)return'';const n=dleft(iso);if(isNaN(n))return'';return n<0?'<p class="err" role="status">Essa data já passou ('+fdate(iso)+'). Confira o dia.</p>':n<15?'<p class="note warn" role="status"><b>Prazo curto:</b> '+(n===0?'é hoje':(n===1?'falta 1 dia':'faltam '+n+' dias'))+'. '+esc(who())+' confirma a agenda com você em breve.</p>':''};
+const urgTag=b=>{if(!b.data)return'';const n=dleft(b.data);return isNaN(n)?'':n<0?'[DATA JÁ PASSOU: '+fdate(b.data)+' · confirmar]':n<15?'[URGENTE · '+(n===0?'é hoje':(n===1?'falta 1 dia':'faltam '+n+' dias'))+']':''};
 const factsOf=b=>proj(b).filter(f=>f.k!=='objetivo').map(f=>[f.s,val(b,f)]).filter(f=>f[1]);
 const allFacts=b=>[...proj(b),...COMMON].map(f=>[f.s,val(b,f)]).filter(f=>f[1]);
 function briefMsg(b){
@@ -578,10 +578,10 @@ function briefMsg(b){
    cnpj:   CNPJ ou MEI · razao: razão social · sinal: como receber o sinal (ex.: 'PIX, chave CNPJ')
    Onde aparece: rodapé dos dois sites (orçamento e vitrine), frase no topo da vitrine; capa, rodapé das páginas e "Combinados" da proposta e do PDF.
    O que estiver em Configurações vale primeiro (só no site de orçamento). A vitrine copia este bloco no build: preencher só aqui. */
-const RAMOM={whats:'',cidade:'',frase:'',insta:'',email:'',cnpj:'',razao:'',sinal:''};
+const RAMOM={whats:'5511927819572',cidade:'',frase:'',insta:'',email:'',cnpj:'',razao:'',sinal:''};
 /* Texto de "Quem faz" aprovado pelo Ramom (vídeo de 04/12; 7 anos contados desde o CNPJ). Vale na vitrine e na proposta (tela e PDF)
    sempre que "Quem sou eu" das Configurações estiver vazio; se ele preencher lá, vale o dele (rodada 5, decisão A). */
-const BIO='Ramom Brito é videomaker e editor. Há sete anos auxilia empresas, criadores de conteúdo e profissionais a transformar ideias em vídeos que as pessoas assistem até o fim.\n\nGravação, edição, com cada etapa combinada por escrito, com prazo e valor fechados antes de começar.';
+const BIO='Ramom Brito é videomaker e editor. Há sete anos auxilia empresas, criadores de conteúdo e profissionais a transformarem ideias em vídeos a que as pessoas assistem até o fim.\n\nGravação, edição, com cada etapa combinada por escrito, com prazo e valor fechados antes de começar.';
 /*@fim ramom*/
 /*@ini sites*/
 /* Endereço de cada site (item 136). Publicado, valem os do GitHub. Aberto na própria máquina (localhost, pelo servir.mjs),
@@ -633,12 +633,12 @@ function newProp(type,b,v){
     pk=[mk('Essencial','O registro do evento em um vídeo resumo.',[cap,...ex,'ed-after']),
         mk('Recomendado','Vídeo resumo e vídeos curtos para as redes.',[cap,...ex,...(big?['cap-2cam']:[]),'ed-after',['ed-reel',3]]),
         mk('Completo','Duas câmeras, drone e todos os formatos.',[cap,...ex,'cap-2cam','drone','ed-after','ed-full',['ed-reel',3]])];
-    ad=['drone','ed-reel','expressa'];title=(b.tipoEvento&&b.tipoEvento!=='Outro'?'Evento '+b.tipoEvento.toLowerCase():'Cobertura de evento')+(b.local?' · '+b.local.split(',')[0]:'')}
+    ad=['drone','ed-reel','expressa'];title=(b.tipoEvento&&b.tipoEvento!=='Outro'?(/^Corporativo$/.test(b.tipoEvento)?'Evento corporativo':b.tipoEvento):'Cobertura de evento')+(b.local?' · '+b.local.split(',')[0]:'')}
   if(type==='youtube'){const ed=(+b.minutos||0)>15?'ed-yt30':'ed-yt15',cap=/aptação/.test(b.servico||'')?['cap-meia']:[];
     pk=[mk('Essencial','Edição pronta para publicar.',[...cap,ed]),mk('Recomendado','Edição com capa e legendas.',[...cap,ed,'thumb','legenda']),mk('Completo','Edição, capa, legendas e cortes para Shorts.',[...cap,ed,'thumb','legenda',['ed-reel',3],'motion'])];
     ad=['ed-reel','motion','expressa'];title='Vídeo para YouTube'}
   if(type==='redes'){const n=+b.qtd||4,mo=b.frequencia==='Todo mês',pm=mo?' por mês':'';
-    pk=[mk('Essencial',n+' vídeos em pé'+pm+'.',['cap-meia',['ed-reel',n]]),mk('Recomendado',n+' vídeos em pé'+pm+', com legendas.',['cap-meia',['ed-reel',n],['legenda',n]]),mk('Completo','Dia inteiro de gravação'+pm+' e o dobro de vídeos.',['roteiro','cap-diaria',['ed-reel',n*2],['legenda',n*2]])];
+    pk=[mk('Essencial',n+(n===1?' vídeo':' vídeos')+' em pé'+pm+'.',['cap-meia',['ed-reel',n]]),mk('Recomendado',n+(n===1?' vídeo':' vídeos')+' em pé'+pm+', com legendas.',['cap-meia',['ed-reel',n],['legenda',n]]),mk('Completo','Dia inteiro de gravação'+pm+' e o dobro de vídeos.',['roteiro','cap-diaria',['ed-reel',n*2],['legenda',n*2]])];
     ad=['roteiro','motion','expressa'];title=mo?'Vídeos mensais para redes sociais':'Vídeos para redes sociais'}
   if(type==='institucional'){
     pk=[mk('Essencial','Um dia de gravação e o vídeo final.',['cap-diaria','ed-inst']),mk('Recomendado','Com roteiro e animações.',['roteiro','cap-diaria','ed-inst','motion']),mk('Completo','Dois dias, locução e versões para as redes.',['roteiro',['cap-diaria',2],'ed-inst','motion','locucao',['ed-reel',3]])];
@@ -793,7 +793,7 @@ const combRows=(P,tot,st)=>{const t=P.terms||{},pct=+t.signalPct||0,m=isM(P),mo=
   ['Validade','Valores garantidos até '+fdate(P.validUntil)+'. Depois disso, a data e os valores podem mudar.'],['Observações',t.notes],
   ['Empresa',st?idLine(st):'']].filter(r=>r&&r[1])};
 const stepsOf=(P)=>{const t=P.terms||{},pct=+t.signalPct||0,rv=+t.revisions||0,mo=months(P),rd=rv+' rodada'+(rv===1?'':'s')+' de ajustes';
-  return isM(P)?[['Aprove pelo WhatsApp','Responda na conversa com o pacote escolhido. Se abriu a proposta pelo link, é só tocar em Aprovar.'],['Primeira mensalidade','Os dados de pagamento vêm na conversa pelo WhatsApp.'],['Gravações','Conforme o combinado para cada mês.'],['Entregas e ajustes','Os vídeos do mês chegam com '+rd+'.'],['Renovação',mo?'Ao fim dos '+mo+' meses, vocês combinam se continua.':'Vocês combinam o período do contrato.']]
+  return isM(P)?[['Aprove pelo WhatsApp','Responda na conversa com o pacote escolhido. Se abriu a proposta pelo link, é só tocar em Aprovar.'],['Primeira mensalidade','Os dados de pagamento vêm na conversa pelo WhatsApp.'],['Gravações','Conforme o combinado para cada mês.'],['Entregas e ajustes','Os vídeos do mês chegam com '+rd+'.'],['Renovação',mo?'Ao fim '+(mo===1?'de 1 mês':'dos '+mo+' meses')+', vocês combinam se continua.':'Vocês combinam o período do contrato.']]
    :[['Aprove pelo WhatsApp','Responda na conversa com o pacote escolhido. Se abriu a proposta pelo link, é só tocar em Aprovar.'],pct?['Pague o sinal de '+pct+'%','A data só fica reservada depois do sinal.']:null,
    ['Produção',P.type==='evento'?'Gravação no dia e horário combinados.':'Gravação ou envio do material, conforme o combinado.'],['Entrega e ajustes','Você recebe o vídeo e tem '+rd+'.'],['Saldo na entrega final','Com tudo aprovado, você recebe os arquivos finais.']].filter(Boolean)};
 function buildBlocks(P,x,fm){const B=[],t=P.terms||{},tot=totalOf(P,x.sel),many=P.packages.length>1,m=isM(P);let n=0;
@@ -834,7 +834,7 @@ function cover(P,x,fm){const[cv,c]=mk(fm),W=fm.w,Hh=fm.h,m=fm.m;c.fillStyle=PAPE
   let ts=fm.ti,L;const T=(P.title||'Seu projeto').toUpperCase(),max=fm.cols===2?3:5;do{c.font=fo(800,ts,FD);L=wrapT(c,T,W-2*m);ts-=8}while(L.length>max&&ts>48);ts+=8;
   L.forEach((l,i)=>c.fillText(l,m,y+ts*.9+i*ts*1.08));y+=L.length*ts*1.08+fm.b*1.1;
   c.font=fo(400,fm.b*1.15,FB);c.fillStyle=MUT;wrapT(c,'Proposta para '+x.client,W-2*m).slice(0,3).forEach((l,i)=>c.fillText(l,m,y+fm.b+i*fm.b*1.5));
-  const cells=[['Nº',P.num],['Data',fdate(P.created)],['Válido até',fdate(P.validUntil)],['Versão','v'+P.ver]],per=fm.cols===2?4:2,ch=fm.b*4.4,gy=Hh-m-fm.b*2.8-(cells.length/per)*ch,cw=(W-2*m)/per;
+  const cells=[['Nº',P.num],['Data',fdate(P.created)],['Válida até',fdate(P.validUntil)],['Versão','v'+P.ver]],per=fm.cols===2?4:2,ch=fm.b*4.4,gy=Hh-m-fm.b*2.8-(cells.length/per)*ch,cw=(W-2*m)/per;
   c.strokeStyle=LINE;c.lineWidth=2;cells.forEach((ce,i)=>{const cx=m+(i%per)*cw,cy=gy+Math.floor(i/per)*ch;c.strokeRect(cx,cy,cw,ch);
     c.font=fo(500,fm.s*.9,FMO);sp(c,3);c.fillStyle=CY;c.fillText(ce[0].toUpperCase(),cx+fm.b*.6,cy+fm.s*1.6);sp(c,0);c.font=fo(700,fm.b*1.4,FD);c.fillStyle=INK;c.fillText(String(ce[1]),cx+fm.b*.6,cy+ch-fm.b*.8)});
   c.font=fo(500,fm.s,FD);sp(c,2);c.fillStyle=MUT;c.fillText([RAMOM.whats?fmtTel(RAMOM.whats):'',x.studio.insta,x.studio.email].filter(Boolean).join('   ·   '),m,Hh-m);
@@ -847,7 +847,7 @@ async function renderSheets(P,x){await fontsReady();const ri=await retImg();x={.
     const room=fm.w-2*fm.m-c.measureText(hl).width-fm.b*1.5;let cn=String(x.client||'').toUpperCase();if(c.measureText(cn).width>room){while(cn.length>1&&c.measureText(cn+'…').width>room)cn=cn.slice(0,-1);cn=cn.trimEnd()+'…'}
     c.textAlign='right';c.fillText(cn,fm.w-fm.m,fm.m+fm.s);c.textAlign='left';
     c.fillStyle=LINE;c.fillRect(fm.m,fm.m+fm.s*1.9,fm.w-2*fm.m,2);const fy=fm.h-fm.bot+fm.s*.6;c.fillRect(fm.m,fy,fm.w-2*fm.m,2);
-    c.fillStyle=MUT;{const pn=c.measureText('00 / 00').width,ft=['VÁLIDO ATÉ '+fdate(P.validUntil),RAMOM.whats?'WHATSAPP '+fmtTel(RAMOM.whats):'',x.studio.cnpj?'CNPJ '+x.studio.cnpj:''].filter(Boolean);
+    c.fillStyle=MUT;{const pn=c.measureText('00 / 00').width,ft=['VÁLIDA ATÉ '+fdate(P.validUntil),RAMOM.whats?'WHATSAPP '+fmtTel(RAMOM.whats):'',x.studio.cnpj?'CNPJ '+x.studio.cnpj:''].filter(Boolean);
       while(ft.length>1&&c.measureText(ft.join('   ·   ')).width>fm.w-2*fm.m-pn-fm.b*2)ft.pop();c.fillText(ft.join('   ·   '),fm.m,fy+fm.s*1.9)}c.textAlign='right';c.fillText(String(i+2).padStart(2,'0')+' / '+String(N).padStart(2,'0'),fm.w-fm.m,fy+fm.s*1.9);c.textAlign='left';sp(c,0);
     pg.forEach(q=>q.b.draw(c,q.x,q.y,q.w));out.push(cv)});
   return out}
@@ -865,7 +865,7 @@ async function pdfFrom(sheets,info){info=info||{};const parts=[],offs=[];let off
   const xr=off,n=ni;let x='xref\n0 '+(n+1)+'\n0000000000 65535 f \n';for(let i=1;i<=n;i++)x+=String(offs[i]).padStart(10,'0')+' 00000 n \n';
   push(x+'trailer\n<< /Size '+(n+1)+' /Root 1 0 R /Info '+ni+' 0 R >>\nstartxref\n'+xr+'\n%%EOF\n');return new Blob(parts,{type:'application/pdf'})}
 function propText(P,x){const s=x.sel,many=P.packages.length>1,m=isM(P),tot=totalOf(P,s),st=x.studio||{},L=[];
-  L.push((st.name||'')+' · Proposta Nº '+P.num+' (versão '+P.ver+')',P.title,'Proposta para '+x.client,'Válido até '+fdate(P.validUntil),'');
+  L.push((st.name||'')+' · Proposta Nº '+P.num+' (versão '+P.ver+')',P.title,'Proposta para '+x.client,'Válida até '+fdate(P.validUntil),'');
   if(P.intro)L.push(P.intro,'');const fs=(P.facts||[]).filter(f=>f[0]&&f[1]);if(fs.length){fs.forEach(f=>L.push(f[0]+': '+f[1]));L.push('')}
   L.push(many?'PACOTES':'O QUE ESTÁ INCLUSO');P.packages.forEach((k,i)=>{L.push((many?(i===s.pkg?'[escolhido] ':'')+k.name+': ':'Valor: ')+money(P,pkgTotal(k)));if(k.desc)L.push(k.desc);
     k.items.filter(it=>it.name).forEach(it=>L.push('- '+it.name+((+it.qty||1)!==1?' × '+it.qty:'')+(it.desc?' ('+it.desc+')':'')));L.push('')});
@@ -925,9 +925,9 @@ const pfCards=por=>'<div class="pfg">'+por.map((d,i)=>{const im=ytThumb(d[1]),st
   return'<a class="pf"'+st+' target="_blank" rel="noopener" href="'+esc(safeUrl(d[1]))+'"><b>'+String(i+1).padStart(2,'0')+'</b><h3>'+esc(d[0]||'Vídeo')+'</h3><span>Assistir</span></a>'}).join('')+'</div>';
 /* tipo que chegou marcado (porta "Escolha o seu" ou "Pedir um assim"): mostra pronto, sem obrigar a escolher de novo; "Trocar" volta às opções */
 const preBox=d=>{const w=X.pre.ref&&PF.find(x=>x[2]===X.pre.ref);return'<div class="card pre-t" role="group" aria-label="Tipo de vídeo"><p class="meta">Tipo de vídeo · já marcado</p><p><b>'+esc(TYPES[d.t])+'</b> <button type="button" class="lnk" data-a="preSwap">Trocar</button></p>'+
-  (w?'<p class="meta">Referência: '+esc(w[0])+'. Já vai escrita na etapa 3 (Exemplos), em “Tem algum vídeo que você gostou?”.</p>':'')+'</div>'};
+  (w?'<p class="meta">Referência: '+esc(w[0])+'. Já vai escrita na etapa 3 (Exemplos), em “Tem algum vídeo de que você gostou?”.</p>':'')+'</div>'};
 function vBrief(){const d=D,st=V.step||0,names=['Sobre você','O projeto','Exemplos','Enviar'],bad=k=>st===0&&X.bad.includes(k);let body='';if(d.rec==null)d.rec='whats';
-  if(st===0)body=lab('Seu nome',inp('d.nome',{p:'Como podemos te chamar?',x:'autocomplete="name"'+(bad('nome')?' aria-invalid="true" aria-describedby="brief-err"':'')}))+lab('Empresa ou @ do Instagram',inp('d.empresa',{p:'Opcional'}))+(X.pre&&X.pre.t===d.t&&TYPES[d.t]?preBox(d):fld({k:'t',l:'Que tipo de vídeo você precisa?',t:'choice',re:1,o:Object.keys(TYPES),lb:TYPES,bad:bad('t')},'d'))+
+  if(st===0)body=lab('Seu nome',inp('d.nome',{p:'Como podemos chamar você?',x:'autocomplete="name"'+(bad('nome')?' aria-invalid="true" aria-describedby="brief-err"':'')}))+lab('Empresa ou @ do Instagram',inp('d.empresa',{p:'Opcional'}))+(X.pre&&X.pre.t===d.t&&TYPES[d.t]?preBox(d):fld({k:'t',l:'De que tipo de vídeo você precisa?',t:'choice',re:1,o:Object.keys(TYPES),lb:TYPES,bad:bad('t')},'d'))+
     (d.t==='institucional'?lab('CNPJ da empresa (opcional)',inp('d.cnpj',{p:'00.000.000/0000-00',x:'inputmode="numeric"'})):'')+
     fld({k:'rec',l:'Como quer receber a proposta?',t:'choice',re:1,o:['whats','email'],lb:{whats:'WhatsApp',email:'E-mail'}},'d')+
     (d.rec==='email'||d.t==='institucional'?lab(d.rec==='email'?'Seu e-mail (para receber a proposta)':'E-mail da empresa (opcional)',inp('d.email',{t:'email',p:'nome@empresa.com.br',x:'autocomplete="email" inputmode="email"'+(d.rec==='email'?' aria-required="true"':'')+(bad('email')?' aria-invalid="true" aria-describedby="brief-err"':'')})):'');
@@ -938,7 +938,7 @@ function vBrief(){const d=D,st=V.step||0,names=['Sobre você','O projeto','Exemp
   else if(st===3){const msg=briefMsg(d);body=dateNote(d.data)+'<dl class="kv card">'+idRows(d).map(r=>'<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>').join('')+'<dt>Tipo</dt><dd>'+esc(TYPES[d.t])+'</dd>'+allFacts(d).map(f=>'<dt>'+esc(f[0])+'</dt><dd>'+esc(f[1])+'</dd>').join('')+'</dl>'+
     '<p class="note">O botão abre o WhatsApp'+(telTxt()?' de '+esc(pub().name)+', no número '+telTxt()+',':'')+' com as respostas já escritas'+(waNum()?'':'. Escolha o contato de '+esc(pub().name))+'. É só tocar em enviar. O código no fim da mensagem é o do seu pedido: não apague, ele monta a proposta automaticamente.</p>'+
     '<div class="row sendbar"><a class="btn" target="_blank" rel="noopener" data-sent="brief" href="'+esc(wa(msg))+'">Enviar pelo WhatsApp</a><button type="button" class="btn ghost" data-a="copyBrief">Copiar respostas</button></div>'}
-  const miss=X.miss&&st===1?'<div class="note warn" id="miss" role="alert"><p><b>Faltou:</b> '+esc(X.miss.join(', '))+'. Essas respostas ajudam a acertar o preço. Quer continuar mesmo assim?</p><div class="row"><button type="button" class="btn sm" data-a="briefSkip">Continuar mesmo assim</button><button type="button" class="btn sm ghost" data-a="briefFill">Vou preencher</button></div></div>':'';
+  const miss=X.miss&&st===1?'<div class="note warn" id="miss" role="alert"><p><b>'+(X.miss.length>1?'Faltaram':'Faltou')+':</b> '+esc(X.miss.join(', '))+'. '+(X.miss.length>1?'Essas respostas ajudam':'Essa resposta ajuda')+' a acertar o preço. Quer continuar mesmo assim?</p><div class="row"><button type="button" class="btn sm" data-a="briefSkip">Continuar mesmo assim</button><button type="button" class="btn sm ghost" data-a="briefFill">Vou preencher</button></div></div>':'';
   return'<section class="narrow"><div><p class="eyebrow">Etapa '+(st+1)+' de 4 · '+names[st]+'</p><h1>'+(st===3?(X.sent==='brief'?'Quase lá':'Confira e envie'):'Solicitar proposta')+'</h1>'+(st===0?'<p class="meta intro">Leva uns dois minutos.</p>':'')+'</div>'+
     (X.restored&&!X.reset?'<p class="note" data-restored>Recuperamos o que você já tinha preenchido neste aparelho. <button type="button" class="lnk" data-a="briefReset">Começar de novo</button></p>':'')+(X.err?'<p class="err" id="brief-err">'+esc(X.err)+'</p>':'')+
     '<form data-f="briefNext" class="stack" novalidate>'+body+'<div class="row">'+(st>0?'<button type="button" class="btn ghost" data-a="briefBack">Voltar</button>':'')+(st<3?'<button class="btn">Continuar</button>':'')+'</div>'+miss+(X.err?'<p class="err" role="alert">'+esc(X.err)+'</p>':'')+'</form>'+
@@ -955,12 +955,12 @@ function vClient(){PAINT=null;
   '<section class="phead"><p class="eyebrow">Olá, '+esc(C.data.name)+'</p><h1>'+esc(P.title)+'</h1><p class="meta"><span class="chip st-'+P.status+'">'+(P.status==='enviado'?'Aguardando sua resposta':STATUS[P.status])+'</span> Nº '+esc(P.num)+' · versão '+P.ver+' · '+validTxt(P)+'</p>'+
   (ps.length>1?'<div class="row">'+ps.map(p=>'<button type="button" class="btn sm '+(p.id===P.id?'':'ghost')+'" data-a="pickProp" data-i="'+p.id+'">'+esc(p.title)+'</button>').join('')+'</div>':'')+'</section>'+
   '<section class="grid2"><div class="card"><h2>'+(many?'Escolha o pacote':'Sua proposta')+ex+'</h2>'+(many?'<p class="meta">Toque num pacote para ver o que vem nele.</p>':'')+
-   (many?P.packages.map((k,i)=>'<label class="pk '+(i===s.pkg?'on':'')+'"><input type="radio" name="pk" data-ch="selPkg" value="'+i+'" '+(i===s.pkg?'checked':'')+'><span><strong>'+esc(k.name)+'</strong> '+(i===P.rec?'<em>Recomendado</em>':'')+'</span><b>'+money(P,pkgTotal(k))+'</b><small>'+esc(k.desc||'')+'</small>'+(i===s.pkg?items(k):'')+'</label>').join(''):'<div><b>'+money(P,pkgTotal(P.packages[0]))+'</b>'+(P.packages[0].desc?'<p class="meta">'+esc(P.packages[0].desc)+'</p>':'')+items(P.packages[0])+'</div>')+
-   ((P.addons||[]).length?'<h3>Adicionais</h3>'+P.addons.map((a,i)=>{const q=inPkg(P,s.pkg,i),inc=q===1,on=s.addons.includes(i);return'<label class="pk'+(on?' on':'')+(inc?' off':'')+'"><input type="checkbox" data-ch="selAdd" value="'+i+'" '+(on?'checked':'')+(inc?' disabled':'')+'><span><strong>'+esc(a.name)+(q>1?' extra':'')+'</strong>'+(inc?' <em>Já incluso no pacote</em>':'')+'</span><b>'+(inc?'':'+ '+brl(a.price)+per(P))+'</b><small>'+esc(q>1?'Uma unidade a mais, além das '+q+' do pacote. '+(a.desc||''):a.desc||'')+'</small></label>'}).join(''):'')+
+   (many?P.packages.map((k,i)=>'<label class="pk '+(i===s.pkg?'on':'')+'"><input type="radio" name="pk" data-ch="selPkg" value="'+i+'" '+(i===s.pkg?'checked':'')+'><span><strong>'+esc(k.name)+'</strong> '+(i===P.rec&&!/^recomendado$/i.test(k.name)?'<em>Recomendado</em>':'')+'</span><b>'+money(P,pkgTotal(k))+'</b><small>'+esc(k.desc||'')+'</small>'+(i===s.pkg?items(k):'')+'</label>').join(''):'<div><b>'+money(P,pkgTotal(P.packages[0]))+'</b>'+(P.packages[0].desc?'<p class="meta">'+esc(P.packages[0].desc)+'</p>':'')+items(P.packages[0])+'</div>')+
+   ((P.addons||[]).length?'<h3>Adicionais</h3>'+P.addons.map((a,i)=>{const q=inPkg(P,s.pkg,i),inc=q===1,on=s.addons.includes(i);return'<label class="pk'+(on?' on':'')+(inc?' off':'')+'"><input type="checkbox" data-ch="selAdd" value="'+i+'" '+(on?'checked':'')+(inc?' disabled':'')+'><span><strong>'+esc(a.name)+(q>1?(/s$/.test(a.name)?' extras':' extra'):'')+'</strong>'+(inc?' <em>Já incluso no pacote</em>':'')+'</span><b>'+(inc?'':'+ '+brl(a.price)+per(P))+'</b><small>'+esc(q>1?'Uma unidade a mais, além das '+q+' do pacote. '+(a.desc||''):a.desc||'')+'</small></label>'}).join(''):'')+
    '<div class="sum"><span>'+(m?'Por mês':'Total')+ex+'</span><b>'+money(P,tot)+'</b></div>'+(m?'<p class="meta">'+periodTxt(P,tot)+(+P.day>=1&&+P.day<=31?' Vencimento todo dia '+(+P.day)+'.':'')+'</p>':'')+(pct&&tot>0?'<p class="meta">'+(m?'Sinal de '+pct+'% na primeira mensalidade: ':'Sinal de '+pct+'% para reservar a data: ')+brl(tot*pct/100)+'</p>':'')+
    (X.sent==='ok'?'<div class="note done" role="status"><b>Quase lá:</b> falta só tocar em enviar no WhatsApp. '+esc(who())+' responde em breve com os dados '+(m?'do pagamento':'do sinal')+'.</div>':'')+
    (P.status==='aprovado'?'<p class="note">Proposta aprovada. Qualquer dúvida, chame no WhatsApp.</p>':'<a class="btn" target="_blank" rel="noopener" data-sent="ok" href="'+esc(wa(say('Olá! Quero aprovar')))+'">'+(X.sent==='ok'?'Abrir o WhatsApp de novo':'Aprovar pelo WhatsApp')+'</a>')+
-   '<a class="btn ghost" target="_blank" rel="noopener" href="'+esc(wa(say('Olá! Tenho uma dúvida ou quero ajustar','\n\nO que quero mudar: ')))+'">Tirar dúvida ou pedir ajuste</a>'+
+   '<a class="btn ghost" target="_blank" rel="noopener" href="'+esc(wa(say('Olá! Tenho uma dúvida ou quero pedir um ajuste. É sobre','\n\nO que quero mudar: ')))+'">Tirar dúvida ou pedir ajuste</a>'+
    '<p class="meta">Pode encaminhar este link e o código para quem decide junto com você.</p><div><button type="button" class="lnk danger" data-a="leave">Sair deste código</button></div></div>'+
   '<div class="stack"><div class="row" style="justify-content:space-between"><div class="seg" role="group" aria-label="Formato da proposta"><button type="button" data-a="orient" data-i="v" aria-pressed="'+(o==='v')+'">Vertical · celular</button><button type="button" data-a="orient" data-i="h" aria-pressed="'+(o==='h')+'">Horizontal · computador</button></div>'+
    '<div class="row"><button type="button" class="btn" data-a="pdf">Baixar PDF</button><button type="button" class="btn ghost" data-a="copyProp">Copiar texto da proposta</button></div></div><div id="pages" class="pages"></div></div></section>'+
@@ -969,16 +969,16 @@ function vClient(){PAINT=null;
 /* ---------- área do profissional ---------- */
 const cur=()=>{const c=A.vault.clients.find(c=>c.id===V.adm.cid);return{c,P:c&&c.proposals.find(p=>p.id===V.adm.pid)}};
 /* rodada 5 (decisão do Gabu, 04/12): o PDF no WhatsApp é o caminho principal; o link com o código fica como opção */
-const cliMsg=(c,P,link)=>'Oi, '+(c.name||'tudo bem')+'! Segue a sua proposta em PDF'+(P?' ('+P.title+')':'')+'.'+(P?' Os valores valem até '+fdate(P.validUntil)+'.':'')+' Para aprovar, é só me responder aqui com o pacote escolhido.\n\nSe quiser escolher o pacote e aprovar pelo celular:\n'+link+'\nCódigo: '+c.code;
-const followMsg=(c,P,link)=>'Oi, '+(c.name||'tudo bem')+'! Passando para lembrar da proposta de '+P.title+'. Os valores valem até '+fdate(P.validUntil)+'. Se quiser ajustar alguma coisa para caber melhor, me fala.\n\nSe quiser rever pelo celular:\n'+link+'\nCódigo: '+c.code;
+const cliMsg=(c,P,link)=>'Oi, '+(c.name?c.name+'!':'tudo bem?')+' Segue a sua proposta em PDF'+(P?' ('+P.title+')':'')+'.'+(P?' Os valores valem até '+fdate(P.validUntil)+'.':'')+' Para aprovar, é só me responder aqui com o pacote escolhido.\n\nSe quiser escolher o pacote e aprovar pelo celular:\n'+link+'\nCódigo: '+c.code;
+const followMsg=(c,P,link)=>'Oi, '+(c.name?c.name+'!':'tudo bem?')+' Passando para lembrar você da proposta de '+P.title+'. Os valores valem até '+fdate(P.validUntil)+'. Se quiser ajustar alguma coisa para caber melhor, me fale.\n\nSe quiser rever pelo celular:\n'+link+'\nCódigo: '+c.code;
 const pickT=(c,P)=>{const sent=c.proposals.filter(p=>p.status!=='rascunho');return P&&P.status!=='rascunho'?P:sent[sent.length-1]||c.proposals[c.proposals.length-1]};
 /* "Enviar PDF" só aparece se o navegador compartilha arquivo (Web Share com files); senão fica só "Baixar PDF" */
 const CAN_SHARE=(()=>{try{return!!(navigator.canShare&&navigator.share&&navigator.canShare({files:[new File(['%PDF'],'a.pdf',{type:'application/pdf'})]}))}catch(e){return false}})();
 const wantsMail=c=>!!(c&&c.brief&&c.brief.rec==='email'&&EMAIL_OK(c.brief.email));
 const pdfCli=c=>'<button type="button" class="btn sm" data-a="cliPdf"'+(X.pb?' disabled':'')+'>'+(X.pb?'Preparando o PDF…':'Baixar PDF')+'</button>'+(CAN_SHARE?'<button type="button" class="btn sm" data-a="cliPdf" data-i="share"'+(X.pb?' disabled':'')+'>Enviar PDF</button>':'')+(wantsMail(c)?'<button type="button" class="btn sm" data-a="mailCli"'+(X.pb?' disabled':'')+'>Enviar por e-mail</button>':'');
 /* rodada 7: e-mail para quem pediu a proposta por e-mail. O mailto não anexa arquivo: o PDF é baixado e a tela avisa para anexar */
-const mailMsg=(c,P,link)=>'Olá, '+(c.name||'tudo bem')+'!\n\nSegue em anexo a sua proposta em PDF ('+P.title+'). Os valores valem até '+fdate(P.validUntil)+'.\n\nPara aprovar, é só responder este e-mail com o pacote escolhido. Se quiser ajustar alguma coisa, é só dizer.\n\nSe preferir, dá para escolher o pacote e aprovar pelo celular:\n'+link+'\nCódigo: '+c.code+'\n\nAbraço,\n'+(String(pub().name||'').trim()||'');
-const mailHref=(c,P,link)=>'mailto:'+encodeURIComponent(String(c.brief.email).trim())+'?subject='+encodeURIComponent('Proposta '+(pub().name||'')+' · '+P.title)+'&body='+encodeURIComponent(mailMsg(c,P,link));
+const mailMsg=(c,P,link)=>'Olá, '+(c.name?c.name+'!':'tudo bem?')+'\n\nSegue em anexo a sua proposta em PDF ('+P.title+'). Os valores valem até '+fdate(P.validUntil)+'.\n\nPara aprovar, é só responder a este e-mail com o pacote escolhido. Se quiser ajustar alguma coisa, é só dizer.\n\nSe preferir, dá para escolher o pacote e aprovar pelo celular:\n'+link+'\nCódigo: '+c.code+'\n\nAbraço,\n'+(String(pub().name||'').trim()||'');
+const mailHref=(c,P,link)=>'mailto:'+encodeURIComponent(String(c.brief.email).trim())+'?subject='+encodeURIComponent('Proposta '+(pub().name?'de '+pub().name:'')+' · '+P.title)+'&body='+encodeURIComponent(mailMsg(c,P,link));
 const mailBox=c=>X.mail&&X.mail.id===c.id?'<div class="note done" id="mailbox" role="status"><p><b>O PDF foi baixado, é só anexar.</b> O programa de e-mail abre com o endereço ('+esc(c.brief.email)+'), o assunto e o texto prontos. Anexe o arquivo '+esc(X.mail.file)+' e envie.</p><p><a class="btn sm" href="'+esc(X.mail.href)+'" data-mailto>Abrir o e-mail de novo</a></p></div>':'';
 let CPDF=null;
 async function cliPdfBlob(c,T){const x={orient:T.orient==='h'?'h':'v',client:c.name||'Cliente',sel:{pkg:Math.min(T.rec,T.packages.length-1),addons:[]},studio:pub(),picked:false};
@@ -1017,7 +1017,7 @@ function vCli(c){R.c=c;return'<p><a href="#" data-a="admBack">← Todos os clien
   '<div class="row">'+sel('x.ptype',Object.entries(TYPES),'style="width:auto"')+'<button type="button" class="btn sm" data-a="newProp">Nova proposta</button></div></section>'+
   '<p><button type="button" class="lnk danger" data-a="delCli" data-i="'+(X.del===c.id?'go':'ask')+'">'+(X.del===c.id?'Confirmar: excluir cliente e propostas':'Excluir cliente')+'</button></p>'}
 function vProp(c,P){R.c=c;R.p=P;const b='p.packages.';if(P.status==='aprovado'&&!P.closed)P.closed=pkgTotal(P.packages[Math.min(P.rec,P.packages.length-1)]);return'<p><a href="#" data-a="admBack">← '+esc(c.name||'Cliente')+'</a></p>'+
-  '<section class="card">'+lab('Título do projeto',inp('p.title'))+'<div class="g3">'+lab('Tipo',sel('p.type',Object.entries(TYPES)))+lab('Situação',sel('p.status',Object.entries(STATUS),'data-re'))+lab('Válido até',inp('p.validUntil',{t:'date'}))+lab('Data do trabalho',inp('p.date',{t:'date'}))+lab('Formato preferido',sel('p.orient',[['','Automático'],['v','Vertical'],['h','Horizontal']]))+lab('Cobrança',sel('p.bill',[['','Projeto (pagamento único)'],['mensal','Mensal (todo mês)']],'data-re'))+'</div>'+
+  '<section class="card">'+lab('Título do projeto',inp('p.title'))+'<div class="g3">'+lab('Tipo',sel('p.type',Object.entries(TYPES)))+lab('Situação',sel('p.status',Object.entries(STATUS),'data-re'))+lab('Válida até',inp('p.validUntil',{t:'date'}))+lab('Data do trabalho',inp('p.date',{t:'date'}))+lab('Formato preferido',sel('p.orient',[['','Automático'],['v','Vertical'],['h','Horizontal']]))+lab('Cobrança',sel('p.bill',[['','Projeto (pagamento único)'],['mensal','Mensal (todo mês)']],'data-re'))+'</div>'+
    (isM(P)?'<div class="g3">'+lab('Meses de contrato',inp('p.months',{t:'number',p:'Ex.: 3'}))+lab('Dia do vencimento',inp('p.day',{t:'number',p:'De 1 a 31'}))+'</div><p class="meta">No mensal, o valor de cada pacote e de cada adicional é por mês. O cliente vê o valor por mês e o total do período.</p>':'')+
    '<p class="meta">Nº '+P.num+' · versão '+P.ver+' · <button type="button" class="lnk" data-a="newVer">Marcar como nova versão</button></p>'+
    (P.status==='aprovado'?'<div class="g3">'+lab('Valor fechado (R$)',inp('p.closed',{t:'number'}),'Entra no total fechado do mês.')+'<div><a class="btn sm ghost" target="_blank" rel="noopener" href="'+esc(gcal(c,P))+'">Reservar na agenda Google</a></div></div>':'')+
@@ -1044,7 +1044,7 @@ function vPrices(){return'<section class="card"><h2>Itens prontos</h2><p class="
   A.vault.prices.map((p,i)=>{const q='v.prices.'+i;return'<div class="prow">'+inp(q+'.cat',{p:'Categoria'})+inp(q+'.name',{p:'Nome'})+inp(q+'.unit',{p:'Unidade'})+inp(q+'.price',{t:'number',p:'Preço'})+inp(q+'.cost',{t:'number',p:'Custo'})+'<button type="button" class="x" data-a="rm" data-p="v.prices" data-i="'+i+'" aria-label="Remover">×</button>'+inp(q+'.desc',{p:'Descrição que o cliente lê',x:'class="idesc"'})+'</div>'}).join('')+
   '<div><button type="button" class="btn sm ghost" data-a="addPrice">Adicionar item</button></div></section>'}
 function vCfg(){return'<section class="card"><h2>Dados que aparecem no site</h2><div class="g3">'+lab('Nome',inp('s.name'))+lab('Descrição curta',inp('s.tagline'))+lab('Cidade',inp('s.city'))+lab('WhatsApp com DDI e DDD',inp('s.whats',{p:'5592999999999'}),'É para onde vão os pedidos e as aprovações.')+lab('Instagram',inp('s.insta',{p:'@usuario'}))+lab('E-mail',inp('s.email',{t:'email'}))+(WEB?'':lab('Link deste site',inp('s.link',{p:'https://claude.ai/…'}),'Entra nas mensagens prontas para o cliente.'))+'</div></section>'+
-  '<section class="card"><h2>Quem faz, portfólio e depoimentos</h2><p class="meta">Entram na proposta do cliente (no PDF e no link), antes dos valores.</p>'+lab('Quem sou eu',area('s.bio',{r:4,p:'Escreva em terceira pessoa, como no site: "Ramom Brito é videomaker e editor. Há sete anos auxilia empresas…". Dois ou três parágrafos curtos sobre você e o seu jeito de trabalhar.'}))+
+  '<section class="card"><h2>Quem faz, portfólio e depoimentos</h2><p class="meta">Entram na proposta do cliente (no PDF e no link), antes dos valores.</p>'+lab('Quem faz',area('s.bio',{r:4,p:'Escreva em terceira pessoa, como no site: "Ramom Brito é videomaker e editor. Há sete anos auxilia empresas…". Dois ou três parágrafos curtos sobre você e o seu jeito de trabalhar.'}))+
    '<h3>Vídeos do portfólio</h3>'+S.studio.portfolio.map((d,i)=>'<div class="frow">'+inp('s.portfolio.'+i+'.0',{p:'Título'})+inp('s.portfolio.'+i+'.1',{p:'Link do vídeo'})+'<button type="button" class="x" data-a="rm" data-p="s.portfolio" data-i="'+i+'" aria-label="Remover">×</button></div>').join('')+'<div><button type="button" class="btn sm ghost" data-a="addRow" data-p="s.portfolio">Adicionar vídeo</button></div>'+
    '<h3>Depoimentos</h3>'+S.studio.depo.map((d,i)=>'<div class="frow">'+inp('s.depo.'+i+'.1',{p:'Nome e empresa'})+inp('s.depo.'+i+'.0',{p:'O que a pessoa disse'})+'<button type="button" class="x" data-a="rm" data-p="s.depo" data-i="'+i+'" aria-label="Remover">×</button></div>').join('')+'<div><button type="button" class="btn sm ghost" data-a="addRow" data-p="s.depo">Adicionar depoimento</button></div></section>'+
   '<section class="card"><h2>Padrões das novas propostas</h2><div class="g3">'+lab('Validade (dias)',inp('v.terms.validDays',{t:'number'}))+lab('Sinal (%)',inp('v.terms.signalPct',{t:'number'}))+lab('Rodadas de ajuste',inp('v.terms.revisions',{t:'number'}))+lab('Rodada extra (R$)',inp('v.terms.extraRev',{t:'number'}))+lab('Hora extra (R$)',inp('v.terms.extraHour',{t:'number'}))+'</div>'+
@@ -1063,7 +1063,7 @@ const EW=Object.fromEntries(PF.map(d=>[d[2],d]));
 const EQ=[
   {t:'redes',l:'Reels e redes',s:'Conteúdo para o perfil',img:'depoimento-reels',refs:['depoimento-reels','ideal-veiculos','oticas-gazzeta-publicidade','plano-sequencia','redbull-gif'],q2:'São trabalhos reais do Ramom. Toque no que mais combina com o seu.'},
   {t:'youtube',l:'YouTube',s:'Vídeos para o canal',img:'tiktok-shop-youtube',refs:['plano-sequencia','redbull-gif'],estilo:1,q2:'Um vídeo feito para o YouTube e, para ver o estilo de edição e cor, outros trabalhos do Ramom.'},
-  {t:'cursos',l:'Curso ou videoaulas',s:'Gravação e edição de aulas',img:'curso-tiktok-live',refs:['curso-tiktok-live'],none:['Ainda não tenho referência','Sem problema: você conta no pedido o que imagina.'],q2:'Cursos e treinamentos do portfólio. Se nenhum for parecido com o seu, tudo bem.'},
+  {t:'cursos',l:'Cursos ou videoaulas',s:'Gravação e edição de aulas',img:'curso-tiktok-live',refs:['curso-tiktok-live'],none:['Ainda não tenho referência','Sem problema: você conta no pedido o que imagina.'],q2:'Cursos e treinamentos do portfólio. Se nenhum for parecido com o seu, tudo bem.'},
   {t:'evento',l:'Evento',s:'Corporativo, aniversário, feira, networking',img:'redbull-juca',refs:['redbull-juca','aniversario-rosana'],q2:'Eventos que o Ramom filmou. Toque no que mais combina.'},
   {t:'institucional',l:'Vídeo da empresa ou publicidade',s:'Institucional ou comercial',img:'making-of-cicatricure',refs:['making-of-cicatricure','patriani'],q2:'Publicidade, bastidores e vídeos de empresa. Toque no que mais combina.'},
   {t:'outro',l:'Outro',s:'Você explica no pedido',ic:'mais'}];
@@ -1197,9 +1197,9 @@ const ACT={
   openCli(d){V.adm.cid=d.i;V.adm.pid=null;render()},
   openProp(d){V.adm.cid=d.c;V.adm.pid=d.i;V.adm.prev=false;render();try{scrollTo(0,0)}catch(e){}},
   newProp(){const{c}=cur(),P=newProp(X.ptype,c.brief||{},A.vault);c.proposals.push(P);c.rev++;V.adm.pid=P.id;scheduleSave();render()},
-  importBrief(){const m=String(X.imp).match(/BRF1\.([A-Za-z0-9_-]+)/);if(!m)return toast('Não achei o código do pedido (BRF1…) na mensagem.');let b;try{b=JSON.parse(td.decode(unb64(m[1])))}catch(e){return toast('O código do pedido veio incompleto. Peça para o cliente reenviar.')}
+  importBrief(){const m=String(X.imp).match(/BRF1\.([A-Za-z0-9_-]+)/);if(!m)return toast('Não achei o código do pedido (BRF1…) na mensagem.');let b;try{b=JSON.parse(td.decode(unb64(m[1])))}catch(e){return toast('O código do pedido veio incompleto. Peça ao cliente que reenvie.')}
     const c={id:uid(),name:b.nome||'',contact:b.empresa||b.email||'',code:newCode(),rev:1,brief:b,proposals:[]},P=newProp(TYPES[b.t]?b.t:'outro',b,A.vault);c.proposals.push(P);A.vault.clients.unshift(c);X.imp='';V.adm.cid=c.id;V.adm.pid=P.id;scheduleSave();render();toast('Pedido importado. Revise os valores.')},
-  copyInvite(){copy('Oi! Para eu montar sua proposta certinho, responde estas perguntas rápidas (leva uns 2 minutos):\n'+(WEB?location.origin+location.pathname+'#b='+b64(te.encode(JSON.stringify(pickSt(S.studio)))):(S.studio.link||'[link do site]')+'\nToque em "Solicitar proposta".'),'Convite copiado.')},
+  copyInvite(){copy('Oi! Para eu montar sua proposta certinho, responda estas perguntas rápidas (leva uns 2 minutos):\n'+(WEB?location.origin+location.pathname+'#b='+b64(te.encode(JSON.stringify(pickSt(S.studio)))):(S.studio.link||'[link do site]')+'\nToque em "Solicitar proposta".'),'Convite copiado.')},
   copyCode(){copy(cur().c.code,'Código copiado.')},
   async mailCli(){const{c,P}=cur();if(!wantsMail(c))return;if(noSent(c))return;const T=pickT(c,P);if(!T)return toast('Este cliente ainda não tem proposta.');if(X.pb)return;
     const name='proposta-'+T.num+'-'+(T.orient==='h'?'horizontal':'vertical')+'.pdf',key=JSON.stringify([T,c.name,pub()]);
@@ -1212,7 +1212,7 @@ const ACT={
     if(!CPDF||CPDF.key!==key){X.pb=1;render();try{CPDF={key,blob:await cliPdfBlob(c,T)};fresh=true}catch(e){CPDF=null}X.pb=0;render();if(!CPDF)return toast('Não deu para montar o PDF agora. Tente de novo.')}
     if(d&&d.i==='share'){try{await navigator.share({files:[new File([CPDF.blob],name,{type:'application/pdf'})],title:'Proposta Nº '+T.num+' · '+T.title});return toast('PDF enviado. Agora copie a mensagem e mande na mesma conversa.')}
       catch(e){if(e&&e.name==='AbortError')return;if(e&&e.name==='NotAllowedError'&&fresh)return toast('PDF pronto. Toque em Enviar PDF de novo.')}}
-    try{await saveFile(name,CPDF.blob);toast('PDF baixado. Anexe na conversa do cliente no WhatsApp, junto com a mensagem.')}catch(e){if(e&&e.code!=='declined')toast('Não deu para baixar o PDF aqui.')}},
+    try{await saveFile(name,CPDF.blob);toast('PDF baixado. Anexe à conversa do cliente no WhatsApp, junto com a mensagem.')}catch(e){if(e&&e.code!=='declined')toast('Não deu para baixar o PDF aqui.')}},
   async copyCliMsg(d){const{c,P}=cur();if(noSent(c))return;const sent=c.proposals.filter(p=>p.status!=='rascunho'),T=pickT(c,P),is=sent.flatMap(issues);
     if(is.length&&!(d&&d.i==='force')){X.cw={id:c.id+':'+(P?P.id:''),list:is};render();const w=$('#cw');if(w){try{w.scrollIntoView({block:'center'})}catch(e){}}return}
     const link=await siteLink(c);X.cw=null;c.sentSig=sig(c);c.sentAt=new Date().toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});scheduleSave();render();copy(cliMsg(c,T,link),WEB?'Mensagem copiada. Mande com o PDF e envie inteira: o código sozinho não abre a proposta em outro aparelho, só junto com o link.':localAhead?'Mensagem copiada. Publique antes de enviar: o código só funciona depois de publicar.':'Mensagem copiada.')},
@@ -1256,7 +1256,7 @@ document.addEventListener('input',e=>{const el=e.target,p=el.dataset&&el.dataset
   setp(p,v);touched(p);calcAll();if(R.c&&R.c.sentSig)document.querySelectorAll('[data-sn]').forEach(x=>x.innerHTML=sentNote(R.c));if(X.bad.length){X.bad=[];document.querySelectorAll('[aria-invalid="true"]').forEach(x=>x.removeAttribute('aria-invalid'));document.querySelectorAll('.fld.bad').forEach(x=>x.classList.remove('bad'))}});
 document.addEventListener('change',e=>{const el=e.target;if(!el.dataset)return;if(el.dataset.ch)run(CH[el.dataset.ch],el);else if(el.dataset.re!=null)setTimeout(render,0)});
 /* tipo de vídeo marcado vindo da vitrine: #briefing?t=redes&ref=aura-beauty (t = chave de TYPES; ref = arquivo do trabalho no PF, opcional).
-   Marca o tipo e põe o trabalho, com o link do vídeo, no campo "Tem algum vídeo que você gostou?" (refs), sem repetir. Depois limpa o endereço. */
+   Marca o tipo e põe o trabalho, com o link do vídeo, no campo "Tem algum vídeo de que você gostou?" (refs), sem repetir. Depois limpa o endereço. */
 function preBrief(qs){let p;try{p=new URLSearchParams(qs)}catch(e){return false}const t=p.get('t'),w=PF.find(d=>d[2]===p.get('ref'));if(!TYPES[t])return false;
   D.t=t;X.pre={t,ref:w?w[2]:''};if(w){const u='https://drive.google.com/file/d/'+w[3]+'/view',r=String(D.refs||'').trim();if(!r.includes(u))D.refs=(r?r+'\n':'')+'Quero algo parecido com "'+w[0]+'" do portfólio: '+u}ls.set('rs-draft',D);return true}
 function readHash(){let h=location.hash.slice(1),pre=false;

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#000000">
-<meta name="description" content="Veja os trabalhos do Ramom Films em stories e peça o seu orçamento de vídeo.">
+<meta name="description" content="Veja os trabalhos do Ramom Films em stories e peça a sua proposta de vídeo.">
 <title>Ramom Films · Stories</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314171A'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23E3C663'/%3E%3Cpath d='M13.5 11.5v9l7-4.5z' fill='%2314171A'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -268,7 +268,7 @@ a[aria-busy="true"]{cursor:progress;opacity:.75}
 </style>
 <meta property="og:type" content="website"><meta property="og:title" content="Ramom Films · prévia 5 · Stories"><meta property="og:description" content="Feita como os stories do Instagram."><meta property="og:url" content="https://gabusallescontato-ai.github.io/ramom-previa/versoes/v5-stories-vertical/"><meta property="og:image" content="https://gabusallescontato-ai.github.io/ramom-previa/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"></head>
 <body>
-<div id="app"><noscript><p style="padding:16px">Para ver os stories, ative o JavaScript. <a href="https://gabusallescontato-ai.github.io/ramom-previa/orcamento/#briefing">Pedir orçamento</a></p></noscript></div>
+<div id="app"><noscript><p style="padding:16px">Para ver os stories, ative o JavaScript. <a href="https://gabusallescontato-ai.github.io/ramom-previa/orcamento/#briefing">Solicitar proposta</a></p></noscript></div>
 <script>
 (()=>{'use strict';
 /* Variação 5 (stories em pé). Mesmo conteúdo da vitrine base: portfólio PF, tipos de pedido e formato do link de pedido (pedir()).
@@ -422,14 +422,14 @@ const tile=(d,n)=>'<div class="tile'+(n>=ORDEM.length?' more" hidden':'"')+'><vi
 function html(){return'<a class="skip" href="#trabalhos">Pular os stories e ver todos os trabalhos</a>'+
   '<section class="stories" id="stories" aria-label="Trabalhos do Ramom em stories">'+
   '<canvas class="bgb" width="64" height="36" aria-hidden="true"></canvas>'+
-  '<div class="brandx" aria-hidden="true"><b>Ramom</b><small>Filmmaker e editor de vídeo</small><span>← → navegam · P pausa</span></div>'+
+  '<div class="brandx" aria-hidden="true"><b>Ramom</b><small>Videomaker e editor de vídeo</small><span>← → navegam · P pausa</span></div>'+
   '<div class="stage">'+
     '<button type="button" class="nb" data-go="-1" tabindex="-1" aria-hidden="true"><span></span></button>'+
     '<button type="button" class="arr" data-go="-1" aria-label="Story anterior">'+IC.cl+'</button>'+
     '<div class="frame" id="frame" tabindex="0" aria-label="Stories: toque ou use as setas do teclado para trocar; tecla P pausa">'+
       '<canvas class="fb" width="36" height="64" aria-hidden="true"></canvas>'+
       '<div class="bars" aria-hidden="true">'+Array.from({length:N},()=>'<i><b></b></i>').join('')+'</div>'+
-      '<div class="sh"><span class="av" role="img" aria-label="Foto do Ramom"></span><span class="who"><b>Ramom</b><small>Filmmaker e editor de vídeo</small></span><button type="button" class="pz" aria-label="Pausar os stories">'+IC.pause+'</button></div>'+
+      '<div class="sh"><span class="av" role="img" aria-label="Foto do Ramom"></span><span class="who"><b>Ramom</b><small>Videomaker e editor de vídeo</small></span><button type="button" class="pz" aria-label="Pausar os stories">'+IC.pause+'</button></div>'+
       ST.map(slide).join('')+fin+
       '<button type="button" class="tap p" data-go="-1" tabindex="-1" aria-label="Story anterior"></button><button type="button" class="tap n" data-go="1" tabindex="-1" aria-label="Próximo story"></button>'+
       '<p class="hint" aria-hidden="true"><span class="nx"><span class="hm">Toque</span><span class="hd">Clique</span> para ver o próximo ·</span> Role para ver tudo'+IC.cd+'</p>'+
@@ -441,26 +441,26 @@ function html(){return'<a class="skip" href="#trabalhos">Pular os stories e ver 
   '<a class="scrollx" href="#trabalhos">Role para ver tudo'+IC.cd+'</a>'+
   '<p class="sr" id="live" aria-live="polite"></p>'+
   '</section>'+
-  '<a class="fix" href="'+esc(pedir())+'" data-orc>Pedir orçamento'+IC.ar+'</a>'+
+  '<a class="fix" href="'+esc(pedir())+'" data-orc>Solicitar proposta'+IC.ar+'</a>'+
   '<main class="page" id="conteudo">'+
   '<section id="trabalhos" aria-labelledby="h-tr"><p class="kick">Portfólio</p><h2 class="t" id="h-tr">Todos os <em>trabalhos</em></h2><p class="sub">Os 9 dos stories, na ordem dos serviços, e mais '+RESTO.length+' em “Ver todos os trabalhos”. Toque em um para ver o vídeo inteiro.</p>'+
-    '<div class="grid" id="grade">'+ST.concat(RESTO).map(tile).join('')+'<a class="tile cta" href="'+esc(pedir())+'" data-orc><span class="num" id="ctan">'+String(ST.length+1).padStart(2,'0')+'</span><b><span>O que você quer</span><i>filmar?</i></b><span class="go">Pedir orçamento'+IC.ar+'</span></a></div>'+
+    '<div class="grid" id="grade">'+ST.concat(RESTO).map(tile).join('')+'<a class="tile cta" href="'+esc(pedir())+'" data-orc><span class="num" id="ctan">'+String(ST.length+1).padStart(2,'0')+'</span><b><span>O que você quer</span> <i>filmar?</i></b><span class="go">Solicitar proposta'+IC.ar+'</span></a></div>'+
     (RESTO.length?'<div class="gmore"><button type="button" data-gm aria-controls="grade" aria-expanded="false">Ver todos os trabalhos ('+(ST.length+RESTO.length)+')</button></div>':'')+'</section>'+
   '<section class="who2" id="quem-faz" aria-labelledby="h-qf"><figure class="ph"><img src="'+FOTO+'" alt="Foto do Ramom" width="640" height="800" loading="lazy" decoding="async"><figcaption><i></i>Ramom</figcaption></figure>'+
-    '<div class="wt"><p class="kick">Quem faz</p><h2 class="nm2" id="h-qf">Ramom</h2><p class="role">Filmmaker e editor de vídeo</p>'+
+    '<div class="wt"><p class="kick">Quem faz</p><h2 class="nm2" id="h-qf">Ramom</h2><p class="role">Videomaker e editor de vídeo</p>'+
     '<p class="bio">'+DADO+' Um parágrafo curto, nas palavras do Ramom: quem é, como trabalha e com quem gosta de trabalhar.</p>'+
     '<ul class="svc"><li><b>01</b><span>Redes sociais e YouTube</span><small>Reels, conteúdo de marca e vídeos para o canal.</small></li><li><b>02</b><span>Cursos e videoaulas</span><small>Gravação e edição de aulas.</small></li><li><b>03</b><span>Cobertura de evento</span><small>Corporativo, aniversário, feira e networking.</small></li></ul>'+
     '<p class="note">Tudo sob medida, em pacotes. O valor vem na proposta.</p></div></section>'+
-  '<section class="how" aria-labelledby="h-cf"><p class="kick">Como funciona</p><h2 class="t" id="h-cf">Três passos, <em>sem vai e vem</em></h2><ol>'+
+  '<section class="how" aria-labelledby="h-cf"><p class="kick">Como funciona</p><h2 class="t" id="h-cf">Três passos, <em>sem vaivém</em></h2><ol>'+
     '<li><b>Você conta o que quer filmar</b><span>Tipo de vídeo, data, local e formato, em perguntas rápidas.</span></li>'+
     '<li><b>O Ramom monta a proposta</b><span>Sob medida, com os pacotes e o que cada um inclui.</span></li>'+
     '<li><b>Você abre e escolhe</b><span>Abre a proposta com o seu código, escolhe o pacote e aprova.</span></li></ol></section>'+
-  '<section class="ask" id="pedido" aria-labelledby="h-pd"><p class="kick">Pedido de orçamento</p><h2 id="h-pd"><span>O que você quer</span> <i>filmar?</i></h2>'+
+  '<section class="ask" id="pedido" aria-labelledby="h-pd"><p class="kick">Pedido de proposta</p><h2 id="h-pd"><span>O que você quer</span> <i>filmar?</i></h2>'+
     '<div class="chips">'+TIPOS.map(t=>'<a class="chip" href="'+esc(pedir(t[2]))+'" data-orc>'+t[0]+'</a>').join('')+'</div>'+
     '<p class="sub">Cada botão abre o pedido completo, já com o tipo marcado.</p>'+
     '<a class="code" href="'+esc(ORC+'#orcamento')+'" data-orc>Já tem um código? Abrir minha proposta</a></section>'+
   '</main>'+
-  '<footer class="foot"><span><b class="fn">Ramom</b> Films · Filmmaker e editor de vídeo</span><span>WhatsApp '+DADO+'</span><span>Instagram '+DADO+'</span></footer>'}
+  '<footer class="foot"><span><b class="fn">Ramom</b> Films · Videomaker e editor de vídeo</span><span>WhatsApp (11) 92781-9572</span><span>Instagram '+DADO+'</span></footer>'}
 
 $('#app').innerHTML=html();
 

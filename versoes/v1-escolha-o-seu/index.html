@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="description" content="Dois toques e o seu pedido de orçamento de vídeo com o Ramom Films já começa com o tipo marcado.">
+<meta name="description" content="Dois toques e o seu pedido de proposta de vídeo com o Ramom Films já começa com o tipo marcado.">
 <meta name="theme-color" content="#0C0D12">
-<title>Ramom Films · Filmmaker e editor de vídeo</title>
+<title>Ramom Films · Videomaker e editor de vídeo</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314171A'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23E3C663'/%3E%3Cpath d='M13.5 11.5v9l7-4.5z' fill='%2314171A'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -255,17 +255,17 @@ h1:focus,h2:focus{outline:none}
 <body>
 <header class="top">
   <div class="wrap bar">
-    <div class="brand"><span class="wm">Ramom</span><span class="tag">Filmmaker e editor de vídeo</span></div>
+    <div class="brand"><span class="wm">Ramom</span><span class="tag">Videomaker e editor de vídeo</span></div>
     <span class="proto" title="Protótipo para avaliação, não publicado">Protótipo 1 de 5</span>
   </div>
 </header>
 <main>
-  <section class="wrap quiz" id="quiz" aria-label="Pedido de orçamento em dois toques">
+  <section class="wrap quiz" id="quiz" aria-label="Pedido de proposta em dois toques">
     <noscript>
       <div class="step">
-        <p class="prog-t">Pedido de orçamento</p>
+        <p class="prog-t">Pedido de proposta</p>
         <h1 class="q-h">O que você precisa filmar?</h1>
-        <p class="sub">Toque no tipo: o pedido de orçamento abre com ele já marcado.</p>
+        <p class="sub">Toque no tipo: o pedido de proposta abre com ele já marcado.</p>
         <ul class="nojs">
           <li><a href="https://gabusallescontato-ai.github.io/ramom-previa/orcamento/#briefing?t=redes">Reels e redes</a></li>
           <li><a href="https://gabusallescontato-ai.github.io/ramom-previa/orcamento/#briefing?t=youtube">YouTube</a></li>
@@ -306,7 +306,7 @@ h1:focus,h2:focus{outline:none}
     <div class="vf"><img src="../../img/ramom.webp" loading="lazy" decoding="async" width="640" height="800" alt="Foto do Ramom"><i></i><i></i><i></i><i></i><span class="vf-r">● REC</span></div>
     <div class="stack">
       <p class="kick">Quem faz</p>
-      <h2 class="big" id="qf-h"><span class="wmi">Ramom</span>, filmmaker e editor de vídeo</h2>
+      <h2 class="big" id="qf-h"><span class="wmi">Ramom</span>, videomaker e editor de vídeo</h2>
       <div class="ph-b"><span class="dado">[dado do Ramom]</span><span>Duas ou três frases dele sobre quem é e como trabalha. Entra aqui quando ele mandar o texto.</span></div>
       <ol class="svcs">
         <li><span><b>Redes sociais e YouTube</b></span></li>
@@ -318,7 +318,7 @@ h1:focus,h2:focus{outline:none}
 </main>
 <footer class="foot">
   <div class="wrap fbar">
-    <span><span class="wm">Ramom</span> Films · Filmmaker e editor de vídeo</span>
+    <span><span class="wm">Ramom</span> Films · Videomaker e editor de vídeo</span>
     <span class="dado">[dado do Ramom: cidade, Instagram, e-mail e CNPJ]</span>
     <span id="wa" hidden></span>
     <a data-orc href="https://gabusallescontato-ai.github.io/ramom-previa/orcamento/#orcamento">Já tem um código? Abrir minha proposta</a>
@@ -474,11 +474,11 @@ let S={s:1,t:null,ref:null,more:false};
 const prog=(n,label,back)=>'<div class="prog">'+(back?'<button type="button" class="back" data-back>'+IC.back+'Voltar</button>':'')+
   '<span class="prog-t">'+label+'</span><span class="prog-b" aria-hidden="true"><i class="on"></i><i'+(n>1?' class="on"':'')+'></i></span></div>';
 const fora=()=>'<aside class="fora" aria-labelledby="fora-h"><h2 id="fora-h">Antes de seguir</h2><ul>'+
-  '<li><b>Procura tabela de preço?</b> Não tem. Cada projeto vira uma proposta por escrito, em pacotes, montada a partir do seu pedido.</li>'+
+  '<li><b>Procura tabela de preço?</b> Não tem. Cada projeto vira uma proposta personalizada, por escrito, em pacotes ou por unidade.</li>'+
   '<li><b>Quer filmar um show?</b> <span class="dado">[dado do Ramom: resposta para quem quer show, com a redação dele]</span></li></ul></aside>';
 
 function s1(){return prog(1,'Pergunta 1 de 2')+
-  '<h1 class="q-h" tabindex="-1">O que você precisa filmar?</h1><p class="sub">Dois toques e o seu pedido de orçamento já começa com o tipo marcado.</p>'+
+  '<h1 class="q-h" tabindex="-1">O que você precisa filmar?</h1><p class="sub">Dois toques e o seu pedido de proposta já começa com o tipo marcado.</p>'+
   '<div class="c1s">'+Q.map(q=>'<button type="button" class="c1'+(S.t===q.t?' sel':'')+'" data-t="'+q.t+'"><span class="th'+(q.ic?' ic':'')+'">'+
     (q.img?'<img src="'+M+q.img+'.webp" alt="" decoding="async">':IC[q.ic])+'</span><span class="tx"><b>'+esc(q.l)+'</b><small>'+esc(q.s)+'</small></span><span class="ar">'+IC.ar+'</span></button>').join('')+'</div>'+
   '<a class="down" href="#trabalhos" data-ver>Só quero ver os trabalhos'+IC.down+'</a>'}
@@ -496,14 +496,14 @@ function s2(){const q=qOf(S.t),all=q.refs,sh=S.more||all.length<=Q2_N+1?all:all.
 function s3(){const q=qOf(S.t),d=S.ref?W[S.ref]:null,href=pedir(S.t,d?S.ref:'');
   const th=d?'<span class="rth'+(d[4]==='v'?' v':'')+'"><img src="'+M+S.ref+'.webp" alt=""></span>':'<span class="rth ic">'+(q.ic?IC[q.ic]:IC.pen)+'</span>';
   const ref=d?'parecido com <b>'+esc(d[0])+'</b>':(S.t==='outro'?'você conta no pedido o que precisa':'sem referência: você explica no pedido');
-  const obs=d?'<p class="obs">No campo “Tem algum vídeo que você gostou?” já vai escrito: <q>Quero algo parecido com "'+esc(d[0])+'" do portfólio</q>, com o link do vídeo.</p>':'';
+  const obs=d?'<p class="obs">No campo “Tem algum vídeo de que você gostou?” já vai escrito: <q>Quero algo parecido com "'+esc(d[0])+'" do portfólio</q>, com o link do vídeo.</p>':'';
   const passos=[['Sobre você','Seu nome. O tipo de vídeo já vem marcado.'],
     ['O projeto',S.t==='outro'?'Você conta o que precisa, a data e o local.':'Começa pelo objetivo e por onde o vídeo vai passar.'+(S.t==='evento'?' Se for aniversário ou festa, você marca aqui.':'')],
     ['Exemplos',(d?'A sua referência já está escrita. ':'Se quiser, cole links de vídeos de que você gostou. ')+'A verba é opcional e tem “Prefiro não dizer”.'],
     ['Enviar','Você confere e envia. O Ramom responde com uma proposta por escrito, em pacotes.']];
   return prog(3,'Pronto',true)+'<h1 class="q-h" tabindex="-1">Seu pedido começa assim</h1>'+
   '<div class="s3g"><div class="s3a"><div class="res">'+th+'<span class="rtx"><small>Tipo marcado</small><b>'+esc(q.l)+'</b><span>'+ref+'</span></span>'+obs+'</div>'+
-  '<a class="btn" href="'+esc(href)+'" data-orc>Continuar meu pedido'+IC.ar+'</a><p class="note">Abre o pedido completo no site de orçamento do Ramom.</p></div>'+
+  '<a class="btn" href="'+esc(href)+'" data-orc>Continuar meu pedido'+IC.ar+'</a><p class="note">Abre o pedido completo no site de propostas do Ramom.</p></div>'+
   '<div class="next"><h2>O que vem a seguir · 4 etapas</h2><ol>'+passos.map(p=>'<li><b>'+p[0]+'</b><span>'+p[1]+'</span></li>').join('')+'</ol>'+
   '<button type="button" class="lnk" data-reset>Começar de novo</button></div></div>'+(S.t==='outro'?fora():'')}
 

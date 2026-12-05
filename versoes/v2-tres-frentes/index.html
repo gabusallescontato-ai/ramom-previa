@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex">
-<meta name="description" content="Ramom Films: Reels e YouTube, cursos e videoaulas, eventos e empresas. Uma página para cada tipo de vídeo, com o pedido de orçamento já marcado.">
+<meta name="description" content="Ramom Films: Reels e YouTube, cursos e videoaulas, eventos e empresas. Uma página para cada tipo de vídeo, com o pedido de proposta já marcado.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314171A'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23E3C663'/%3E%3Cpath d='M13.5 11.5v9l7-4.5z' fill='%2314171A'/%3E%3C/svg%3E">
 <title>Ramom Films · Reels e YouTube</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -281,7 +281,7 @@ a[aria-busy="true"]{cursor:progress;opacity:.75}
 </style>
 <meta property="og:type" content="website"><meta property="og:title" content="Ramom Films · prévia 2 · Três frentes"><meta property="og:description" content="Uma página para cada tipo de cliente."><meta property="og:url" content="https://gabusallescontato-ai.github.io/ramom-previa/versoes/v2-tres-frentes/"><meta property="og:image" content="https://gabusallescontato-ai.github.io/ramom-previa/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"></head>
 <body>
-<div id="app"><noscript><p style="padding:16px">Para ver os vídeos, ative o JavaScript. <a href="https://gabusallescontato-ai.github.io/ramom-previa/orcamento/#briefing">Pedir orçamento</a></p></noscript></div>
+<div id="app"><noscript><p style="padding:16px">Para ver os vídeos, ative o JavaScript. <a href="https://gabusallescontato-ai.github.io/ramom-previa/orcamento/#briefing">Solicitar proposta</a></p></noscript></div>
 <script>
 (()=>{'use strict';
 /* Protótipo 2 de 5 (vitrine em três frentes). Rotas: #redes (padrão), #cursos, #eventos e #entrada (a página do link da bio).
@@ -290,7 +290,7 @@ const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* ===== DADOS DO RAMOM (vazio = aparece o espaço marcado [dado do Ramom]) ===== */
-const RAMOM={whats:'',cidade:''};
+const RAMOM={whats:'5511927819572',tel:'(11) 92781-9572',cidade:''};
 /* Endereço de cada site (item 136). Publicado, valem os do GitHub. Aberto na própria máquina (localhost, pelo servir.mjs),
    um aponta para o outro nas portas locais, sem mudar o código. O build.mjs lê daqui o endereço da prévia do link (og:url). */
 const SITES={orcamento:'https://gabusallescontato-ai.github.io/ramom-previa/orcamento/',vitrine:'https://gabusallescontato-ai.github.io/ramom-previa/'};
@@ -407,7 +407,7 @@ const PF_DEST=Math.min(9,PF.length);
 const SLOT=s=>'<span class="slot">[dado do Ramom'+(s?': '+esc(s):'')+']</span>';
 
 /* perguntas tiradas do formulário real do site de orçamento (Q por tipo). Opção com * = destacada e explicada na nota. */
-const SERV=['O que você precisa?',['Captação e edição','Só captação','Só edição'],'Captação é a gravação; edição é a montagem do vídeo final.'];
+const SERV=['Do que você precisa?',['Captação e edição','Só captação','Só edição'],'Captação é a gravação; edição é a montagem do vídeo final.'];
 const LOCALQ=['Cidade e local da gravação',null,'Se for só edição, não pergunta.'];
 const PRAZO=['Para quando precisa do material pronto?',null,'Você diz a data de que precisa.'];
 const Q={
@@ -416,10 +416,10 @@ const Q={
   cursos:{nome:'Cursos e videoaulas',qs:[SERV,['Quantas aulas tem o curso?',null,'Ex.: 12'],['Duração média de cada aula, em minutos',null,'Ex.: 15'],['Como são as aulas?',['Professor falando para a câmera','Tela do computador com câmera','Estúdio com cenário','Gravação externa']],LOCALQ,['Precisa de algo além disso?',['Vinheta e identidade do curso*','Letterings e slides*','Legendas*','Cortes para divulgação']],PRAZO],
     note:'<em>Vinheta, letterings e legendas</em> você marca aqui, já no pedido.'},
   evento:{nome:'Cobertura de evento',qs:[['Que tipo de evento é?',['Corporativo','Aniversário ou festa','Feira ou congresso','Encontro de negócios','Casamento','Outro']],['Data do evento',null,'Ainda não fechou a data? Pode deixar em branco.'],['Cidade e local',null,''],['Quantas horas de cobertura?',null,'Do começo ao fim da gravação. Ex.: 4'],['Quantas pessoas no evento?',['Até 50','50 a 100','100 a 300','300 a 1.000','Mais de 1.000']],SERV,['O que você quer receber?',['Vídeo curto com os melhores momentos','Vídeo completo','Vídeos curtos em pé (Reels)','Imagens de drone*','Entrega no mesmo dia*']],PRAZO],
-    note:'<em>Drone e entrega no mesmo dia</em> são opções que você pode marcar. Se cabem no seu evento, a resposta vem na proposta.'},
-  institucional:{nome:'Vídeo da empresa ou publicidade',qs:[SERV,['Duração do vídeo final, em minutos',null,'Ex.: 2'],['Quantos dias de gravação você imagina?',['Meio dia','1 dia','2 dias','3 ou mais','Não sei']],['Data prevista e local da gravação',null,'Se for só edição, não pergunta.'],['O que o vídeo vai precisar?',['Entrevistas','Roteiro','Locução','Atores ou modelos','Drone','Animações']],PRAZO]}};
+    note:'<em>Drone e entrega no mesmo dia</em> são opções que você pode marcar. Se cabem ou não no seu evento, a resposta vem na proposta.'},
+  institucional:{nome:'Vídeo da empresa ou publicidade',qs:[SERV,['Duração do vídeo final, em minutos',null,'Ex.: 2'],['Quantos dias de gravação você imagina?',['Meio dia','1 dia','2 dias','3 ou mais','Não sei']],['Data prevista e local da gravação',null,'Se for só edição, não pergunta.'],['Do que o vídeo vai precisar?',['Entrevistas','Roteiro','Locução','Atores ou modelos','Drone','Animações']],PRAZO]}};
 /* botão do pedido por tipo: texto e trabalho citado (ref) */
-const CTA={redes:['Pedir orçamento de Reels',''],youtube:['Pedir orçamento de YouTube',''],cursos:['Pedir orçamento do meu curso','curso-tiktok-live'],evento:['Pedir orçamento de evento',''],institucional:['Pedir orçamento do vídeo da empresa','']};
+const CTA={redes:['Solicitar proposta de Reels',''],youtube:['Solicitar proposta de YouTube',''],cursos:['Solicitar proposta do meu curso','curso-tiktok-live'],evento:['Solicitar proposta de evento',''],institucional:['Solicitar proposta do vídeo da empresa','']};
 const btnPed=(t,cls)=>'<a class="btn '+(cls||'')+'" data-orc href="'+esc(pedir(t,CTA[t][1]))+'">'+esc(CTA[t][0])+'</a>';
 
 /* as três frentes, na ordem que o Ramom deu */
@@ -428,14 +428,14 @@ const FR={
     h1:'Reels e vídeos para o seu perfil, <em>gravados e editados.</em>',
     lead:'Captação e edição, juntas ou separadas. Cada projeto vira uma proposta em pacotes.',
     tags:['Instagram','TikTok','YouTube'],hero:{i:5,t:'redes'},cta:'redes',
-    alt:[['É para YouTube? Pedir orçamento do canal','youtube']],other:['Procura curso ou evento?',['cursos','eventos']],
+    alt:[['É para YouTube? Solicitar proposta do canal','youtube']],other:['Procura curso ou evento?',['cursos','eventos']],
     wk:['02 · Trabalhos para redes','Vídeos em pé, <em>do jeito que vão para o feed.</em>','Toque no vídeo para ver inteiro. Gostou de um? O pedido já vai com ele citado.'],
     works:[{i:4},{i:6},{i:7},{i:8}],grid:'v',q:['redes','youtube'],qn:['Reels','YouTube'],qq:'de Reels e de YouTube',
-    bio:'quem é você, desde quando grava e edita para redes e como trabalha, em 2 ou 3 linhas',
+    bio:'quem é ele, desde quando grava e edita para redes e como trabalha, em 2 ou 3 linhas',
     faqH:'Perguntas de quem pede Reels',
     faq:[['Dá para mandar só o material para editar?','Dá. No pedido, em “O que você precisa?”, marque <b>Só edição</b>.'],
-      ['Tem pacote mensal?',SLOT('existe pacote mensal? como funciona?')],
-      ['Quem fica com os direitos de uso dos vídeos?',SLOT('pode usar em anúncio pago? por quanto tempo?')]],
+      ['Tem pacote mensal?',SLOT('existe pacote mensal? Como funciona?')],
+      ['Quem fica com os direitos de uso dos vídeos?',SLOT('pode usar em anúncio pago? Por quanto tempo?')]],
     endH:'Conte o que você precisa <em>para o seu perfil.</em>'},
   cursos:{n:'02',menu:'Cursos',ttl:'Cursos e videoaulas',kick:'Cursos e videoaulas',ghost:'Aulas',img:'curso-tiktok-live',door:'Gravação e edição de aulas.',pos:'30% 0%',zm:1,
     h1:'Gravação e edição de <em>cursos e videoaulas.</em>',
@@ -443,7 +443,7 @@ const FR={
     hero:{i:2,t:'cursos'},cta:'cursos',alt:[],other:['Procura Reels ou evento?',['redes','eventos']],
     wk:['02 · Trabalhos de curso','Cursos e treinamentos <em>do portfólio.</em>','Toque no vídeo para ver inteiro. Gostou de um? O pedido já vai com ele citado. No fim, um bastidor de publicidade que mostra como uma gravação grande é organizada.'],
     works:[{rest:1},{i:3,k:'Prova de produção organizada',n:'Making of de publicidade'}],grid:'h',q:['cursos'],qq:'de cursos e videoaulas',
-    bio:'como você grava e edita aulas: para quem já fez, como organiza a gravação, em 2 ou 3 linhas',
+    bio:'como ele grava e edita aulas: para quem já fez, como organiza a gravação, em 2 ou 3 linhas',
     faqH:'Perguntas de quem vai gravar um curso',
     faq:[['Quantas aulas dá para gravar por dia?',SLOT('média de aulas gravadas por dia')],
       ['Dá para escolher vinheta, letterings e legendas?','Dá. Você marca no próprio pedido, em “Precisa de algo além disso?”.'],
@@ -455,7 +455,7 @@ const FR={
     hero:{i:0,t:'evento'},cta:'evento',alt:[['Vídeo da empresa ou publicidade','institucional']],other:['Procura Reels ou curso?',['redes','cursos']],
     wk:['02 · Eventos e empresas','Eventos, marcas <em>e imagem aérea.</em>','Toque no vídeo para ver inteiro. Gostou de um? O pedido já vai com ele citado.'],
     works:[{i:1,t:'evento'},{i:3,t:'institucional'},{i:7,t:'evento',k:'Imagem aérea',fit:1}],grid:'h n3',q:['evento','institucional'],qn:['Evento','Empresa ou publicidade'],qq:'de evento e de vídeo da empresa',
-    bio:'como você cobre um evento: equipe, equipamento, como combina com quem organiza, em 2 ou 3 linhas',
+    bio:'como ele cobre um evento: equipe, equipamento, como combina com quem organiza, em 2 ou 3 linhas',
     faqH:'Perguntas de quem organiza evento',
     faq:[['Emite nota fiscal com CNPJ?',SLOT('emite nota? MEI ou empresa?')],
       ['Em quanto tempo recebo o vídeo do evento?',SLOT('prazo de entrega de um evento')],
@@ -481,15 +481,15 @@ const work=(w,t,g)=>{const d=PF[w.i],tt=w.t||t;
 const sheet=q=>{const x=Q[q];
   return'<div class="clap" aria-hidden="true"></div><div class="sheet-h"><span>Pedido · <b>'+esc(x.nome)+'</b></span><span>Perguntas do formulário</span></div>'+
     '<ol class="qs">'+x.qs.map(f=>'<li><b>'+esc(f[0])+'</b>'+(f[1]?'<span class="ops">'+f[1].map(o=>{const h=o.endsWith('*');return'<span'+(h?' class="hl"':'')+'>'+esc(h?o.slice(0,-1):o)+'</span>'}).join('')+'</span>':'')+(f[2]?'<span class="hint">'+esc(f[2])+'</span>':'')+'</li>').join('')+'</ol>'+
-    '<div class="sheet-f">'+(x.note?'<p class="note">'+x.note+'</p>':'')+'<p class="note">No pedido também entram o objetivo do vídeo, onde vai publicar e, se quiser, links de vídeos que você gostou e quanto pensa em gastar.</p>'+btnPed(q)+'</div>'};
+    '<div class="sheet-f">'+(x.note?'<p class="note">'+x.note+'</p>':'')+'<p class="note">No pedido também entram o objetivo do vídeo, onde vai publicar e, se quiser, links de vídeos de que você gostou e quanto pensa em gastar.</p>'+btnPed(q)+'</div>'};
 const otherLinks=k=>{const o=FR[k].other;return'<p class="alt">'+esc(o[0])+' Veja a página certa: <span class="lks">'+o[1].map(r=>'<a href="#'+r+'">'+esc(FR[r].ttl)+'</a>').join('<span class="sep">·</span>')+'</span></p>'};
 
 function header(k){return'<a class="skip" href="#conteudo">Pular para o conteúdo</a><header class="top"><div class="wrap bar">'+
   '<a class="brand" href="#entrada" aria-label="Ramom Films, página de entrada"><span class="wm">Ramom</span><span class="wm2">Films</span></a>'+
   '<nav class="fr" aria-label="Escolha o tipo de vídeo">'+Object.keys(FR).map(r=>'<a href="#'+r+'"'+(r===k?' aria-current="page"':'')+'><i>'+FR[r].n+'</i>'+esc(FR[r].menu)+'</a>').join('')+'</nav>'+
   '<span class="proto">Protótipo 2 de 5</span></div></header>'}
-function footer(){return'<footer class="wrap foot"><span><span class="wm">Ramom</span> Films · Filmmaker e editor de vídeo</span>'+
-  '<a href="https://wa.me/'+esc(RAMOM.whats)+'" target="_blank" rel="noopener">WhatsApp '+(RAMOM.whats?esc(RAMOM.whats):SLOT('número'))+'</a>'+
+function footer(){return'<footer class="wrap foot"><span><span class="wm">Ramom</span> Films · Videomaker e editor de vídeo</span>'+
+  '<a href="https://wa.me/'+esc(RAMOM.whats)+'" target="_blank" rel="noopener">WhatsApp '+(RAMOM.whats?esc(RAMOM.tel):SLOT('número'))+'</a>'+
   '<a href="'+esc(ORC+'#orcamento')+'" data-orc>Já tem um código? Abrir minha proposta</a></footer>'}
 
 function frente(k){const f=FR[k],t=TF[k],h=PF[f.hero.i],fw=doFr(k),g=f.grid.split(' ')[0];
@@ -503,11 +503,11 @@ function frente(k){const f=FR[k],t=TF[k],h=PF[f.hero.i],fw=doFr(k),g=f.grid.spli
     (fw.more.length?'<div class="wg '+f.grid+' wmore" id="wmore" hidden style="margin-top:26px">'+fw.more.map(w=>work(w,PF[w.i][5],g)).join('')+'</div>'+
     '<button type="button" class="btn ghost wmb" data-wm="'+fw.more.length+'" aria-controls="wmore" aria-expanded="false">Ver mais trabalhos ('+fw.more.length+')</button>':'')+'</div></section>';
   const seg=f.q.length>1?'<div class="seg" role="group" aria-label="Tipo de pedido">'+f.q.map((q,i)=>'<button type="button" data-q="'+q+'" aria-pressed="'+(i?'false':'true')+'">'+esc(f.qn[i])+'</button>').join('')+'</div>':'';
-  const ped='<section class="sec" aria-labelledby="s-ped"><div class="wrap ped"><div class="ped-i"><div class="sh"><p class="kick">03 · Antes de pedir</p><h2 id="s-ped">O que o pedido <em>vai te perguntar</em></h2>'+
-    '<p>São 4 etapas curtas no site de orçamento. Estas são as perguntas '+esc(f.qq)+', iguais às do formulário: dá para ir pensando nas respostas.</p></div>'+seg+'</div>'+
+  const ped='<section class="sec" aria-labelledby="s-ped"><div class="wrap ped"><div class="ped-i"><div class="sh"><p class="kick">03 · Antes de pedir</p><h2 id="s-ped">O que o pedido <em>vai perguntar</em></h2>'+
+    '<p>São 4 etapas curtas no site de propostas. Estas são as perguntas '+esc(f.qq)+', iguais às do formulário: dá para ir pensando nas respostas.</p></div>'+seg+'</div>'+
     '<div class="sheet" id="sheet" aria-live="polite">'+sheet(f.q[0])+'</div></div></section>';
   const who='<section class="sec" aria-labelledby="s-who"><div class="wrap who"><div class="vf"><img src="'+FOTO+'" loading="lazy" decoding="async" width="640" height="800" alt="Foto do Ramom"><i></i><i></i><i></i><i></i><span class="vf-r">● REC</span><span class="vf-t">00:00:18:11</span></div>'+
-    '<div class="who-n"><p class="kick">04 · Quem faz</p><p class="nm" id="s-who">Ramom</p><p class="meta">Filmmaker e editor de vídeo · '+(RAMOM.cidade?esc(RAMOM.cidade):'Manaus<span class="chk">confirmar</span>')+'</p></div>'+
+    '<div class="who-n"><p class="kick">04 · Quem faz</p><p class="nm" id="s-who">Ramom</p><p class="meta">Videomaker e editor de vídeo · '+(RAMOM.cidade?esc(RAMOM.cidade):'Manaus <span class="chk">confirmar</span>')+'</p></div>'+
     '<div class="who-x"><p class="slot blk">[dado do Ramom: '+esc(f.bio)+']</p></div></div></section>';
   const faq='<section class="sec" aria-labelledby="s-faq"><div class="wrap"><div class="sh"><p class="kick">05 · Perguntas</p><h2 id="s-faq">'+esc(f.faqH)+'</h2></div><div class="faq">'+
     f.faq.map((q,i)=>'<details'+(i?'':' open')+'><summary>'+esc(q[0])+'</summary><p class="ans">'+q[1]+'</p></details>').join('')+'</div></div></section>';
@@ -516,7 +516,7 @@ function frente(k){const f=FR[k],t=TF[k],h=PF[f.hero.i],fw=doFr(k),g=f.grid.spli
     '<nav class="others" aria-label="As outras frentes"><p class="kick">As outras frentes</p><div class="mini-g">'+f.other[1].map(r=>'<a class="mini" href="#'+r+'"><img src="'+M+FR[r].img+'.webp" loading="lazy" alt="" style="object-position:'+FR[r].pos+'"><span><b>'+FR[r].n+'</b><strong>'+esc(FR[r].kick)+'</strong></span><em aria-hidden="true">→</em></a>').join('')+'</div></nav></div></section>';
   return hero+works+ped+who+faq+end}
 
-function entrada(){return'<section class="wrap ent" aria-labelledby="h1"><p class="eyebrow">Filmmaker e editor de vídeo</p><h1 id="h1" tabindex="-1">Qual vídeo <em>você precisa?</em></h1>'+
+function entrada(){return'<section class="wrap ent" aria-labelledby="h1"><p class="eyebrow">Videomaker e editor de vídeo</p><h1 id="h1" tabindex="-1">De qual vídeo <em>você precisa?</em></h1>'+
   '<p class="lead">Escolha uma das três. Cada página mostra só os trabalhos e as perguntas daquele tipo de vídeo.</p><div class="doors">'+
   Object.keys(FR).map(r=>{const f=FR[r];return'<a class="door" href="#'+r+'"><img src="'+M+f.img+'.webp" alt=""'+(f.zm?' class="zm"':'')+' style="object-position:'+f.pos+'"><span><b>'+f.n+'</b><strong>'+esc(f.kick)+'</strong><small>'+esc(f.door)+'</small><span class="gt">Ver a página →</span></span><em aria-hidden="true">→</em></a>'}).join('')+
   '</div></section>'}
@@ -526,7 +526,7 @@ const ROUTES=['redes','cursos','eventos','entrada'];
 let CUR=null;
 function render(focus){let k=location.hash.slice(1).split('?')[0];if(!ROUTES.includes(k)){if(CUR)return;k='redes'}if(k===CUR)return;CUR=k;
   $('#app').innerHTML=header(k)+'<main id="conteudo" tabindex="-1">'+(k==='entrada'?entrada():frente(k))+'</main>'+footer();
-  document.title='Ramom Films · '+(k==='entrada'?'Filmmaker e editor de vídeo':FR[k].ttl);
+  document.title='Ramom Films · '+(k==='entrada'?'Videomaker e editor de vídeo':FR[k].ttl);
   pfWatch();
   if(focus){window.scrollTo(0,0);const h=$('#h1');if(h)h.focus({preventScroll:true})}}
 
