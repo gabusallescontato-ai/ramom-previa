@@ -426,7 +426,7 @@ const safeUrl=u=>/^https?:\/\//i.test(u)?u:'https://'+String(u).replace(/^[a-z]+
 const PF=[['Cicatricure · Making of','Publicidade','making-of-cicatricure','1E44XcBTie1fw50L4ky8iUTvdh347eB7p','h','institucional','','h','publicidade'],
   ['Red Bull · Ativação universitária','Ação de marca','redbull-juca','1M3kctWkmVi8EL3D8fFCJkalAz-AsWwR-','h','evento','','h','eventos'],
   ['Curso TikTok Live','Curso e videoaula','curso-tiktok-live','1Gwx1aZan3_sjFo-XIhp7UwURIZEVoC33','h','cursos','','h','cursos'],
-  ['Aniversário · Aftermovie','Cobertura de aniversário','aniversario-rosana','17vTLDCZ2ZwWOzStuiBAb0CDl5c3bEHod','h','evento','','h','eventos'],
+  ['Evento · Aftermovie','Cobertura de evento','aniversario-rosana','17vTLDCZ2ZwWOzStuiBAb0CDl5c3bEHod','h','evento','','h','eventos'],
   ['Depoimento','Reels de depoimento','depoimento-reels','1WcNzvSF-ACMiUlahXwdYuJD_nfJV1O6j','v','redes','','v','depoimentos'],
   ['Ideal Veículos','Reels de produto','ideal-veiculos','1ieHzp_rPmGFxniyUJDPuMrMNryI0a8Rj','v','redes','','v','reels'],
   ['Óticas Gazzeta · Publicidade','Publicidade para redes','oticas-gazzeta-publicidade','1J0r3iLrO_bHgQLeWojfLupVSDYVcv6c9','v','redes','','v','reels publicidade'],
@@ -440,6 +440,8 @@ const PF=[['Cicatricure · Making of','Publicidade','making-of-cicatricure','1E4
   ['Red Bull · Parque Portugal','Ação de marca','redbull-parque-portugal','1JiQzD0qUmjnuwa_4IlAOpZx_GUW9u6Li','h','evento','','h','eventos'],
   ['Curso TikTok Live · Página de vendas','Vídeo de vendas','pagina-de-vendas-tiktok-live','1-DIk9p-FjAH1bdpXlDM8oARBQHbOkdIK','h','institucional','','h','publicidade'],
   ['TikTok Shop · Vídeo para o YouTube','YouTube','tiktok-shop-youtube','1ZGtjzxBuY0_fjQ7XzmRiQs_CLKoUiFuW','h','youtube','','h','youtube'],
+  ['7 maneiras de monetizar no TikTok','YouTube','youtube-7-maneiras-monetizar','10wGqyZ5-LMILyCjh_gsp7DnR5ZLc0P6k','h','youtube','','h','youtube'],
+  ['Lives em grupo','YouTube','youtube-lives-em-grupo','14JxR1RClwKoaA44cRtGettjQrwAkdOOs','h','youtube','','h','youtube'],
   ['Tío Nacho · Making of','Publicidade','tio-nacho','1cY05kgmCcNS-t23lQ9TnBoeBoO-tNSSi','h','institucional','','h','publicidade'],
   ['Ponta Negra · Drone 4K','Drone','drone-ponta-negra','1EQlbVXpLq8g2hcppEZvPt-K6s2sJqpGk','h','outro','','h',''],
   ['Patriani · Parque Prado','Reels imobiliário','patriani-parque-prado-reels','1Erad_RDSoPR_Sp5dAS8uc_bzX5Vxko1S','v','redes','','v','reels'],
@@ -461,7 +463,7 @@ const PF=[['Cicatricure · Making of','Publicidade','making-of-cicatricure','1E4
   ['Streamer TikTok Live','Entrevista','streamer-tiktok-live','1456-iiNb0ijtePFKYC-pyRhjkN6DDW6r','v','redes','','v','reels depoimentos'],
   ['Rinoplastia','Medicina','rinoplastia','1IsMqlvrPEvhSjN_BCc8Y-5ZcpeDTOfbn','v','institucional','','v',''],
   ['Floripa Festival','Trend de evento','floripa-festival','1UP79XXZv31I4Lg4zUe48vrrMPnZSXR2F','v','evento','','v','eventos reels'],
-  ['Aniversário de superação','Cobertura de evento','aniversario-superacao','1-5wlyl8aBmsaRn57Jvop5QcuA1BoiTXl','v','evento','','v','eventos'],
+  ['Comemoração de superação','Cobertura de evento','aniversario-superacao','1-5wlyl8aBmsaRn57Jvop5QcuA1BoiTXl','v','evento','','v','eventos'],
   ['Anúncio de atração','Anúncio de evento','anuncio-atracao','1Qu2mmi8BwYqFE28YffyX8WsdczVZypnE','v','redes','','v','publicidade'],
   ['Feliz sem Glúten','Trend de comida','feliz-sem-gluten','1bqE3rn9426Gt9Q6jk-hKj_uucC2vAnzS','v','redes','','v','reels'],
   ['Placa de 5 anos','Trend para redes','placa-5-anos','1vbQyPO-661NM9sZ73UrhPQ7gByQ8e9mu','v','redes','','v','reels'],
@@ -500,7 +502,7 @@ const fLocal={k:'local',l:'Cidade e local da gravação',s:'Local',t:'text',p:'E
 const fPrazo={k:'prazo',l:'Para quando precisa do material pronto?',s:'Prazo desejado',t:'text',p:'Ex.: até 7 dias depois da gravação'};
 const Q={
  evento:[
-  {k:'tipoEvento',l:'Que tipo de evento é?',s:'Tipo de evento',t:'choice',re:1,o:['Corporativo','Aniversário ou comemoração','Feira ou congresso','Encontro de negócios','Casamento','Outro']},
+  {k:'tipoEvento',l:'Que tipo de evento é?',s:'Tipo de evento',t:'choice',re:1,o:['Corporativo','Comemoração ou confraternização','Feira ou congresso','Encontro de negócios','Casamento','Outro']},
   {k:'data',l:'Data do evento',s:'Data',t:'date',h:'Ainda não fechou a data? Deixe em branco.'},
   {k:'local',l:'Cidade e local',s:'Local',t:'text',p:'Ex.: Manaus, salão do Hotel X'},
   {k:'horas',l:'Quantas horas de cobertura?',s:'Cobertura',u:'h',t:'num',p:'Ex.: 4',h:'Do começo ao fim da gravação.'},
@@ -540,7 +542,7 @@ const Q={
  outro:[fServ,{k:'descricao',l:'Conte do que você precisa',s:'Pedido',t:'area',p:'Quanto mais detalhe, mais certeira a proposta.'},{k:'data',l:'Data prevista',s:'Data',t:'date'},fLocal,fPrazo]};
 const PRE=[
  {k:'objetivo',l:'Qual é o objetivo do vídeo ou projeto?',s:'Objetivo',t:'area',p:'Ex.: vender o curso novo, registrar o evento, fazer o canal crescer',h:'É a resposta que mais ajuda a acertar a proposta.'},
- {k:'veiculacao',l:'Onde vai publicar ou mostrar o vídeo?',s:'Onde vai publicar',t:'multi',o:['Instagram e TikTok','YouTube','Plataforma de cursos','Site','TV ou telão','Anúncios pagos','No próprio evento'],if:b=>!(b.t==='evento'&&/Aniversário|Casamento/.test(b.tipoEvento||''))}];
+ {k:'veiculacao',l:'Onde vai publicar ou mostrar o vídeo?',s:'Onde vai publicar',t:'multi',o:['Instagram e TikTok','YouTube','Plataforma de cursos','Site','TV ou telão','Anúncios pagos','No próprio evento'],if:b=>!(b.t==='evento'&&/Aniversário|Comemoração|Casamento/.test(b.tipoEvento||''))}];
 /* exemplos prontos para o campo "objetivo" (toque para usar) */
 const OBJEX={evento:['Registrar o evento e divulgar a próxima edição','Guardar a lembrança da comemoração para a família','Mostrar o evento para patrocinadores'],
   redes:['Fazer o perfil crescer no Instagram','Divulgar meus produtos ou serviços','Postar vídeos toda semana sem eu precisar gravar'],
@@ -689,11 +691,11 @@ const siteLink=async c=>WEB?makeLink(c):(S.studio.link||'[cole aqui o link do si
 function saveFile(filename,data){if(DL)return DL.save({filename,data});if(!WEB)return Promise.reject({code:'unavailable'});
   const a=document.createElement('a'),url=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);return Promise.resolve()}
 /* exemplos de proposta (dados e valores fictícios, sempre com a etiqueta "Exemplo") */
-const DEMOS=[['evento','Evento'],['cursos','Curso'],['mensal','Reels mensal'],['festa','Aniversário']];
+const DEMOS=[['evento','Evento'],['cursos','Curso'],['mensal','Reels mensal'],['festa','Confraternização']];
 function demo(kind){const v=defaultVault(),cv='Captação e edição';let P,pr,ad;
   if(kind==='cursos'){P=newProp('cursos',{servico:cv,aulas:20,minutos:15,estilo:'Professor falando para a câmera',local:'Manaus, estúdio do cliente',prazo:'Até 15 dias depois da gravação',objetivo:'Gravar e lançar um curso online com 20 aulas.'},v);P.title='Curso online · 20 aulas';pr=[3800,5600,7900];ad=[250,600,400]}
   else if(kind==='mensal'){P=newProp('redes',{servico:cv,qtd:8,segundos:'30 a 60 s',frequencia:'Todo mês',local:'Manaus',objetivo:'Postar vídeos toda semana no Instagram da loja, sem a equipe precisar gravar.'},v);P.title='Reels mensais · loja de roupas';P.months=3;P.day=10;pr=[1800,2400,3900];ad=[400,300,400]}
-  else if(kind==='festa'){P=newProp('evento',{tipoEvento:'Aniversário ou comemoração',data:addDays(today(),45),local:'Manaus, salão de eventos',horas:5,convidados:'100 a 300',servico:cv,entregas:['Vídeo curto com os melhores momentos','Vídeo completo'],objetivo:'Guardar a lembrança dos 15 anos, com um vídeo curto para mandar à família.'},v);P.title='Aniversário de 15 anos · Manaus';pr=[1500,2300,3400];ad=[500,250,400]}
+  else if(kind==='festa'){P=newProp('evento',{tipoEvento:'Comemoração ou confraternização',data:addDays(today(),45),local:'Manaus, salão de eventos',horas:5,convidados:'100 a 300',servico:cv,entregas:['Vídeo curto com os melhores momentos','Vídeo completo'],objetivo:'Guardar a lembrança da confraternização de fim de ano, com um vídeo curto para mandar à equipe.'},v);P.title='Encontro de fim de ano · Manaus';pr=[1500,2300,3400];ad=[500,250,400]}
   else{P=newProp('evento',{tipoEvento:'Corporativo',data:addDays(today(),30),local:'Manaus, Centro de Convenções',horas:6,convidados:'300 a 1.000',servico:cv,entregas:['Vídeo curto com os melhores momentos','Vídeos curtos em pé (Reels)'],prazo:'Até 7 dias depois do evento',objetivo:'Registrar a convenção e ter material para divulgar a próxima edição.'},v);P.title='Convenção de vendas · Manaus';pr=[2400,3950,5650];ad=[500,250,400]}
   P.status='enviado';P.num='EXEMPLO';P.packages.forEach((k,i)=>k.price=pr[i]);P.addons.forEach((a,i)=>a.price=ad[i]);return{name:'Cliente de exemplo',props:[P]}}
 const SELMEM={};
@@ -1063,9 +1065,9 @@ const EW=Object.fromEntries(PF.map(d=>[d[2],d]));
 /* Em refs ficam os que abrem a lista; depois entram todos os outros do PF com o mesmo tipo de pedido (no YouTube, os do tipo vêm antes). */
 const EQ=[
   {t:'redes',l:'Reels e redes',s:'Conteúdo para o perfil',img:'depoimento-reels',refs:['depoimento-reels','ideal-veiculos','oticas-gazzeta-publicidade','plano-sequencia','redbull-gif'],q2:'São trabalhos reais do Ramom. Toque no que mais combina com o seu.'},
-  {t:'youtube',l:'YouTube',s:'Vídeos para o canal',img:'tiktok-shop-youtube',refs:['plano-sequencia','redbull-gif'],estilo:1,q2:'Um vídeo feito para o YouTube e, para ver o estilo de edição e cor, outros trabalhos do Ramom.'},
+  {t:'youtube',l:'YouTube',s:'Vídeos para o canal',img:'tiktok-shop-youtube',refs:['plano-sequencia','redbull-gif'],estilo:1,q2:'Vídeos feitos para o YouTube e, para ver o estilo de edição e cor, outros trabalhos do Ramom.'},
   {t:'cursos',l:'Cursos ou videoaulas',s:'Gravação e edição de aulas',img:'curso-tiktok-live',refs:['curso-tiktok-live'],none:['Ainda não tenho referência','Sem problema: você conta no pedido o que imagina.'],q2:'Cursos e treinamentos do portfólio. Se nenhum for parecido com o seu, tudo bem.'},
-  {t:'evento',l:'Evento',s:'Corporativo, aniversário, feira, networking',img:'redbull-juca',refs:['redbull-juca','aniversario-rosana'],q2:'Eventos que o Ramom filmou. Toque no que mais combina.'},
+  {t:'evento',l:'Evento',s:'Corporativo, comemoração, feira, networking',img:'redbull-juca',refs:['redbull-juca','aniversario-rosana'],q2:'Eventos que o Ramom filmou. Toque no que mais combina.'},
   {t:'institucional',l:'Vídeo da empresa ou publicidade',s:'Institucional ou comercial',img:'making-of-cicatricure',refs:['making-of-cicatricure','patriani'],q2:'Publicidade, bastidores e vídeos de empresa. Toque no que mais combina.'},
   {t:'outro',l:'Outro',s:'Você explica no pedido',ic:'mais'}];
 EQ.forEach(q=>{if(!q.refs)return;const pr=PF.filter(d=>d[5]===q.t).map(d=>d[2]);q.refs=[...new Set(q.estilo?[...pr,...q.refs]:[...q.refs,...pr])].filter(r=>EW[r])});
