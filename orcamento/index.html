@@ -421,16 +421,16 @@ const safeUrl=u=>/^https?:\/\//i.test(u)?u:'https://'+String(u).replace(/^[a-z]+
    tipo de pedido que o botão "Pedir um assim" marca, uma linha de descrição (vazia até o Ramom mandar; vazia não aparece) e a pasta do Drive
    (h HORIZONTAL, v VERTICAL, rb REDBULL - GIFS; é o filtro da vitrine) e o tipo para o filtro da vitrine (reels, youtube, cursos, eventos,
    publicidade, depoimentos; pode ter mais de um, separados por espaço; vazio = só em Todos e no formato; rodada 5, a partir dos nomes no Drive).
-   Os PF_DEST primeiros são os destaques (ordem pedida pelo Ramom em 04/12): aparecem primeiro na vitrine
+   Os PF_DEST primeiros são os destaques (ordem pedida pelo Ramom em 04/12; os 5 em pé trocados no vídeo de 05/12): aparecem primeiro na vitrine
    e são os únicos que entram na proposta e no PDF. Os outros aparecem na vitrine em "Ver mais trabalhos". */
 const PF=[['Cicatricure · Making of','Publicidade','making-of-cicatricure','1E44XcBTie1fw50L4ky8iUTvdh347eB7p','h','institucional','','h','publicidade'],
   ['Red Bull · Ativação universitária','Ação de marca','redbull-juca','1M3kctWkmVi8EL3D8fFCJkalAz-AsWwR-','h','evento','','h','eventos'],
   ['Curso TikTok Live','Curso e videoaula','curso-tiktok-live','1Gwx1aZan3_sjFo-XIhp7UwURIZEVoC33','h','cursos','','h','cursos'],
   ['Aniversário · Aftermovie','Cobertura de festa','aniversario-rosana','17vTLDCZ2ZwWOzStuiBAb0CDl5c3bEHod','h','evento','','h','eventos'],
-  ['Patriani · Maquete','Reels imobiliário','patriani','1mlbfg9QjwELK7KR1lGJCuaESOS0oGn8S','v','redes','','v','reels'],
-  ['Aura Beauty','Reels de marca','aura-beauty','1DeAOPWuGoKpRYol6rWoUeMYNnb-bJunu','v','redes','','v','reels'],
+  ['Depoimento','Reels de depoimento','depoimento-reels','1WcNzvSF-ACMiUlahXwdYuJD_nfJV1O6j','v','redes','','v','depoimentos'],
+  ['Ideal Veículos','Reels de produto','ideal-veiculos','1ieHzp_rPmGFxniyUJDPuMrMNryI0a8Rj','v','redes','','v','reels'],
+  ['Óticas Gazzeta · Publicidade','Publicidade para redes','oticas-gazzeta-publicidade','1J0r3iLrO_bHgQLeWojfLupVSDYVcv6c9','v','redes','','v','reels publicidade'],
   ['Plano-sequência','Reels gravado sem cortes','plano-sequencia','1ndUyXLVcce60gqiQ4dxrFPdFHMUtKBfH','v','redes','','v','reels'],
-  ['Ponta Negra de drone','Drone e tratamento de cor','drone-color','1Oi4oTdMuiVkd0lamDE2AwmF-8YiHc5od','v','redes','','v','reels'],
   ['Red Bull · GIF','Conteúdo para redes','redbull-gif','18JF-PQC_ZeNZnQE1KeZ_fRgSj_e2XmLD','v','redes','','rb',''],
   ['Genomma · Making of 25 anos','Publicidade','genomma-25-anos','18yTXTzW8tH0VrYFi8NPSvPTOp5XwmifI','h','institucional','','h','publicidade'],
   ['Venture Hub','Evento corporativo','venture-hub','1cNyeMzTBZ1a-CYIvp99Q3QwOYl_-KdVJ','h','evento','','h','eventos'],
@@ -443,6 +443,9 @@ const PF=[['Cicatricure · Making of','Publicidade','making-of-cicatricure','1E4
   ['Tío Nacho · Making of','Publicidade','tio-nacho','1cY05kgmCcNS-t23lQ9TnBoeBoO-tNSSi','h','institucional','','h','publicidade'],
   ['Ponta Negra · Drone 4K','Drone','drone-ponta-negra','1EQlbVXpLq8g2hcppEZvPt-K6s2sJqpGk','h','outro','','h',''],
   ['Patriani · Parque Prado','Reels imobiliário','patriani-parque-prado-reels','1Erad_RDSoPR_Sp5dAS8uc_bzX5Vxko1S','v','redes','','v','reels'],
+  ['Patriani · Maquete','Reels imobiliário','patriani','1mlbfg9QjwELK7KR1lGJCuaESOS0oGn8S','v','redes','','v','reels'],
+  ['Aura Beauty','Reels de marca','aura-beauty','1DeAOPWuGoKpRYol6rWoUeMYNnb-bJunu','v','redes','','v','reels'],
+  ['Ponta Negra de drone','Drone e tratamento de cor','drone-color','1Oi4oTdMuiVkd0lamDE2AwmF-8YiHc5od','v','redes','','v','reels'],
   ['Patriani · Parque Prado, produto','Vídeo de produto','patriani-parque-prado-produto','1ee8ldOKc3gxhbw54JkVhLx1bAnACDSxm','v','redes','','v','publicidade'],
   ['Patriani · Maquete do produto','Vídeo de produto','maquete-patriani-produto','1nbt1zqRt1jo7YHjWUVVLqm0EXU0MpI_C','v','redes','','v','publicidade'],
   ['Eduardo Maquete · Produto','Vídeo de produto','eduardo-maquete-produto','1vEk1L2SNVE0FYAjB6ToOccx2ATB3LPcR','v','redes','','v','publicidade'],
@@ -451,8 +454,6 @@ const PF=[['Cicatricure · Making of','Publicidade','making-of-cicatricure','1E4
   ['Eduardo Maquete · O que são','Trend para redes','eduardo-maquete-o-que-sao','1ckRVaM6QzJotSly3_tXwY-uwOTtemtb5','v','redes','','v','reels'],
   ['Óticas Gazzeta · Experiência','Reels de marca','oticas-gazzeta-experiencia','15YotCCUdi1opkDNkzMxUsgR3BjA-3Ch_','v','redes','','v','reels'],
   ['Óticas Gazzeta · Coleção Triazz','Reels de produto','oticas-gazzeta-triazz','1v0IBT_pqFnsjBcJG3sn9p75ZYK9ldrHs','v','redes','','v','reels'],
-  ['Óticas Gazzeta · Publicidade','Publicidade para redes','oticas-gazzeta-publicidade','1J0r3iLrO_bHgQLeWojfLupVSDYVcv6c9','v','redes','','v','reels publicidade'],
-  ['Ideal Veículos','Reels de produto','ideal-veiculos','1ieHzp_rPmGFxniyUJDPuMrMNryI0a8Rj','v','redes','','v','reels'],
   ['Calendário Helena Ferrari','Reels de produto','calendario-helena-ferrari','1hpl-4E__qDf-Z5052qUqxuv1TyYMbpGK','v','redes','','v','reels'],
   ['IA da Agência Access','Reels de produto','ia-agencia-access','1aCTH4h6kVGBuDLctkIP1kmAtar_TNWR-','v','redes','','v','reels'],
   ['Recrutamento Access','Vídeo para anúncio','vsl-recrutamento-access','17AtJWM6X9RNMhnp5PVOjdzYeX1MIm_xc','v','institucional','','v','publicidade'],
@@ -469,7 +470,6 @@ const PF=[['Cicatricure · Making of','Publicidade','making-of-cicatricure','1E4
   ['Série Live TikTok','Série para redes','serie-live-tiktok','1DixumcLxbcKs_jOgNxjM43X5Rjq7T6wy','v','redes','','v','reels'],
   ['5 erros no TikTok Shop','Reels viral','cinco-erros-tiktokshop','1IDfT0Uja_1S3oETDYJL4Mc2MAQPdvmYp','v','redes','','v','reels'],
   ['Morango do amor','Reels viral','morango-do-amor','1Op3oSvjtO3HVcnxJ4sqzvSySsWLQ4ECC','v','redes','','v','reels'],
-  ['Depoimento','Reels de depoimento','depoimento-reels','1WcNzvSF-ACMiUlahXwdYuJD_nfJV1O6j','v','redes','','v','depoimentos'],
   ['Color grading · Reels','Tratamento de cor','color-reels-rf','1v36M8ZpSdF6LiVnCN-q-9mtYgA535Ohc','v','redes','','v','reels'],
   ['Red Bull · GIF Poco Loco','Conteúdo para redes','redbull-gif-poco-loco','1mQzj2fJIxDHD8wV2B-ufmZk7iMI_kaQv','v','redes','','rb',''],
   ['Red Bull · GIF Trote','Conteúdo para redes','redbull-gif-trote-3','1zcAKYLSFhag7qbiFGv92Hgr2JE6SW42f','v','redes','','rb','']];
@@ -1061,7 +1061,7 @@ const MV=URLS.vitrine+'pf/';
 const EW=Object.fromEntries(PF.map(d=>[d[2],d]));
 /* Em refs ficam os que abrem a lista; depois entram todos os outros do PF com o mesmo tipo de pedido (no YouTube, os do tipo vêm antes). */
 const EQ=[
-  {t:'redes',l:'Reels e redes',s:'Conteúdo para o perfil',img:'aura-beauty',refs:['aura-beauty','patriani','plano-sequencia','drone-color','redbull-gif'],q2:'São trabalhos reais do Ramom. Toque no que mais combina com o seu.'},
+  {t:'redes',l:'Reels e redes',s:'Conteúdo para o perfil',img:'aura-beauty',refs:['depoimento-reels','ideal-veiculos','oticas-gazzeta-publicidade','plano-sequencia','redbull-gif'],q2:'São trabalhos reais do Ramom. Toque no que mais combina com o seu.'},
   {t:'youtube',l:'YouTube',s:'Vídeos para o canal',img:'tiktok-shop-youtube',refs:['plano-sequencia','drone-color','redbull-gif'],estilo:1,q2:'Um vídeo feito para o YouTube e, para ver o estilo de edição e cor, outros trabalhos do Ramom.'},
   {t:'cursos',l:'Curso ou videoaulas',s:'Gravação e edição de aulas',img:'curso-tiktok-live',refs:['curso-tiktok-live'],none:['Ainda não tenho referência','Sem problema: você conta no pedido o que imagina.'],q2:'Cursos e treinamentos do portfólio. Se nenhum for parecido com o seu, tudo bem.'},
   {t:'evento',l:'Evento',s:'Corporativo, aniversário, feira, networking',img:'redbull-juca',refs:['redbull-juca','aniversario-rosana'],q2:'Eventos que o Ramom filmou. Toque no que mais combina.'},
