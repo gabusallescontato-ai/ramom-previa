@@ -298,7 +298,7 @@ a.pf:hover{border-color:var(--accent)}
 .esc .c1s{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:6px}
 .esc .c1{appearance:none;-webkit-appearance:none;margin:0;border:0;width:100%;display:grid;grid-template-columns:52px minmax(0,1fr) 22px;align-items:center;gap:14px;min-height:68px;padding:8px 14px 8px 8px;background:var(--accent2);color:var(--c-ink);border-radius:4px;text-align:left;cursor:pointer;font:inherit;transition:transform .16s ease,box-shadow .16s ease}
 .esc .c1 .th{position:relative;width:52px;height:52px;border-radius:2px;overflow:hidden;background:var(--soft)}
-.esc .c1 .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.esc .c1 .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .esc .ic{display:grid;place-items:center;color:var(--accent);background:radial-gradient(130% 120% at 25% 15%,#2C3140 0%,#15171E 70%)}
 .esc .th.ic svg{width:30px;height:30px}
 .esc .c1 b{display:block;font:700 1.125rem/1.22 var(--f-b)}
@@ -595,7 +595,8 @@ const fmtTel=x=>{const d=String(x||'').replace(/\D/g,''),l=d.startsWith('55')?d.
 const idLine=st=>[st.razao,st.cnpj?'CNPJ '+st.cnpj:''].filter(Boolean).join(' · ');
 const waNum=()=>String(pub().whats||WHATS).replace(/\D/g,'');
 const wa=msg=>'https://wa.me/'+waNum()+'?text='+encodeURIComponent(msg);
-const telTxt=()=>WHATS?fmtTel(waNum()):'';
+const telTxt=()=>waNum()?fmtTel(waNum()):'';
+const waOf=st=>String((st&&st.whats)||WHATS).replace(/\D/g,'');
 
 /* ---------- tabela de preços e modelos ---------- */
 function defaultVault(){return{seq:0,clients:[],
@@ -837,7 +838,7 @@ function cover(P,x,fm){const[cv,c]=mk(fm),W=fm.w,Hh=fm.h,m=fm.m;c.fillStyle=PAPE
   const cells=[['Nº',P.num],['Data',fdate(P.created)],['Válida até',fdate(P.validUntil)],['Versão','v'+P.ver]],per=fm.cols===2?4:2,ch=fm.b*4.4,gy=Hh-m-fm.b*2.8-(cells.length/per)*ch,cw=(W-2*m)/per;
   c.strokeStyle=LINE;c.lineWidth=2;cells.forEach((ce,i)=>{const cx=m+(i%per)*cw,cy=gy+Math.floor(i/per)*ch;c.strokeRect(cx,cy,cw,ch);
     c.font=fo(500,fm.s*.9,FMO);sp(c,3);c.fillStyle=CY;c.fillText(ce[0].toUpperCase(),cx+fm.b*.6,cy+fm.s*1.6);sp(c,0);c.font=fo(700,fm.b*1.4,FD);c.fillStyle=INK;c.fillText(String(ce[1]),cx+fm.b*.6,cy+ch-fm.b*.8)});
-  c.font=fo(500,fm.s,FD);sp(c,2);c.fillStyle=MUT;c.fillText([RAMOM.whats?fmtTel(RAMOM.whats):'',x.studio.insta,x.studio.email].filter(Boolean).join('   ·   '),m,Hh-m);
+  c.font=fo(500,fm.s,FD);sp(c,2);c.fillStyle=MUT;c.fillText([waOf(x.studio)?fmtTel(waOf(x.studio)):'',x.studio.insta,x.studio.email].filter(Boolean).join('   ·   '),m,Hh-m);
   const idl=idLine(x.studio);if(idl)c.fillText(idl,m,Hh-m-fm.s*1.9);sp(c,0);
   c.fillStyle=MUT;c.textAlign='right';c.fillText(String(x.studio.tagline||''),W-m,Hh-m);c.textAlign='left';return cv}
 let fr;const fontsReady=()=>fr||(fr=Promise.race([Promise.all(['400 20px Montserrat','500 20px Montserrat','600 20px Montserrat','700 20px Montserrat','800 20px Montserrat',WM.w+' 40px '+WM.f].map(f=>document.fonts.load(f,'Proposta R$ 0123'))).catch(()=>{}),new Promise(r=>setTimeout(r,4000))]));
@@ -847,7 +848,7 @@ async function renderSheets(P,x){await fontsReady();const ri=await retImg();x={.
     const room=fm.w-2*fm.m-c.measureText(hl).width-fm.b*1.5;let cn=String(x.client||'').toUpperCase();if(c.measureText(cn).width>room){while(cn.length>1&&c.measureText(cn+'…').width>room)cn=cn.slice(0,-1);cn=cn.trimEnd()+'…'}
     c.textAlign='right';c.fillText(cn,fm.w-fm.m,fm.m+fm.s);c.textAlign='left';
     c.fillStyle=LINE;c.fillRect(fm.m,fm.m+fm.s*1.9,fm.w-2*fm.m,2);const fy=fm.h-fm.bot+fm.s*.6;c.fillRect(fm.m,fy,fm.w-2*fm.m,2);
-    c.fillStyle=MUT;{const pn=c.measureText('00 / 00').width,ft=['VÁLIDA ATÉ '+fdate(P.validUntil),RAMOM.whats?'WHATSAPP '+fmtTel(RAMOM.whats):'',x.studio.cnpj?'CNPJ '+x.studio.cnpj:''].filter(Boolean);
+    c.fillStyle=MUT;{const pn=c.measureText('00 / 00').width,ft=['VÁLIDA ATÉ '+fdate(P.validUntil),waOf(x.studio)?'WHATSAPP '+fmtTel(waOf(x.studio)):'',x.studio.cnpj?'CNPJ '+x.studio.cnpj:''].filter(Boolean);
       while(ft.length>1&&c.measureText(ft.join('   ·   ')).width>fm.w-2*fm.m-pn-fm.b*2)ft.pop();c.fillText(ft.join('   ·   '),fm.m,fy+fm.s*1.9)}c.textAlign='right';c.fillText(String(i+2).padStart(2,'0')+' / '+String(N).padStart(2,'0'),fm.w-fm.m,fy+fm.s*1.9);c.textAlign='left';sp(c,0);
     pg.forEach(q=>q.b.draw(c,q.x,q.y,q.w));out.push(cv)});
   return out}
@@ -874,7 +875,7 @@ function propText(P,x){const s=x.sel,many=P.packages.length>1,m=isM(P),tot=total
   L.push('COMBINADOS');combRows(P,tot,st).forEach(r=>L.push(r[0]+': '+r[1]));
   const ni=String(P.notIncluded||'').split('\n').map(v=>v.trim()).filter(Boolean);if(ni.length){L.push('','FORA DESTA PROPOSTA');ni.forEach(v=>L.push('- '+v))}
   L.push('','PRÓXIMOS PASSOS');stepsOf(P).forEach((v,i)=>L.push((i+1)+'. '+v[0]+': '+v[1]));
-  const ct=[RAMOM.whats?'WhatsApp '+fmtTel(RAMOM.whats):'',st.insta,st.email].filter(Boolean);if(ct.length)L.push('','Contato: '+ct.join(' · '));
+  const ct=[waOf(st)?'WhatsApp '+fmtTel(waOf(st)):'',st.insta,st.email].filter(Boolean);if(ct.length)L.push('','Contato: '+ct.join(' · '));
   return L.join('\n')}
 let PAINT=null,PJ=0,SHEETS=[],SO='v';
 const pdfBtns=on=>document.querySelectorAll('[data-a="pdf"]').forEach(b=>{b.disabled=!on;b.textContent=on?'Baixar PDF':'Preparando…'});
@@ -1086,7 +1087,7 @@ function es1(o){return esProg(1,'Pergunta 1 de 2')+
   '<h1 class="q-h">O que você precisa filmar?</h1><p class="sub">Dois toques e a sua solicitação de proposta já começa com o tipo marcado.</p>'+
   (String(D.nome||'').trim()?'<p class="note">Você já começou um pedido neste aparelho. <a href="#briefing">Continuar de onde parei</a></p>':'')+
   '<div class="c1s">'+EQ.map(q=>'<button type="button" class="c1'+(o.t===q.t?' sel':'')+'" data-t="'+q.t+'"><span class="th'+(q.ic?' ic':'')+'">'+
-    (q.img?'<img src="'+MV+q.img+'.webp" alt="" decoding="async">':EIC[q.ic])+'</span><span class="tx"><b>'+esc(q.l)+'</b><small>'+esc(q.s)+'</small></span><span class="ar">'+EIC.ar+'</span></button>').join('')+'</div>'+
+    (q.img?'<img src="'+MV+'c1-'+q.t+'.webp" alt="" decoding="async">':EIC[q.ic])+'</span><span class="tx"><b>'+esc(q.l)+'</b><small>'+esc(q.s)+'</small></span><span class="ar">'+EIC.ar+'</span></button>').join('')+'</div>'+
   '<a class="down" href="'+esc(URLS.vitrine+'#trabalhos')+'">Só quero ver os trabalhos'+EIC.down+'</a>'}
 function es2(q,o){const all=q.refs,sh=o.more||all.length<=Q2_N+1?all:all.slice(0,Q2_N),hs=sh.filter(r=>EW[r][4]==='h'),vs=sh.filter(r=>EW[r][4]==='v'),n=q.none||['Nenhum parecido, quero explicar','Você conta com as suas palavras no pedido.'];
   const used=hs.length*3+vs.length,nd=used%6?6-used%6:0;

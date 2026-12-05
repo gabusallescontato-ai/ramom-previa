@@ -297,7 +297,7 @@ a.pf:hover{border-color:var(--accent)}
 .esc .c1s{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:6px}
 .esc .c1{appearance:none;-webkit-appearance:none;margin:0;border:0;width:100%;display:grid;grid-template-columns:52px minmax(0,1fr) 22px;align-items:center;gap:14px;min-height:68px;padding:8px 14px 8px 8px;background:var(--accent2);color:var(--c-ink);border-radius:4px;text-align:left;cursor:pointer;font:inherit;transition:transform .16s ease,box-shadow .16s ease}
 .esc .c1 .th{position:relative;width:52px;height:52px;border-radius:2px;overflow:hidden;background:var(--soft)}
-.esc .c1 .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.esc .c1 .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .esc .ic{display:grid;place-items:center;color:var(--accent);background:radial-gradient(130% 120% at 25% 15%,#2C3140 0%,#15171E 70%)}
 .esc .th.ic svg{width:30px;height:30px}
 .esc .c1 b{display:block;font:700 1.125rem/1.22 var(--f-b)}
@@ -371,6 +371,13 @@ a.pf:hover{border-color:var(--accent)}
 .hero.open h1 span{color:var(--accent)}
 .hero.open .bio{color:var(--muted)}
 .hero.open .kick{margin-bottom:0}
+.hero.open h1 .tw-c{color:inherit;opacity:0}
+.hero.open h1 .tw-c.on{opacity:1}
+.hero.open h1 .tw-k{position:relative}
+.hero.open h1 .tw-k::after{content:"";position:absolute;left:100%;top:.06em;bottom:.06em;width:.07em;margin-left:.05em;background:var(--accent);animation:twk .6s steps(1) infinite}
+@keyframes twk{50%{opacity:0}}
+.pfv{margin-top:0}
+.pfv:not([hidden])+.pfh{margin-top:14px}
 @media (max-width:820px){.hero.open{grid-template-columns:minmax(0,1fr)}.hero.open .vf{max-width:300px}}
 .cta.fim h2{max-width:22ch}
 .cta.fim p{max-width:56ch}
@@ -493,25 +500,25 @@ const idLine=[RAMOM.razao,RAMOM.cnpj?'CNPJ '+RAMOM.cnpj:''].filter(Boolean).join
    no celular a faixa rola de lado. Com um filtro escolhido, aparecem todos dele. Cartão escondido não baixa nada (o trecho só baixa quando aparece na tela). */
 const TIPOS=[['reels','Reels'],['youtube','YouTube'],['cursos','Cursos e videoaulas'],['eventos','Eventos'],['publicidade','Publicidade'],['depoimentos','Depoimentos']];
 const inF=(d,f)=>f==='todos'||(f==='rb'?d[7]==='rb'||/red ?bull/i.test(d[0]):f==='h'||f==='v'?d[7]===f:String(d[8]||'').split(' ').includes(f));
-const FOLD=[['todos','Todos'],...TIPOS,['h','Horizontal'],['v','Vertical'],['rb','Red Bull']].map(f=>[f[0],f[1],PF.filter(d=>inF(d,f[0])).length]).filter(f=>f[0]==='todos'||f[2]);
+const FOLD=[['todos','Todos'],...TIPOS,['v','Vertical'],['h','Horizontal'],['rb','Red Bull']].map(f=>[f[0],f[1],PF.filter(d=>inF(d,f[0])).length]).filter(f=>f[0]==='todos'||f[2]);
 let PFF='todos',PFM=false;
 const pfCard=i=>{const d=PF[i];return'<button type="button" class="pfc pf-'+d[4]+'" data-i="'+i+'" aria-label="Assistir ao vídeo inteiro: '+esc(d[0])+'"><video muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true" data-poster="pf/'+d[2]+'.webp" data-src="pf/'+d[2]+'.mp4"></video><span class="pfc-t"><em>'+esc(d[1])+'</em><strong>'+esc(d[0])+'</strong></span><i class="pfc-p" aria-hidden="true"></i></button>'};
 const pfReal=()=>{const ix=o=>PF.map((d,i)=>d[4]===o?i:-1).filter(i=>i>=0);
   return(PF.length>PF_DEST&&FOLD.length>2?'<div class="seg pff" role="group" aria-label="Filtrar trabalhos por tipo e formato">'+FOLD.map(f=>'<button type="button" data-pff="'+f[0]+'" aria-pressed="'+(f[0]===PFF)+'">'+f[1]+'<small>'+f[2]+'</small></button>').join('')+'</div>':'')+
-  '<div class="pfh">'+ix('h').map(pfCard).join('')+'</div><div class="pfv">'+ix('v').map(pfCard).join('')+'</div>'+
+  '<div class="pfv">'+ix('v').map(pfCard).join('')+'</div><div class="pfh">'+ix('h').map(pfCard).join('')+'</div>'+
   (PF.length>PF_DEST?'<button type="button" class="btn ghost sm pfmore" data-pfm aria-controls="trabalhos"></button>':'')};
 function pfShow(){let hid=0;
   document.querySelectorAll('.pfc[data-i]').forEach(c=>{const i=+c.dataset.i,ok=inF(PF[i],PFF),show=ok&&(PFM||PFF!=='todos'||i<PF_DEST);c.hidden=!show;if(ok&&!show)hid++});
   document.querySelectorAll('.pfh,.pfv').forEach(g=>{g.hidden=!g.querySelector('.pfc:not([hidden])')});
   document.querySelectorAll('[data-pff]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pff===PFF)));
   const m=$('[data-pfm]');if(m){m.hidden=PFF!=='todos';m.textContent=PFM?'Mostrar menos':'Ver mais trabalhos ('+hid+')';m.setAttribute('aria-expanded',String(PFM))}}
-function page(){const words=['Reels','YouTube','Cursos','Videoaulas','Eventos','Festas','Edição','Captação'];
+function page(){const words=['Reels','YouTube','Cursos','Videoaulas','Eventos','Edição','Captação'];
   return'<a class="skip" href="#conteudo">Pular para o conteúdo</a><header class="top"><div class="wrap bar"><nav><a href="'+esc(pedir())+'" data-orc>Solicitar proposta</a></nav></div></header>'+
   '<main class="wrap" id="conteudo" tabindex="-1">'+
   '<section class="hero open"><div class="hero-t"><p class="gw" aria-hidden="true">Films</p><p class="wmbig">'+wordmark()+'</p><p class="eyebrow tg">'+tagHtml(ST.tagline||'Ramom Brito · Videomaker e editor de vídeo')+'</p>'+
   '<p class="kick">Quem faz</p><h1>Do roteiro à <span>entrega</span>.</h1><p class="bio">'+esc(ST.bio||BIO)+'</p></div>'+
   '<div class="vf ph"><img src="img/ramom.webp" decoding="async" width="640" height="800" alt="Foto do '+esc(first)+'"><i></i><i></i><i></i><i></i><span class="vf-r">● REC</span><span class="vf-t">00:00:18:11</span></div></section>'+
-  '<section class="band"><p class="kick">O que o Ramom faz</p><h2 class="big">Vídeo para <span>cada momento</span> do seu negócio</h2><div class="svc">'+
+  '<section class="band"><h2 class="big">Vídeo para <span>cada momento</span> do seu negócio</h2><div class="svc">'+
   [['Redes sociais e YouTube','Reels, cortes e vídeos para o canal, da captação à edição.'],['Cursos e videoaulas','Gravação e edição de aulas, com vinheta, letterings e o mesmo padrão do começo ao fim.'],['Cobertura de eventos','Eventos corporativos, aniversários, feiras e encontros de negócios.']].map((v,i)=>'<article><b>0'+(i+1)+'</b><h3>'+v[0]+'</h3><p>'+v[1]+'</p></article>').join('')+'</div></section>'+
   '<div class="mq" aria-hidden="true"><div>'+[0,1].map(()=>words.map(w=>'<span>'+w+'</span>').join('')).join('')+'</div></div>'+
   '<section class="band" id="trabalhos"><p class="kick">'+PF.length+' trabalhos · toque para assistir</p><h2 class="big">Portfólio</h2>'+pfReal()+'</section>'+
@@ -596,7 +603,19 @@ document.addEventListener('click',e=>{const f=e.target.closest('[data-pff]');if(
   if(e.target.closest('[data-pfm]')){PFM=!PFM;pfShow();if(!PFM){const t=$('#trabalhos');if(t)t.scrollIntoView()}return}
   const c=e.target.closest('.pfc[data-i]');if(c)return pfOpen(c.dataset.i);
   const a=e.target.closest('a[data-orc]');if(!a||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();const dg=$('#pfd');if(dg&&dg.open&&dg.contains(a))dg.close();go(a.href,a)});
-$('#app').innerHTML=page();pfShow();pfWatch();
+/* rodada 10: "Do roteiro à entrega." digitado letra a letra quando o título aparece na tela (uma vez por visita, ~1,2 s).
+   As letras ficam no lugar com opacidade 0 (o espaço do título não muda) e o título tem o texto inteiro no aria-label;
+   no fim o HTML original volta. Com "reduzir movimento", o título já aparece pronto. */
+function typeTitle(){const h=$('.hero.open h1');if(!h)return;let still=false;try{still=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+  if(still||!('IntersectionObserver' in window))return;
+  const orig=h.innerHTML,cs=[];h.setAttribute('aria-label',h.textContent.trim());
+  const wrap=n=>[...n.childNodes].forEach(c=>{if(c.nodeType!==3)return wrap(c);const fr=document.createDocumentFragment();[...c.textContent].forEach(ch=>{const e=document.createElement('span');e.className='tw-c';e.textContent=ch;fr.appendChild(e);cs.push(e)});c.replaceWith(fr)});
+  wrap(h);if(!cs.length)return;
+  const io=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;io.disconnect();let i=0;
+    const t=setInterval(()=>{if(i)cs[i-1].classList.remove('tw-k');cs[i].classList.add('on','tw-k');i++;
+      if(i>=cs.length){clearInterval(t);setTimeout(()=>{h.innerHTML=orig;h.removeAttribute('aria-label')},1800)}},Math.round(1200/cs.length))},{threshold:.5});
+  io.observe(h)}
+$('#app').innerHTML=page();typeTitle();pfShow();pfWatch();
 })();
 </script>
 </body>
