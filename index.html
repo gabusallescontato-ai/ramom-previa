@@ -412,7 +412,7 @@ const STUDIO={"name":"Ramom Films","tagline":"Filmmaker e editor de vídeo","cit
 const RAMOM={whats:'',cidade:'',frase:'',insta:'',email:'',cnpj:'',razao:'',sinal:''};
 /* Texto de "Quem faz" aprovado pelo Ramom (vídeo de 04/12; 7 anos contados desde o CNPJ). Vale na vitrine e na proposta (tela e PDF)
    sempre que "Quem sou eu" das Configurações estiver vazio; se ele preencher lá, vale o dele (rodada 5, decisão A). */
-const BIO='Sou o Ramom, filmmaker e editor. Há sete anos ajudo marcas, professores e empresas a transformar ideias em vídeos que as pessoas assistem até o fim.\n\nGravação, edição, com cada etapa combinada por escrito, com prazo e valor fechados antes de começar.';
+const BIO='Ramom é filmmaker e editor. Há sete anos ajuda marcas, professores e empresas a transformar ideias em vídeos que as pessoas assistem até o fim.\n\nGravação, edição, com cada etapa combinada por escrito, com prazo e valor fechados antes de começar.';
 /* Endereço de cada site (item 136). Publicado, valem os do GitHub. Aberto na própria máquina (localhost, pelo servir.mjs),
    um aponta para o outro nas portas locais, sem mudar o código. O build.mjs lê daqui o endereço da prévia do link (og:url). */
 const SITES={orcamento:'https://gabusallescontato-ai.github.io/ramom-previa/orcamento/',vitrine:'https://gabusallescontato-ai.github.io/ramom-previa/'};
@@ -508,7 +508,7 @@ function page(){const words=['Reels','YouTube','Cursos','Videoaulas','Eventos','
   '<section class="hero open"><div class="hero-t"><p class="gw" aria-hidden="true">Films</p><p class="wmbig">'+wordmark()+'</p><p class="eyebrow">'+esc(ST.tagline||'Filmmaker e editor de vídeo')+'</p>'+
   '<p class="kick">Quem faz</p><h1>Do roteiro à <span>entrega</span>.</h1><p class="bio">'+esc(ST.bio||BIO)+'</p></div>'+
   '<div class="vf ph"><img src="img/ramom.webp" decoding="async" width="640" height="800" alt="Foto de '+esc(first)+'"><i></i><i></i><i></i><i></i><span class="vf-r">● REC</span><span class="vf-t">00:00:18:11</span></div></section>'+
-  '<section class="band"><p class="kick">O que eu faço</p><h2 class="big">Vídeo para <span>cada momento</span> do seu negócio</h2><div class="svc">'+
+  '<section class="band"><p class="kick">O que o Ramom faz</p><h2 class="big">Vídeo para <span>cada momento</span> do seu negócio</h2><div class="svc">'+
   [['Redes sociais e YouTube','Reels, cortes e vídeos para o canal, da captação à edição.'],['Cursos e videoaulas','Gravação e edição de aulas, com vinheta, letterings e o mesmo padrão do começo ao fim.'],['Cobertura de eventos','Corporativos, aniversários, feiras e encontros de negócios.']].map((v,i)=>'<article><b>0'+(i+1)+'</b><h3>'+v[0]+'</h3><p>'+v[1]+'</p></article>').join('')+'</div></section>'+
   '<div class="mq" aria-hidden="true"><div>'+[0,1].map(()=>words.map(w=>'<span>'+w+'</span>').join('')).join('')+'</div></div>'+
   '<section class="band" id="trabalhos"><p class="kick">'+PF.length+' trabalhos · toque para assistir</p><h2 class="big">Portfólio</h2>'+pfReal()+'</section>'+
