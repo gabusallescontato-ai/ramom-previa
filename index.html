@@ -386,7 +386,7 @@ a[aria-busy="true"]{cursor:progress;opacity:.75}
 @media (max-width:820px){.pff{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch}.pff button{flex:0 0 auto}}
 .pff button small{font-size:.75rem;opacity:.7;margin-left:.35em}
 .pfmore{justify-self:start}
-@media (max-width:700px){.eyebrow.tg .tg-s{display:none}.eyebrow.tg .tg-f{display:block;margin-top:.45em}}@media (max-width:360px){.eyebrow.tg{letter-spacing:.16em}}
+@media (max-width:700px){.eyebrow.tg .tg-s{display:none}.eyebrow.tg .tg-f{display:block;margin-top:.45em}}@media (max-width:360px){.eyebrow.tg{letter-spacing:.16em}}.nw{white-space:nowrap}.steps .nw{color:inherit}
 .vf.ph>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .5s}
 .vf.ph>video.on{opacity:1}
 .vt-go{position:fixed;inset:0 0 auto;z-index:70;height:3px;overflow:hidden;background:rgba(227,198,99,.25);pointer-events:none}
@@ -517,7 +517,7 @@ function page(){const words=['Reels','YouTube','Cursos','Videoaulas','Eventos','
   '<section class="band" id="trabalhos"><p class="kick">'+PF.length+' trabalhos · toque para assistir</p><h2 class="big">Portfólio</h2>'+pfReal()+'</section>'+
   '<section><h2>Como funciona</h2><ol class="steps"><li><b>Você conta o que precisa</b><span>Perguntas diretas sobre data, local, duração e formato. Leva uns dois minutos.</span></li>'+
   '<li><b>'+esc(ST.name)+' monta a proposta</b><span>Com pacotes, o que está incluso, prazo e condições, tudo por escrito.</span></li>'+
-  '<li><b>Você recebe a proposta em PDF no e-mail ou no WhatsApp</b><span>A aprovação pode ser feita por e-mail ou pelo WhatsApp, da maneira que você achar melhor.</span></li></ol></section>'+
+  '<li><b>Você recebe a proposta em PDF no <span class="nw">e-mail</span> ou no WhatsApp</b><span>A aprovação pode ser feita por <span class="nw">e-mail</span> ou pelo WhatsApp, da maneira que você achar melhor.</span></li></ol></section>'+
   '<section class="cta fim"><h2 class="big">Solicite sua proposta comercial</h2><p>Responda algumas perguntas rápidas e receba uma proposta clara, para abrir no celular ou no computador e baixar quando quiser.</p>'+
   '<div class="row"><a class="btn" href="'+esc(pedir())+'" data-orc>Solicitar proposta</a><a class="btn ghost" href="#trabalhos">Ver trabalhos</a></div></section></main>'+
   '<footer class="wrap foot"><span>'+esc([ST.name,ST.city,ST.insta,ST.email].filter(Boolean).join(' · '))+'</span>'+(idLine?'<span>'+esc(idLine)+'</span>':'')+
