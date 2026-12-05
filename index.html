@@ -435,7 +435,7 @@ const URLS=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?LOCAL:SITES;
 const PF=[['Cicatricure · Making of','Publicidade','making-of-cicatricure','1E44XcBTie1fw50L4ky8iUTvdh347eB7p','h','institucional','','h','publicidade'],
   ['Red Bull · Ativação universitária','Ação de marca','redbull-juca','1M3kctWkmVi8EL3D8fFCJkalAz-AsWwR-','h','evento','','h','eventos'],
   ['Curso TikTok Live','Curso e videoaula','curso-tiktok-live','1Gwx1aZan3_sjFo-XIhp7UwURIZEVoC33','h','cursos','','h','cursos'],
-  ['Aniversário · Aftermovie','Cobertura de festa','aniversario-rosana','17vTLDCZ2ZwWOzStuiBAb0CDl5c3bEHod','h','evento','','h','eventos'],
+  ['Aniversário · Aftermovie','Cobertura de aniversário','aniversario-rosana','17vTLDCZ2ZwWOzStuiBAb0CDl5c3bEHod','h','evento','','h','eventos'],
   ['Depoimento','Reels de depoimento','depoimento-reels','1WcNzvSF-ACMiUlahXwdYuJD_nfJV1O6j','v','redes','','v','depoimentos'],
   ['Ideal Veículos','Reels de produto','ideal-veiculos','1ieHzp_rPmGFxniyUJDPuMrMNryI0a8Rj','v','redes','','v','reels'],
   ['Óticas Gazzeta · Publicidade','Publicidade para redes','oticas-gazzeta-publicidade','1J0r3iLrO_bHgQLeWojfLupVSDYVcv6c9','v','redes','','v','reels publicidade'],
@@ -471,7 +471,7 @@ const PF=[['Cicatricure · Making of','Publicidade','making-of-cicatricure','1E4
   ['Rinoplastia','Medicina','rinoplastia','1IsMqlvrPEvhSjN_BCc8Y-5ZcpeDTOfbn','v','institucional','','v',''],
   ['Floripa Festival','Trend de evento','floripa-festival','1UP79XXZv31I4Lg4zUe48vrrMPnZSXR2F','v','evento','','v','eventos reels'],
   ['Aniversário de superação','Cobertura de evento','aniversario-superacao','1-5wlyl8aBmsaRn57Jvop5QcuA1BoiTXl','v','evento','','v','eventos'],
-  ['Anúncio de atração','Anúncio de festa','anuncio-atracao','1Qu2mmi8BwYqFE28YffyX8WsdczVZypnE','v','redes','','v','publicidade'],
+  ['Anúncio de atração','Anúncio de evento','anuncio-atracao','1Qu2mmi8BwYqFE28YffyX8WsdczVZypnE','v','redes','','v','publicidade'],
   ['Feliz sem Glúten','Trend de comida','feliz-sem-gluten','1bqE3rn9426Gt9Q6jk-hKj_uucC2vAnzS','v','redes','','v','reels'],
   ['Placa de 5 anos','Trend para redes','placa-5-anos','1vbQyPO-661NM9sZ73UrhPQ7gByQ8e9mu','v','redes','','v','reels'],
   ['HBAR · Campanha viral','Campanha para redes','hbar','18oB41492oSSY6WBtiauxyG2vDGI05_Ze','v','redes','','v','reels publicidade'],
@@ -499,7 +499,7 @@ const idLine=[RAMOM.razao,RAMOM.cnpj?'CNPJ '+RAMOM.cnpj:''].filter(Boolean).join
    Rodada 5 (pedido do Ramom em 04/12): também filtro por tipo de vídeo (d[8] do PF; um trabalho pode ter mais de um tipo). Cada botão mostra quantos tem;
    no celular a faixa rola de lado. Com um filtro escolhido, aparecem todos dele. Cartão escondido não baixa nada (o trecho só baixa quando aparece na tela). */
 const TIPOS=[['reels','Reels'],['youtube','YouTube'],['cursos','Cursos e videoaulas'],['eventos','Eventos'],['publicidade','Publicidade'],['depoimentos','Depoimentos']];
-const inF=(d,f)=>f==='todos'||(f==='rb'?d[7]==='rb'||/red ?bull/i.test(d[0]):f==='h'||f==='v'?d[7]===f:String(d[8]||'').split(' ').includes(f));
+const inF=(d,f)=>f==='todos'||(f==='rb'?d[7]==='rb'||/red ?bull/i.test(d[0]):f==='h'||f==='v'?d[4]===f:String(d[8]||'').split(' ').includes(f));
 const FOLD=[['todos','Todos'],...TIPOS,['v','Vertical'],['h','Horizontal'],['rb','Red Bull']].map(f=>[f[0],f[1],PF.filter(d=>inF(d,f[0])).length]).filter(f=>f[0]==='todos'||f[2]);
 let PFF='todos',PFM=false;
 const pfCard=i=>{const d=PF[i];return'<button type="button" class="pfc pf-'+d[4]+'" data-i="'+i+'" aria-label="Assistir ao vídeo inteiro: '+esc(d[0])+'"><video muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true" data-poster="pf/'+d[2]+'.webp" data-src="pf/'+d[2]+'.mp4"></video><span class="pfc-t"><em>'+esc(d[1])+'</em><strong>'+esc(d[0])+'</strong></span><i class="pfc-p" aria-hidden="true"></i></button>'};
