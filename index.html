@@ -109,7 +109,8 @@ textarea{resize:vertical;line-height:1.45}
 .foot a.vt{color:var(--muted)}
 .foot .ct{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 10px}.foot .ct a{color:var(--ink);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:color .15s,text-decoration-color .15s}
 .foot .ct a:hover,.foot .ct a:focus-visible{color:var(--accent);text-decoration-color:currentColor}.foot .ct-s{color:var(--muted)}
-@media (max-width:359px){.foot .ct{flex-direction:column;align-items:flex-start}.foot .ct-s{display:none}}
+@media (max-width:420px){.foot .ct{gap:0 8px;font-size:13px}}
+@media (max-width:389px){.foot .ct{flex-direction:column;align-items:flex-start}.foot .ct-s{display:none}}
 .intro{margin-top:6px}
 .pfd-a{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .pfd-d{color:var(--muted);margin:0}.pfd-d:empty{display:none}
@@ -420,10 +421,10 @@ const STUDIO={"name":"Ramom Films","tagline":"Ramom Brito · Videomaker e editor
    cnpj:   CNPJ ou MEI · razao: razão social · sinal: como receber o sinal (ex.: 'PIX, chave CNPJ')
    Onde aparece: rodapé dos dois sites (orçamento e vitrine), frase no topo da vitrine; capa, rodapé das páginas e "Combinados" da proposta e do PDF.
    O que estiver em Configurações vale primeiro (só no site de orçamento). A vitrine copia este bloco no build: preencher só aqui. */
-const RAMOM={whats:'5511927819572',cidade:'',frase:'',insta:'',email:'',cnpj:'',razao:'',sinal:''};
+const RAMOM={whats:'5511927819572',cidade:'',frase:'',insta:'',email:'ramomfilms@gmail.com',cnpj:'',razao:'',sinal:''};
 /* Texto de "Quem faz" aprovado pelo Ramom (vídeo de 04/12; 7 anos contados desde o CNPJ). Vale na vitrine e na proposta (tela e PDF)
    sempre que "Quem sou eu" das Configurações estiver vazio; se ele preencher lá, vale o dele (rodada 5, decisão A). */
-const BIO='Ramom Brito é videomaker e editor. Há sete anos auxilia empresas, criadores de conteúdo e profissionais a transformarem ideias em vídeos a que as pessoas assistem até o fim.\n\nGravação, edição, com cada etapa combinada por escrito, com prazo e valor fechados antes de começar.';
+const BIO='Ramom Brito é videomaker e editor. Há sete anos auxilia empresas, criadores de conteúdo e profissionais a transformarem ideias em vídeos a que as pessoas assistem até o fim.\n\nGravação, edição, com cada etapa combinada por escrito, com prazos e valores fechados antes de começar.';
 /* Endereço de cada site (item 136). Publicado, valem os do GitHub. Aberto na própria máquina (localhost, pelo servir.mjs),
    um aponta para o outro nas portas locais, sem mudar o código. O build.mjs lê daqui o endereço da prévia do link (og:url). */
 const SITES={orcamento:'https://gabusallescontato-ai.github.io/ramom-previa/orcamento/',vitrine:'https://gabusallescontato-ai.github.io/ramom-previa/'};
@@ -448,7 +449,7 @@ const PF=[['Cicatricure · Making of','Publicidade','making-of-cicatricure','1E4
   ['Venture Hub','Evento corporativo','venture-hub','1cNyeMzTBZ1a-CYIvp99Q3QwOYl_-KdVJ','h','evento','','h','eventos'],
   ['Curso TikTok · Arquétipos','Curso e videoaula','curso-tiktok-arquetipos','1ZCPFvIH1_tT1_rbM4L8i1aGZFeXvNZr_','h','cursos','','h','cursos'],
   ['Curso TikTok · Oficialização VIP','Curso e videoaula','curso-tiktok-oficializacao-vip','12PNdAjTDlZ9hcKUnJy5iXa6tVeXw7dM3','h','cursos','','h','cursos'],
-  ['Tim Log · Aula de logística','Curso e videoaula','tim-log','1TD7PzyGzNtC8T3k4dDFwxDkMHYk1BvQm','h','cursos','','h','cursos'],
+  ['Tim Log · Aula de floricultura e cuidados','Curso e videoaula','tim-log','1TD7PzyGzNtC8T3k4dDFwxDkMHYk1BvQm','h','cursos','','h','cursos'],
   ['Tim Log · Aula 2','Curso e videoaula','tim-log-2','1D2wmHgMIktuJrRyayVWKy0pBGH-gU4dE','h','cursos','','h','cursos'],
   ['Cohab · Treinamento de compliance','Treinamento corporativo','cohab-compliance','1lqfu80PZvGEK_17v29Me5kBfjaKr5vfN','h','cursos','','h','cursos'],
   ['Red Bull · Parque Portugal','Ação de marca','redbull-parque-portugal','1JiQzD0qUmjnuwa_4IlAOpZx_GUW9u6Li','h','evento','','h','eventos'],
@@ -530,7 +531,7 @@ function page(){const words=['Reels','YouTube','Cursos','Videoaulas','Eventos','
   '<div class="mq" aria-hidden="true"><div>'+[0,1].map(()=>words.map(w=>'<span>'+w+'</span>').join('')).join('')+'</div></div>'+
   '<section class="band" id="trabalhos"><p class="kick">'+PF.length+' trabalhos · toque para assistir</p><h2 class="big">Portfólio</h2>'+pfReal()+'</section>'+
   '<section><h2>Como funciona</h2><ol class="steps"><li><b>Você conta o que precisa</b><span>Perguntas diretas sobre data, local, duração e formato. Leva uns dois minutos.</span></li>'+
-  '<li><b>'+esc(ST.name)+' monta a proposta</b><span>Com pacotes, o que está incluso, prazo e condições, tudo por escrito.</span></li>'+
+  '<li><b>'+esc(ST.name)+' monta a proposta</b><span>Com pacotes, o que está incluso, prazos e condições, tudo por escrito.</span></li>'+
   '<li><b>Você recebe a proposta em PDF no <span class="nw">e-mail</span> ou no WhatsApp</b><span>A aprovação pode ser feita por <span class="nw">e-mail</span> ou pelo WhatsApp, da maneira que você achar melhor.</span></li></ol></section>'+
   '<section class="cta fim"><h2 class="big">Solicite sua proposta comercial</h2><p>Responda a algumas perguntas rápidas e receba uma proposta clara, para abrir no celular ou no computador e baixar quando quiser.</p>'+
   '<div class="row"><a class="btn" href="'+esc(pedir())+'" data-orc>Solicitar proposta</a><a class="btn ghost" href="#trabalhos">Ver trabalhos</a></div></section></main>'+
