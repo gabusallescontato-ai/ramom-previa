@@ -107,6 +107,9 @@ textarea{resize:vertical;line-height:1.45}
 .pk-it{grid-column:1/-1;margin:8px 0 2px;display:grid;gap:6px;color:var(--ink)}.pk-it>span{display:block}
 .pk-it small{display:block;color:var(--muted)}
 .foot a.vt{color:var(--muted)}
+.foot .ct{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 10px}.foot .ct a{color:var(--ink);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:color .15s,text-decoration-color .15s}
+.foot .ct a:hover,.foot .ct a:focus-visible{color:var(--accent);text-decoration-color:currentColor}.foot .ct-s{color:var(--muted)}
+@media (max-width:359px){.foot .ct{flex-direction:column;align-items:flex-start}.foot .ct-s{display:none}}
 .intro{margin-top:6px}
 .pfd-a{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .pfd-d{color:var(--muted);margin:0}.pfd-d:empty{display:none}
@@ -443,6 +446,8 @@ const PF=[['Cicatricure · Making of','Publicidade','making-of-cicatricure','1E4
   ['Red Bull · GIF','Conteúdo para redes','redbull-gif','18JF-PQC_ZeNZnQE1KeZ_fRgSj_e2XmLD','v','redes','','rb',''],
   ['Genomma · Making of 25 anos','Publicidade','genomma-25-anos','18yTXTzW8tH0VrYFi8NPSvPTOp5XwmifI','h','institucional','','h','publicidade'],
   ['Venture Hub','Evento corporativo','venture-hub','1cNyeMzTBZ1a-CYIvp99Q3QwOYl_-KdVJ','h','evento','','h','eventos'],
+  ['Curso TikTok · Arquétipos','Curso e videoaula','curso-tiktok-arquetipos','1ZCPFvIH1_tT1_rbM4L8i1aGZFeXvNZr_','h','cursos','','h','cursos'],
+  ['Curso TikTok · Oficialização VIP','Curso e videoaula','curso-tiktok-oficializacao-vip','12PNdAjTDlZ9hcKUnJy5iXa6tVeXw7dM3','h','cursos','','h','cursos'],
   ['Tim Log · Aula de logística','Curso e videoaula','tim-log','1TD7PzyGzNtC8T3k4dDFwxDkMHYk1BvQm','h','cursos','','h','cursos'],
   ['Tim Log · Aula 2','Curso e videoaula','tim-log-2','1D2wmHgMIktuJrRyayVWKy0pBGH-gU4dE','h','cursos','','h','cursos'],
   ['Cohab · Treinamento de compliance','Treinamento corporativo','cohab-compliance','1lqfu80PZvGEK_17v29Me5kBfjaKr5vfN','h','cursos','','h','cursos'],

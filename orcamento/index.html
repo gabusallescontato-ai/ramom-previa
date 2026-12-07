@@ -108,6 +108,9 @@ textarea{resize:vertical;line-height:1.45}
 .pk-it{grid-column:1/-1;margin:8px 0 2px;display:grid;gap:6px;color:var(--ink)}.pk-it>span{display:block}
 .pk-it small{display:block;color:var(--muted)}
 .foot a.vt{color:var(--muted)}
+.foot .ct{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 10px}.foot .ct a{color:var(--ink);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:color .15s,text-decoration-color .15s}
+.foot .ct a:hover,.foot .ct a:focus-visible{color:var(--accent);text-decoration-color:currentColor}.foot .ct-s{color:var(--muted)}
+@media (max-width:359px){.foot .ct{flex-direction:column;align-items:flex-start}.foot .ct-s{display:none}}
 .intro{margin-top:6px}
 .pfd-a{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .pfd-d{color:var(--muted);margin:0}.pfd-d:empty{display:none}
@@ -434,6 +437,8 @@ const PF=[['Cicatricure · Making of','Publicidade','making-of-cicatricure','1E4
   ['Red Bull · GIF','Conteúdo para redes','redbull-gif','18JF-PQC_ZeNZnQE1KeZ_fRgSj_e2XmLD','v','redes','','rb',''],
   ['Genomma · Making of 25 anos','Publicidade','genomma-25-anos','18yTXTzW8tH0VrYFi8NPSvPTOp5XwmifI','h','institucional','','h','publicidade'],
   ['Venture Hub','Evento corporativo','venture-hub','1cNyeMzTBZ1a-CYIvp99Q3QwOYl_-KdVJ','h','evento','','h','eventos'],
+  ['Curso TikTok · Arquétipos','Curso e videoaula','curso-tiktok-arquetipos','1ZCPFvIH1_tT1_rbM4L8i1aGZFeXvNZr_','h','cursos','','h','cursos'],
+  ['Curso TikTok · Oficialização VIP','Curso e videoaula','curso-tiktok-oficializacao-vip','12PNdAjTDlZ9hcKUnJy5iXa6tVeXw7dM3','h','cursos','','h','cursos'],
   ['Tim Log · Aula de logística','Curso e videoaula','tim-log','1TD7PzyGzNtC8T3k4dDFwxDkMHYk1BvQm','h','cursos','','h','cursos'],
   ['Tim Log · Aula 2','Curso e videoaula','tim-log-2','1D2wmHgMIktuJrRyayVWKy0pBGH-gU4dE','h','cursos','','h','cursos'],
   ['Cohab · Treinamento de compliance','Treinamento corporativo','cohab-compliance','1lqfu80PZvGEK_17v29Me5kBfjaKr5vfN','h','cursos','','h','cursos'],
@@ -598,6 +603,10 @@ const idLine=st=>[st.razao,st.cnpj?'CNPJ '+st.cnpj:''].filter(Boolean).join(' ·
 const waNum=()=>String(pub().whats||WHATS).replace(/\D/g,'');
 const wa=msg=>'https://wa.me/'+waNum()+'?text='+encodeURIComponent(msg);
 const telTxt=()=>waNum()?fmtTel(waNum()):'';
+/* rodada 12: rodapé do site de proposta com "e-mail · WhatsApp" na mesma linha (o e-mail primeiro). E-mail das Configurações ou do
+   bloco RAMOM (pub()); vazio ou incompleto = só o WhatsApp, como antes. mailto abre o programa de e-mail do aparelho. */
+const footCt=(st,tel)=>{const em=EMAIL_OK(st.email)?String(st.email).trim():'',a=[em?'<a href="mailto:'+esc(em)+'">'+esc(em)+'</a>':'',tel?'<a target="_blank" rel="noopener" href="https://wa.me/'+waNum()+'">WhatsApp '+tel+'</a>':''].filter(Boolean);
+  return a.length?'<span class="ct">'+a.join('<span class="ct-s" aria-hidden="true">·</span>')+'</span>':''};
 const waOf=st=>String((st&&st.whats)||WHATS).replace(/\D/g,'');
 
 /* ---------- tabela de preços e modelos ---------- */
@@ -840,7 +849,7 @@ function cover(P,x,fm){const[cv,c]=mk(fm),W=fm.w,Hh=fm.h,m=fm.m;c.fillStyle=PAPE
   const cells=[['Nº',P.num],['Data',fdate(P.created)],['Válida até',fdate(P.validUntil)],['Versão','v'+P.ver]],per=fm.cols===2?4:2,ch=fm.b*4.4,gy=Hh-m-fm.b*2.8-(cells.length/per)*ch,cw=(W-2*m)/per;
   c.strokeStyle=LINE;c.lineWidth=2;cells.forEach((ce,i)=>{const cx=m+(i%per)*cw,cy=gy+Math.floor(i/per)*ch;c.strokeRect(cx,cy,cw,ch);
     c.font=fo(500,fm.s*.9,FMO);sp(c,3);c.fillStyle=CY;c.fillText(ce[0].toUpperCase(),cx+fm.b*.6,cy+fm.s*1.6);sp(c,0);c.font=fo(700,fm.b*1.4,FD);c.fillStyle=INK;c.fillText(String(ce[1]),cx+fm.b*.6,cy+ch-fm.b*.8)});
-  c.font=fo(500,fm.s,FD);sp(c,2);c.fillStyle=MUT;c.fillText([waOf(x.studio)?fmtTel(waOf(x.studio)):'',x.studio.insta,x.studio.email].filter(Boolean).join('   ·   '),m,Hh-m);
+  c.font=fo(500,fm.s,FD);sp(c,2);c.fillStyle=MUT;c.fillText([x.studio.email,waOf(x.studio)?fmtTel(waOf(x.studio)):'',x.studio.insta].filter(Boolean).join('   ·   '),m,Hh-m);
   const idl=idLine(x.studio);if(idl)c.fillText(idl,m,Hh-m-fm.s*1.9);sp(c,0);
   c.fillStyle=MUT;c.textAlign='right';c.fillText(String(x.studio.tagline||''),W-m,Hh-m);c.textAlign='left';return cv}
 let fr;const fontsReady=()=>fr||(fr=Promise.race([Promise.all(['400 20px Montserrat','500 20px Montserrat','600 20px Montserrat','700 20px Montserrat','800 20px Montserrat',WM.w+' 40px '+WM.f].map(f=>document.fonts.load(f,'Proposta R$ 0123'))).catch(()=>{}),new Promise(r=>setTimeout(r,4000))]));
@@ -877,7 +886,7 @@ function propText(P,x){const s=x.sel,many=P.packages.length>1,m=isM(P),tot=total
   L.push('COMBINADOS');combRows(P,tot,st).forEach(r=>L.push(r[0]+': '+r[1]));
   const ni=String(P.notIncluded||'').split('\n').map(v=>v.trim()).filter(Boolean);if(ni.length){L.push('','FORA DESTA PROPOSTA');ni.forEach(v=>L.push('- '+v))}
   L.push('','PRÓXIMOS PASSOS');stepsOf(P).forEach((v,i)=>L.push((i+1)+'. '+v[0]+': '+v[1]));
-  const ct=[waOf(st)?'WhatsApp '+fmtTel(waOf(st)):'',st.insta,st.email].filter(Boolean);if(ct.length)L.push('','Contato: '+ct.join(' · '));
+  const ct=[st.email,waOf(st)?'WhatsApp '+fmtTel(waOf(st)):'',st.insta].filter(Boolean);if(ct.length)L.push('','Contato: '+ct.join(' · '));
   return L.join('\n')}
 let PAINT=null,PJ=0,SHEETS=[],SO='v';
 const pdfBtns=on=>document.querySelectorAll('[data-a="pdf"]').forEach(b=>{b.disabled=!on;b.textContent=on?'Baixar PDF':'Preparando…'});
@@ -923,7 +932,7 @@ const exTag='<span class="ex">Exemplo</span>';
 function shell(inner){const st=pub(),tel=telTxt();return'<a class="skip" href="#app" data-a="skip">Pular para o conteúdo</a><header class="top"><div class="wrap bar"><a href="'+URLS.vitrine+'" class="brand">'+wordmark()+'</a><nav>'+
   (V.name==='estudio'?'<a href="#escolha">Ver o site</a>':'<a href="#escolha">Solicitar proposta</a><a href="#orcamento">Minha proposta</a>')+'</nav></div></header><main class="wrap" id="conteudo">'+inner+
   (X.copy?'<div class="card"><p><b>Selecione e copie o texto:</b></p><textarea id="copybox" readonly rows="7">'+esc(X.copy)+'</textarea><div><button type="button" class="btn sm ghost" data-a="closeCopy">Fechar</button></div></div>':'')+
-  '</main><footer class="wrap foot"><span>'+esc([st.name,st.city,st.insta,st.email].filter(Boolean).join(' · '))+'</span>'+(idLine(st)?'<span>'+esc(idLine(st))+'</span>':'')+(tel?'<a target="_blank" rel="noopener" href="https://wa.me/'+waNum()+'">WhatsApp '+tel+'</a>':'')+'<a class="vt" href="'+URLS.vitrine+'#trabalhos">Ver trabalhos</a></footer><div id="toast" role="status" aria-live="polite"></div>'}
+  '</main><footer class="wrap foot"><span>'+esc([st.name,st.city,st.insta].filter(Boolean).join(' · '))+'</span>'+(idLine(st)?'<span>'+esc(idLine(st))+'</span>':'')+footCt(st,tel)+'<a class="vt" href="'+URLS.vitrine+'#trabalhos">Ver trabalhos</a></footer><div id="toast" role="status" aria-live="polite"></div>'}
 const pfCards=por=>'<div class="pfg">'+por.map((d,i)=>{const im=ytThumb(d[1]),st=' style="--h:'+((200+i*47)%360)+(im?';--img:url('+im+')':'')+'"';
   return'<a class="pf"'+st+' target="_blank" rel="noopener" href="'+esc(safeUrl(d[1]))+'"><b>'+String(i+1).padStart(2,'0')+'</b><h3>'+esc(d[0]||'Vídeo')+'</h3><span>Assistir</span></a>'}).join('')+'</div>';
 /* tipo que chegou marcado (porta "Escolha o seu" ou "Pedir um assim"): mostra pronto, sem obrigar a escolher de novo; "Trocar" volta às opções */
@@ -1062,15 +1071,16 @@ function vCfg(){return'<section class="card"><h2>Dados que aparecem no site</h2>
    Trechos e imagens vêm do pf/ da vitrine (este site só guarda os .jpg da proposta); a vitrine já deixou em cache. */
 const MV=URLS.vitrine+'pf/';
 const EW=Object.fromEntries(PF.map(d=>[d[2],d]));
-/* Em refs ficam os que abrem a lista; depois entram todos os outros do PF com o mesmo tipo de pedido (no YouTube, os do tipo vêm antes). */
+/* Em refs ficam os que abrem a lista; depois entram todos os outros do PF com o mesmo tipo de pedido (no YouTube, os do tipo vêm antes),
+   menos os de fora (rodada 12: na pergunta 2 de Cursos, só uma aula da Tim Log e uma das aulas novas do curso TikTok). */
 const EQ=[
-  {t:'redes',l:'Reels e redes',s:'Conteúdo para o perfil',img:'depoimento-reels',refs:['depoimento-reels','ideal-veiculos','oticas-gazzeta-publicidade','plano-sequencia','redbull-gif'],q2:'São trabalhos reais do Ramom. Toque no que mais combina com o seu.'},
+  {t:'redes',l:'Reels e redes',s:'Conteúdo para o perfil',img:'depoimento-reels',refs:['depoimento-reels','ideal-veiculos','oticas-gazzeta-experiencia','plano-sequencia','redbull-gif','patriani-parque-prado-reels'],q2:'São trabalhos reais do Ramom. Toque no que mais combina com o seu.'},
   {t:'youtube',l:'YouTube',s:'Vídeos para o canal',img:'tiktok-shop-youtube',refs:['plano-sequencia','redbull-gif'],estilo:1,q2:'Vídeos feitos para o YouTube e, para ver o estilo de edição e cor, outros trabalhos do Ramom.'},
-  {t:'cursos',l:'Cursos ou videoaulas',s:'Gravação e edição de aulas',img:'curso-tiktok-live',refs:['curso-tiktok-live'],none:['Ainda não tenho referência','Sem problema: você conta no pedido o que imagina.'],q2:'Cursos e treinamentos do portfólio. Se nenhum for parecido com o seu, tudo bem.'},
+  {t:'cursos',l:'Cursos ou videoaulas',s:'Gravação e edição de aulas',img:'curso-tiktok-live',refs:['curso-tiktok-live','curso-tiktok-arquetipos','tim-log','cohab-compliance'],fora:['tim-log-2','curso-tiktok-oficializacao-vip'],none:['Ainda não tenho referência','Sem problema: você conta no pedido o que imagina.'],q2:'Cursos e treinamentos do portfólio. Se nenhum for parecido com o seu, tudo bem.'},
   {t:'evento',l:'Evento',s:'Corporativo, comemoração, feira, networking',img:'redbull-juca',refs:['redbull-juca','aniversario-rosana'],q2:'Eventos que o Ramom filmou. Toque no que mais combina.'},
   {t:'institucional',l:'Vídeo da empresa ou publicidade',s:'Institucional ou comercial',img:'making-of-cicatricure',refs:['making-of-cicatricure','patriani'],q2:'Publicidade, bastidores e vídeos de empresa. Toque no que mais combina.'},
   {t:'outro',l:'Outro',s:'Você explica no pedido',ic:'mais'}];
-EQ.forEach(q=>{if(!q.refs)return;const pr=PF.filter(d=>d[5]===q.t).map(d=>d[2]);q.refs=[...new Set(q.estilo?[...pr,...q.refs]:[...q.refs,...pr])].filter(r=>EW[r])});
+EQ.forEach(q=>{if(!q.refs)return;const pr=PF.filter(d=>d[5]===q.t).map(d=>d[2]);q.refs=[...new Set(q.estilo?[...pr,...q.refs]:[...q.refs,...pr])].filter(r=>EW[r]&&!(q.fora||[]).includes(r))});
 const Q2_N=6,qOf=t=>EQ.find(q=>q.t===t),vq=()=>V.q||(V.q={s:1,t:null,more:false});
 const esv=(p,v='0 0 24 24')=>'<svg viewBox="'+v+'" aria-hidden="true" focusable="false">'+p+'</svg>',est='fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
 const EIC={
