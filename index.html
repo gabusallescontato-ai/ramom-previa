@@ -535,8 +535,8 @@ function page(){const words=['Reels','YouTube','Cursos','Videoaulas','Eventos','
   '<li><b>Você recebe a proposta em PDF no <span class="nw">e-mail</span> ou no WhatsApp</b><span>A aprovação pode ser feita por <span class="nw">e-mail</span> ou pelo WhatsApp, da maneira que você achar melhor.</span></li></ol></section>'+
   '<section class="cta fim"><h2 class="big">Solicite sua proposta comercial</h2><p>Responda a algumas perguntas rápidas e receba uma proposta clara, para abrir no celular ou no computador e baixar quando quiser.</p>'+
   '<div class="row"><a class="btn" href="'+esc(pedir())+'" data-orc>Solicitar proposta</a><a class="btn ghost" href="#trabalhos">Ver trabalhos</a></div></section></main>'+
-  '<footer class="wrap foot"><span>'+esc([ST.name,ST.city,ST.insta,ST.email].filter(Boolean).join(' · '))+'</span>'+(idLine?'<span>'+esc(idLine)+'</span>':'')+
-  '<a href="'+esc(ORC+'#orcamento')+'" data-orc>Já tem um código? Abrir minha proposta</a></footer>'}
+  '<footer class="wrap foot"><span>'+esc([ST.name,ST.city,ST.insta].filter(Boolean).join(' · '))+'</span>'+(idLine?'<span>'+esc(idLine)+'</span>':'')+
+  (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ST.email||'')?'<span class="ct"><a href="mailto:'+esc(ST.email)+'">'+esc(ST.email)+'</a></span>':'')+'</footer>'}
 /* o trecho só toca quando o cartão aparece na tela; sem som; quem pede menos movimento vê só a imagem parada */
 let PFO=null;
 function pfWatch(){const vs=[...document.querySelectorAll('.pfc video')];if(!vs.length)return;

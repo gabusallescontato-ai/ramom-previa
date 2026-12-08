@@ -922,16 +922,16 @@ function fld(f,r){const p=r+'.'+f.k,v=getp(p),h=f.h?'<small>'+f.h+'</small>':'';
   return lab(f.l,inp(p,{t:f.t==='num'?'number':f.t,p:f.p,x:f.t==='date'?'data-re':''}),f.h)}
 function toast(m){const t=$('#toast');if(!t)return;t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),3200)}
 function copy(text,ok){const fail=()=>{X.copy=text;render();const t=$('#copybox');if(t){t.focus();t.select()}};try{navigator.clipboard.writeText(text).then(()=>toast(ok||'Copiado.'),fail)}catch(e){fail()}}
-const slateForm=()=>'<form class="slate" data-f="openCode"><div class="clap" aria-hidden="true"></div><div class="slate-b"><label for="b-x.code">Recebeu um código?</label>'+
+const slateForm=()=>'<form class="slate" data-f="openCode"><div class="clap" aria-hidden="true"></div><div class="slate-b"><label for="b-x.code">Código da proposta</label>'+
   '<input '+bind('x.code')+' autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX" value="'+esc(X.code)+'">'+
-  '<button class="btn" '+(X.busy?'disabled':'')+'>'+(X.busy?'Abrindo…':'Abrir minha proposta')+'</button>'+(X.err?'<p class="err" role="alert">'+esc(X.err)+'</p>':'')+
-  '<p class="meta">A proposta chega em PDF no e-mail ou no WhatsApp. Se a mensagem trouxe também um link com código, digite o código para escolher o pacote e aprovar pelo celular. Ainda não pediu? <a href="#escolha">Solicite a sua proposta</a>.</p></div></form>';
+  '<button class="btn" '+(X.busy?'disabled':'')+'>'+(X.busy?'Abrindo…':'Ver a proposta')+'</button>'+(X.err?'<p class="err" role="alert">'+esc(X.err)+'</p>':'')+
+  '<p class="meta">Digite o código que veio na mensagem para ver os pacotes e aprovar pelo celular.</p></div></form>';
 
 /* ---------- telas públicas ---------- */
 const wordmark=()=>{const n=String(pub().name||'').trim().split(/\s+/);return'<span class="wm">'+esc(n[0]||'')+'</span>'+(n.length>1?'<span class="wm2">'+esc(n.slice(1).join(' '))+'</span>':'')};
 const exTag='<span class="ex">Exemplo</span>';
 function shell(inner){const st=pub(),tel=telTxt();return'<a class="skip" href="#app" data-a="skip">Pular para o conteúdo</a><header class="top"><div class="wrap bar"><a href="'+URLS.vitrine+'" class="brand">'+wordmark()+'</a><nav>'+
-  (V.name==='estudio'?'<a href="#escolha">Ver o site</a>':'<a href="#escolha">Solicitar proposta</a><a href="#orcamento">Minha proposta</a>')+'</nav></div></header><main class="wrap" id="conteudo">'+inner+
+  (V.name==='estudio'?'<a href="#escolha">Ver o site</a>':'<a href="#escolha">Solicitar proposta</a>'+(WEB?'':'<a href="#orcamento">Minha proposta</a>'))+'</nav></div></header><main class="wrap" id="conteudo">'+inner+
   (X.copy?'<div class="card"><p><b>Selecione e copie o texto:</b></p><textarea id="copybox" readonly rows="7">'+esc(X.copy)+'</textarea><div><button type="button" class="btn sm ghost" data-a="closeCopy">Fechar</button></div></div>':'')+
   '</main><footer class="wrap foot"><span>'+esc([st.name,st.city,st.insta].filter(Boolean).join(' · '))+'</span>'+(idLine(st)?'<span>'+esc(idLine(st))+'</span>':'')+footCt(st,tel)+'<a class="vt" href="'+URLS.vitrine+'#trabalhos">Ver trabalhos</a></footer><div id="toast" role="status" aria-live="polite"></div>'}
 const pfCards=por=>'<div class="pfg">'+por.map((d,i)=>{const im=ytThumb(d[1]),st=' style="--h:'+((200+i*47)%360)+(im?';--img:url('+im+')':'')+'"';
@@ -958,7 +958,7 @@ function vBrief(){const d=D,st=V.step||0,names=['Sobre você','O projeto','Exemp
     (X.reset?'<div class="note reset" role="group" aria-label="Começar de novo"><p><b>Apagar todas as respostas?</b> Não dá para desfazer.</p><div class="row"><button type="button" class="btn sm" data-a="briefResetGo">Sim, apagar</button><button type="button" class="btn sm ghost" data-a="briefResetNo">Cancelar</button></div></div>':
      st===3?'<p class="reset"><button type="button" class="lnk danger" data-a="briefReset">Começar de novo</button></p>':'')+'</section>'}
 function vClient(){PAINT=null;
-  if(!C)return'<section class="narrow"><div><p class="eyebrow">Minha proposta</p><h1>Abrir minha proposta</h1></div>'+slateForm()+'<p class="meta">Quer ver como fica uma proposta? <button type="button" class="lnk" data-a="demo">Ver um exemplo</button></p></section>';
+  if(!C)return'<section class="narrow"><div><p class="eyebrow">'+esc(pub().name)+'</p><h1>Sua proposta</h1></div>'+slateForm()+'</section>';
   const ps=C.data.props;if(!ps.length)return'<section class="narrow"><h1>Olá, '+esc(C.data.name)+'</h1><p class="lead">Sua proposta ainda está sendo preparada. Assim que ficar pronta, ela aparece aqui com este mesmo código.</p><div><button type="button" class="lnk" data-a="leave">Usar outro código</button></div></section>';
   const P=ps.find(p=>p.id===V.pid)||ps[ps.length-1];V.pid=P.id;const s=getSel(P),tot=totalOf(P,s),o=V.orient||P.orient||(innerWidth<760?'v':'h'),many=P.packages.length>1;
   PAINT={P,x:{orient:o,client:C.data.name,sel:s,studio:pub(),picked:!!SELMEM[P.id]||!!(ls.get('rs-sel')||{})[P.id]}};
@@ -1165,7 +1165,7 @@ async function openCode(code,quiet){code=norm(code);if(!code){X.err='Digite o c�
     if(L){try{const q=String(L).split('.'),k=await derive(code,'c:'+q[1],CITER),o=await unpack(+q[0],new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(q[2])},k.key,unb64(q[3]))));data=o.c;OV=pickSt(o.s);ss.set('rs-st',OV)}catch(e){}}
     if(!data&&S.salt){const k=await derive(code,'c:'+S.salt,CITER),box=S.pub[k.lid];if(box)data=await unseal(k.key,box)}
     X.busy=false;
-    if(!data){if(quiet){ls.del('rs-code');return}X.err=WEB?'Não achamos esse código neste aparelho. Abra pelo link que veio na mensagem da proposta e digite o código lá. Se já fez isso, confira a digitação.':'Não achamos esse código. Confira a digitação ou abra pelo link da mensagem da proposta.';return render()}
+    if(!data){if(quiet){ls.del('rs-code');return}X.err=WEB&&L?'Esse código não abre esta proposta. Confira a digitação, do jeito que veio na mensagem.':WEB?'Não achamos esse código neste aparelho. Abra pelo link que veio na mensagem da proposta e digite o código lá. Se já fez isso, confira a digitação.':'Não achamos esse código. Confira a digitação ou abra pelo link da mensagem da proposta.';return render()}
     C={code:code.slice(0,4)+'-'+code.slice(4),data};ls.set('rs-code',code)}
   X.err='';X.code='';V.pid=null;V.orient=null;go('orcamento')}
 const ACT={
@@ -1277,6 +1277,9 @@ function readHash(){let h=location.hash.slice(1),pre=false;
   if(h.startsWith('o=')){if(LINK!==h.slice(2))C=null;LINK=h.slice(2);ls.set('rs-link',LINK);V.name='orcamento';return true}
   if(h.startsWith('b=')){try{OV=pickSt(JSON.parse(td.decode(unb64(h.slice(2)))));ss.set('rs-st',OV)}catch(e){}V.name='briefing';return true}
   if(!h||h==='inicio')h='escolha';
+  /* rodada 13 (decisão A do Gabu): a tela do código é só para quem recebeu o link da proposta (#o=). #orcamento sem link guardado
+     e sem código guardado (link velho, favorito) vai para o começo do pedido. Quem tem código guardado continua abrindo a proposta. */
+  if(h==='orcamento'&&WEB&&!C&&!LINK&&!ls.get('rs-link')&&!ls.get('rs-code')){h='escolha';try{history.replaceState(null,'','#escolha')}catch(e){}}
   if(h==='escolha'||h==='escolha-2'){const q=history.state&&history.state.q,two=h==='escolha-2'&&q&&q.s===2&&!!qOf(q.t)&&q.t!=='outro';
     if(h==='escolha-2'&&!two)try{history.replaceState(null,'','#escolha')}catch(e){}
     const o=vq(),nq=two?{s:2,t:q.t,more:!!q.more}:{s:1,t:o.t,more:false};
