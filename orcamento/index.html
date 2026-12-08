@@ -24,7 +24,7 @@
 <title>Prévia · Ramom Films</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Tinos:wght@400&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}.pv-bar{position:fixed;top:0;left:0;right:0;z-index:60;height:22px;display:flex;align-items:center;justify-content:center;background:#E3C663;color:#0C0D12;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;pointer-events:none}body{padding-top:22px}</style>
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}.pv-bar{position:fixed;top:0;left:0;right:0;z-index:60;height:22px;display:flex;align-items:center;justify-content:center;background:#E3C663;color:#0C0D12;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;pointer-events:none}body{padding-top:22px}.hd{top:22px}[id]{scroll-margin-top:98px}</style>
 </head>
 <body>
 <div class="pv-bar" role="note">Prévia · versão em teste</div>
@@ -425,14 +425,18 @@ const safeUrl=u=>/^https?:\/\//i.test(u)?u:'https://'+String(u).replace(/^[a-z]+
    tipo de pedido que o botão "Pedir um assim" marca, uma linha de descrição (vazia até o Ramom mandar; vazia não aparece) e a pasta do Drive
    (h HORIZONTAL, v VERTICAL, rb REDBULL - GIFS; é o filtro da vitrine) e o tipo para o filtro da vitrine (reels, youtube, cursos, eventos,
    publicidade, depoimentos; pode ter mais de um, separados por espaço; vazio = só em Todos e no formato; rodada 5, a partir dos nomes no Drive).
-   Os PF_DEST primeiros são os destaques (ordem pedida pelo Ramom em 04/12; os 5 em pé trocados no vídeo de 05/12): aparecem primeiro na vitrine
-   e são os únicos que entram na proposta e no PDF. Os outros aparecem na vitrine em "Ver mais trabalhos". */
-const PF=[['Cicatricure · Making of','Publicidade','making-of-cicatricure','1E44XcBTie1fw50L4ky8iUTvdh347eB7p','h','institucional','','h','publicidade'],
+   Os PF_DEST primeiros são os destaques (item 220: os 6 do documento do Ramom de 08/12, ordem provisória; Red Bull e Óticas Gazzeta ainda
+   a confirmar qual vídeo): são o filtro "Selecionados" da vitrine e os únicos que entram na proposta e no PDF. O resto fica nos outros filtros.
+   10º campo (opcional, vazio = não aparece): crédito curto do cartão da vitrine (ex.: o que o Ramom fez no trabalho). */
+const PF=[['TikTok Shop · Vídeo para o YouTube','YouTube','tiktok-shop-youtube','1ZGtjzxBuY0_fjQ7XzmRiQs_CLKoUiFuW','h','youtube','','h','youtube'],
+  ['Óticas Gazzeta · Experiência','Reels de marca','oticas-gazzeta-experiencia','15YotCCUdi1opkDNkzMxUsgR3BjA-3Ch_','v','redes','','v','reels'],
+  ['Série estilo The Office','Série para redes','serie-the-office','19MWJXadt52Ptz4ztaRtcnDoBD5rI70aZ','v','redes','','v','reels'],
   ['Red Bull · Ativação universitária','Ação de marca','redbull-juca','1M3kctWkmVi8EL3D8fFCJkalAz-AsWwR-','h','evento','','h','eventos'],
   ['Curso TikTok Live','Curso e videoaula','curso-tiktok-live','1Gwx1aZan3_sjFo-XIhp7UwURIZEVoC33','h','cursos','','h','cursos'],
+  ['Ideal Veículos','Reels de produto','ideal-veiculos','1ieHzp_rPmGFxniyUJDPuMrMNryI0a8Rj','v','redes','','v','reels'],
+  ['Cicatricure · Making of','Publicidade','making-of-cicatricure','1E44XcBTie1fw50L4ky8iUTvdh347eB7p','h','institucional','','h','publicidade'],
   ['Evento · Aftermovie','Cobertura de evento','aniversario-rosana','17vTLDCZ2ZwWOzStuiBAb0CDl5c3bEHod','h','evento','','h','eventos'],
   ['Depoimento','Reels de depoimento','depoimento-reels','1WcNzvSF-ACMiUlahXwdYuJD_nfJV1O6j','v','redes','','v','depoimentos'],
-  ['Ideal Veículos','Reels de produto','ideal-veiculos','1ieHzp_rPmGFxniyUJDPuMrMNryI0a8Rj','v','redes','','v','reels'],
   ['Óticas Gazzeta · Publicidade','Publicidade para redes','oticas-gazzeta-publicidade','1J0r3iLrO_bHgQLeWojfLupVSDYVcv6c9','v','redes','','v','reels publicidade'],
   ['Plano-sequência','Reels gravado sem cortes','plano-sequencia','1ndUyXLVcce60gqiQ4dxrFPdFHMUtKBfH','v','redes','','v','reels'],
   ['Red Bull · GIF','Conteúdo para redes','redbull-gif','18JF-PQC_ZeNZnQE1KeZ_fRgSj_e2XmLD','v','redes','','rb',''],
@@ -445,7 +449,6 @@ const PF=[['Cicatricure · Making of','Publicidade','making-of-cicatricure','1E4
   ['Cohab · Treinamento de compliance','Treinamento corporativo','cohab-compliance','1lqfu80PZvGEK_17v29Me5kBfjaKr5vfN','h','cursos','','h','cursos'],
   ['Red Bull · Parque Portugal','Ação de marca','redbull-parque-portugal','1JiQzD0qUmjnuwa_4IlAOpZx_GUW9u6Li','h','evento','','h','eventos'],
   ['Curso TikTok Live · Página de vendas','Vídeo de vendas','pagina-de-vendas-tiktok-live','1-DIk9p-FjAH1bdpXlDM8oARBQHbOkdIK','h','institucional','','h','publicidade'],
-  ['TikTok Shop · Vídeo para o YouTube','YouTube','tiktok-shop-youtube','1ZGtjzxBuY0_fjQ7XzmRiQs_CLKoUiFuW','h','youtube','','h','youtube'],
   ['7 maneiras de monetizar no TikTok','YouTube','youtube-7-maneiras-monetizar','10wGqyZ5-LMILyCjh_gsp7DnR5ZLc0P6k','h','youtube','','h','youtube'],
   ['Lives em grupo','YouTube','youtube-lives-em-grupo','14JxR1RClwKoaA44cRtGettjQrwAkdOOs','h','youtube','','h','youtube'],
   ['Tío Nacho · Making of','Publicidade','tio-nacho','1cY05kgmCcNS-t23lQ9TnBoeBoO-tNSSi','h','institucional','','h','publicidade'],
@@ -460,7 +463,6 @@ const PF=[['Cicatricure · Making of','Publicidade','making-of-cicatricure','1E4
   ['Eduardo Maquete · Trend','Trend para redes','eduardo-maquete-trend','1tTYliAEVvMNr4-MPFiT7LSN_I2tCY9eG','v','redes','','v','reels'],
   ['Eduardo Maquete · Processo','Trend para redes','processo-maquete','11VhlUSmpy9s6SCmcYElaamp4yGPz4Elv','v','redes','','v','reels'],
   ['Eduardo Maquete · O que são','Trend para redes','eduardo-maquete-o-que-sao','1ckRVaM6QzJotSly3_tXwY-uwOTtemtb5','v','redes','','v','reels'],
-  ['Óticas Gazzeta · Experiência','Reels de marca','oticas-gazzeta-experiencia','15YotCCUdi1opkDNkzMxUsgR3BjA-3Ch_','v','redes','','v','reels'],
   ['Óticas Gazzeta · Coleção Triazz','Reels de produto','oticas-gazzeta-triazz','1v0IBT_pqFnsjBcJG3sn9p75ZYK9ldrHs','v','redes','','v','reels'],
   ['Calendário Helena Ferrari','Reels de produto','calendario-helena-ferrari','1hpl-4E__qDf-Z5052qUqxuv1TyYMbpGK','v','redes','','v','reels'],
   ['IA da Agência Access','Reels de produto','ia-agencia-access','1aCTH4h6kVGBuDLctkIP1kmAtar_TNWR-','v','redes','','v','reels'],
@@ -474,14 +476,13 @@ const PF=[['Cicatricure · Making of','Publicidade','making-of-cicatricure','1E4
   ['Feliz sem Glúten','Trend de comida','feliz-sem-gluten','1bqE3rn9426Gt9Q6jk-hKj_uucC2vAnzS','v','redes','','v','reels'],
   ['Placa de 5 anos','Trend para redes','placa-5-anos','1vbQyPO-661NM9sZ73UrhPQ7gByQ8e9mu','v','redes','','v','reels'],
   ['HBAR · Campanha viral','Campanha para redes','hbar','18oB41492oSSY6WBtiauxyG2vDGI05_Ze','v','redes','','v','reels publicidade'],
-  ['Série estilo The Office','Série para redes','serie-the-office','19MWJXadt52Ptz4ztaRtcnDoBD5rI70aZ','v','redes','','v','reels'],
   ['Série Live TikTok','Série para redes','serie-live-tiktok','1DixumcLxbcKs_jOgNxjM43X5Rjq7T6wy','v','redes','','v','reels'],
   ['5 erros no TikTok Shop','Reels viral','cinco-erros-tiktokshop','1IDfT0Uja_1S3oETDYJL4Mc2MAQPdvmYp','v','redes','','v','reels'],
   ['Morango do amor','Reels viral','morango-do-amor','1Op3oSvjtO3HVcnxJ4sqzvSySsWLQ4ECC','v','redes','','v','reels'],
   ['Color grading · Reels','Tratamento de cor','color-reels-rf','1v36M8ZpSdF6LiVnCN-q-9mtYgA535Ohc','v','redes','','v','reels'],
   ['Red Bull · GIF Poco Loco','Conteúdo para redes','redbull-gif-poco-loco','1mQzj2fJIxDHD8wV2B-ufmZk7iMI_kaQv','v','redes','','rb',''],
   ['Red Bull · GIF Trote','Conteúdo para redes','redbull-gif-trote-3','1zcAKYLSFhag7qbiFGv92Hgr2JE6SW42f','v','redes','','rb','']];
-const PF_DEST=Math.min(9,PF.length);
+const PF_DEST=Math.min(6,PF.length);
 /*@fim pf*/
 const ytThumb=u=>{const m=String(u).match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/)([\w-]{11})/);return m?'https://i.ytimg.com/vi/'+m[1]+'/hqdefault.jpg':''};
 /* junta o bloco RAMOM (no código) com as Configurações: o que está nas Configurações vale primeiro; o bloco preenche o que falta */
