@@ -425,11 +425,12 @@ const safeUrl=u=>/^https?:\/\//i.test(u)?u:'https://'+String(u).replace(/^[a-z]+
    tipo de pedido que o botão "Pedir um assim" marca, uma linha de descrição (vazia até o Ramom mandar; vazia não aparece) e a pasta do Drive
    (h HORIZONTAL, v VERTICAL, rb REDBULL - GIFS; é o filtro da vitrine) e o tipo para o filtro da vitrine (reels, youtube, cursos, eventos,
    publicidade, depoimentos; pode ter mais de um, separados por espaço; vazio = só em Todos e no formato; rodada 5, a partir dos nomes no Drive).
-   Os PF_DEST primeiros são os destaques (item 220: os 6 do documento do Ramom de 08/12, ordem provisória; Red Bull e Óticas Gazzeta ainda
-   a confirmar qual vídeo): são o filtro "Selecionados" da vitrine e os únicos que entram na proposta e no PDF. O resto fica nos outros filtros.
-   10º campo (opcional, vazio = não aparece): crédito curto do cartão da vitrine (ex.: o que o Ramom fez no trabalho). */
+   Os PF_DEST primeiros são os destaques (item 220: os 6 do documento do Ramom de 08/12, ordem provisória; Red Bull e Óticas Gazzeta escolhidos
+   assistindo aos vídeos, rodada 3: Ativação universitária e Publicidade, base para o Ramom ir ajustando): são o filtro "Selecionados" da vitrine e os únicos que entram na proposta e no PDF. O resto fica nos outros filtros.
+   10º campo (opcional, vazio = não aparece): crédito curto do cartão da vitrine (ex.: o que o Ramom fez no trabalho; rodada 3: o Ramom preferiu sem).
+   Trabalho em que o Ramom fez só a edição leva " (Edição)" no fim do título (rodada 3, como ele renomeou no Drive). */
 const PF=[['TikTok Shop · Vídeo para o YouTube','YouTube','tiktok-shop-youtube','1ZGtjzxBuY0_fjQ7XzmRiQs_CLKoUiFuW','h','youtube','','h','youtube'],
-  ['Óticas Gazzeta · Experiência','Reels de marca','oticas-gazzeta-experiencia','15YotCCUdi1opkDNkzMxUsgR3BjA-3Ch_','v','redes','','v','reels'],
+  ['Óticas Gazzeta · Publicidade','Publicidade para redes','oticas-gazzeta-publicidade','1J0r3iLrO_bHgQLeWojfLupVSDYVcv6c9','v','redes','','v','reels publicidade'],
   ['Série estilo The Office','Série para redes','serie-the-office','19MWJXadt52Ptz4ztaRtcnDoBD5rI70aZ','v','redes','','v','reels'],
   ['Red Bull · Ativação universitária','Ação de marca','redbull-juca','1M3kctWkmVi8EL3D8fFCJkalAz-AsWwR-','h','evento','','h','eventos'],
   ['Curso TikTok Live','Curso e videoaula','curso-tiktok-live','1Gwx1aZan3_sjFo-XIhp7UwURIZEVoC33','h','cursos','','h','cursos'],
@@ -437,7 +438,7 @@ const PF=[['TikTok Shop · Vídeo para o YouTube','YouTube','tiktok-shop-youtube
   ['Cicatricure · Making of','Publicidade','making-of-cicatricure','1E44XcBTie1fw50L4ky8iUTvdh347eB7p','h','institucional','','h','publicidade'],
   ['Evento · Aftermovie','Cobertura de evento','aniversario-rosana','17vTLDCZ2ZwWOzStuiBAb0CDl5c3bEHod','h','evento','','h','eventos'],
   ['Depoimento','Reels de depoimento','depoimento-reels','1WcNzvSF-ACMiUlahXwdYuJD_nfJV1O6j','v','redes','','v','depoimentos'],
-  ['Óticas Gazzeta · Publicidade','Publicidade para redes','oticas-gazzeta-publicidade','1J0r3iLrO_bHgQLeWojfLupVSDYVcv6c9','v','redes','','v','reels publicidade'],
+  ['Óticas Gazzeta · Experiência','Reels de marca','oticas-gazzeta-experiencia','15YotCCUdi1opkDNkzMxUsgR3BjA-3Ch_','v','redes','','v','reels'],
   ['Plano-sequência','Reels gravado sem cortes','plano-sequencia','1ndUyXLVcce60gqiQ4dxrFPdFHMUtKBfH','v','redes','','v','reels'],
   ['Red Bull · GIF','Conteúdo para redes','redbull-gif','18JF-PQC_ZeNZnQE1KeZ_fRgSj_e2XmLD','v','redes','','rb',''],
   ['Genomma · Making of 25 anos','Publicidade','genomma-25-anos','18yTXTzW8tH0VrYFi8NPSvPTOp5XwmifI','h','institucional','','h','publicidade'],
@@ -470,7 +471,7 @@ const PF=[['TikTok Shop · Vídeo para o YouTube','YouTube','tiktok-shop-youtube
   ['Monetizando com o TikTok','Série para redes','monetizando-ttk','1AGPCe2KfddPAmQGq1fWu8ssXSI-Bh_y3','v','redes','','v','reels'],
   ['Streamer TikTok Live','Entrevista','streamer-tiktok-live','1456-iiNb0ijtePFKYC-pyRhjkN6DDW6r','v','redes','','v','reels depoimentos'],
   ['Rinoplastia','Medicina','rinoplastia','1IsMqlvrPEvhSjN_BCc8Y-5ZcpeDTOfbn','v','institucional','','v',''],
-  ['Floripa Festival','Trend de evento','floripa-festival','1UP79XXZv31I4Lg4zUe48vrrMPnZSXR2F','v','evento','','v','eventos reels'],
+  ['Floripa Festival (Edição)','Trend de evento','floripa-festival','1UP79XXZv31I4Lg4zUe48vrrMPnZSXR2F','v','evento','','v','eventos reels'],
   ['Comemoração de superação','Cobertura de evento','aniversario-superacao','1-5wlyl8aBmsaRn57Jvop5QcuA1BoiTXl','v','evento','','v','eventos'],
   ['Anúncio de atração','Anúncio de evento','anuncio-atracao','1Qu2mmi8BwYqFE28YffyX8WsdczVZypnE','v','redes','','v','publicidade'],
   ['Feliz sem Glúten','Trend de comida','feliz-sem-gluten','1bqE3rn9426Gt9Q6jk-hKj_uucC2vAnzS','v','redes','','v','reels'],
