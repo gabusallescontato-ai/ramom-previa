@@ -189,6 +189,11 @@ figcaption .lnk{font:600 .95rem var(--f-b)}
 .kv dt{color:var(--muted)}.kv dd{margin:0;overflow-wrap:anywhere}
 .wm{font:var(--wm-w) calc(1.9rem*var(--wm-k))/1 var(--f-wm);letter-spacing:var(--wm-ls);text-transform:var(--wm-tt);color:var(--accent);display:inline-block}
 .wm2{font:600 .72rem var(--f-b);letter-spacing:.42em;text-transform:uppercase;margin-left:10px}
+/* logo "Ramom Films" (item 220b r4, pedido do Ramom): "Ramom" sem serifa (a fonte do menu) e "Films" com serifa, o mesmo na vitrine,
+   no pedido, na política e na capa da proposta. As cores continuam as de cada lugar (no pedido, "Ramom" dourado). */
+.lg-r{font-family:var(--f-d);font-weight:700;font-size:.84em;letter-spacing:-.025em;text-transform:none}
+.lg-f{font-family:var(--f-wm);font-weight:400;letter-spacing:0;text-transform:none;margin-left:.2em}
+.wm .lg-f{color:var(--ink)}
 .hero-t{position:relative;overflow:hidden;padding-top:8px}
 .hero-t>*{position:relative}
 .gw{position:absolute;left:-.04em;top:-.12em;margin:0;font:800 clamp(6rem,23vw,14rem)/1 var(--f-d);text-transform:uppercase;color:transparent;-webkit-text-stroke:1px var(--line);white-space:nowrap;pointer-events:none;user-select:none}
@@ -842,8 +847,9 @@ const mk=fm=>{const cv=document.createElement('canvas');cv.width=fm.w;cv.height=
 function cover(P,x,fm){const[cv,c]=mk(fm),W=fm.w,Hh=fm.h,m=fm.m;c.fillStyle=PAPER;c.fillRect(0,0,W,Hh);
   const two=fm.cols===2,nm=String(x.studio.name||'').trim().split(/\s+/),bs=fm.b*3.2;
   let gs=two?300:240;c.font=fo(800,gs,FD);while(gs>80&&c.measureText('PROPOSTA').width>W-2*m+12){gs-=6;c.font=fo(800,gs,FD)}c.lineWidth=2;c.strokeStyle='#23262F';c.strokeText('PROPOSTA',m-12,Hh*(two?.66:.56));
-  const w0=WM.up?String(nm[0]||'').toUpperCase():String(nm[0]||'');c.font=fo(WM.w,bs*WM.k,WM.f);sp(c,bs*WM.k*WM.ls);c.fillStyle=GOLD;c.fillText(w0,m,m+bs*.8);const bw=c.measureText(w0).width;sp(c,0);
-  c.font=fo(600,fm.s*1.1,FD);sp(c,fm.s*.45);c.fillStyle=INK;c.fillText(nm.slice(1).join(' ').toUpperCase(),m+bw+fm.b*.7,m+bs*.8);sp(c,0);
+  /* logo da capa (item 220b r4): "Ramom" sem serifa em dourado e "Films" com serifa, como no site */
+  const w0=String(nm[0]||'');c.font=fo(700,bs*.84,FD);sp(c,-bs*.84*.025);c.fillStyle=GOLD;c.fillText(w0,m,m+bs*.8);const bw=c.measureText(w0).width;sp(c,0);
+  c.font=fo(400,bs,WM.f);c.fillStyle=INK;c.fillText(nm.slice(1).join(' '),m+bw+bs*.2,m+bs*.8);
   let y=m+bs*1.2+fm.b*2.4;
   c.font=fo(600,fm.s,FD);sp(c,6);c.fillStyle=CY;c.fillText('PROPOSTA · '+(TYPES[P.type]||'').toUpperCase(),m,y);sp(c,0);y+=fm.b*1.1;c.fillStyle=INK;
   let ts=fm.ti,L;const T=(P.title||'Seu projeto').toUpperCase(),max=fm.cols===2?3:5;do{c.font=fo(800,ts,FD);L=wrapT(c,T,W-2*m);ts-=8}while(L.length>max&&ts>48);ts+=8;
@@ -930,7 +936,7 @@ const slateForm=()=>'<form class="slate" data-f="openCode"><div class="clap" ari
   '<p class="meta">Digite o código que veio na mensagem para ver os pacotes e aprovar pelo celular.</p></div></form>';
 
 /* ---------- telas públicas ---------- */
-const wordmark=()=>{const n=String(pub().name||'').trim().split(/\s+/);return'<span class="wm">'+esc(n[0]||'')+'</span>'+(n.length>1?'<span class="wm2">'+esc(n.slice(1).join(' '))+'</span>':'')};
+const wordmark=()=>{const n=String(pub().name||'').trim().split(/\s+/);return'<span class="wm"><span class="lg-r">'+esc(n[0]||'')+'</span>'+(n.length>1?'<span class="lg-f">'+esc(n.slice(1).join(' '))+'</span>':'')+'</span>'};
 const exTag='<span class="ex">Exemplo</span>';
 function shell(inner){const st=pub(),tel=telTxt();return'<a class="skip" href="#app" data-a="skip">Pular para o conteúdo</a><header class="top"><div class="wrap bar"><a href="'+URLS.vitrine+'" class="brand">'+wordmark()+'</a><nav>'+
   (V.name==='estudio'?'<a href="#escolha">Ver o site</a>':'<a href="#escolha">Solicitar proposta</a>'+(WEB?'':'<a href="#orcamento">Minha proposta</a>'))+'</nav></div></header><main class="wrap" id="conteudo">'+inner+
