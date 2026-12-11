@@ -430,7 +430,7 @@ const safeUrl=u=>/^https?:\/\//i.test(u)?u:'https://'+String(u).replace(/^[a-z]+
    tipo de pedido que o botão "Pedir um assim" marca, uma linha de descrição (vazia até o Ramom mandar; vazia não aparece) e a pasta do Drive
    (h HORIZONTAL, v VERTICAL, rb REDBULL - GIFS; é o filtro da vitrine) e o tipo para o filtro da vitrine (reels, youtube, cursos, eventos,
    publicidade, depoimentos; pode ter mais de um, separados por espaço; vazio = só em Todos e no formato; rodada 5, a partir dos nomes no Drive).
-   Os PF_DEST primeiros são os destaques (item 220: os 6 do documento do Ramom de 08/12, ordem provisória; Red Bull e Óticas Gazzeta escolhidos
+   Destaques: lista PF_SEL logo abaixo do PF (desde a rodada 6; antes eram os PF_DEST primeiros, item 220: os 6 do documento do Ramom de 08/12, ordem provisória; Red Bull e Óticas Gazzeta escolhidos
    assistindo aos vídeos, rodada 3: Ativação universitária e Publicidade, base para o Ramom ir ajustando): são o filtro "Selecionados" da vitrine e os únicos que entram na proposta e no PDF. O resto fica nos outros filtros.
    10º campo (opcional, vazio = não aparece): crédito curto do cartão da vitrine (ex.: o que o Ramom fez no trabalho; rodada 3: o Ramom preferiu sem).
    Trabalho em que o Ramom fez só a edição leva " (Edição)" no fim do título (rodada 3, como ele renomeou no Drive). */
@@ -488,7 +488,12 @@ const PF=[['TikTok Shop · Vídeo para o YouTube','YouTube','tiktok-shop-youtube
   ['Color grading · Reels','Tratamento de cor','color-reels-rf','1v36M8ZpSdF6LiVnCN-q-9mtYgA535Ohc','v','redes','','v','reels'],
   ['Red Bull · GIF Poco Loco','Conteúdo para redes','redbull-gif-poco-loco','1mQzj2fJIxDHD8wV2B-ufmZk7iMI_kaQv','v','redes','','rb',''],
   ['Red Bull · GIF Trote','Conteúdo para redes','redbull-gif-trote-3','1zcAKYLSFhag7qbiFGv92Hgr2JE6SW42f','v','redes','','rb','']];
-const PF_DEST=Math.min(6,PF.length);
+/* Destaques (rodada 6 do 220b, escolha do Ramom em 11/12): o filtro "Selecionados" da vitrine e o portfólio da proposta e do PDF, nesta ordem
+   (verticais primeiro). Pelo nome do arquivo do trecho (3º campo), para a ordem do PF, que as perguntas do pedido usam, ficar igual. */
+const PF_SEL=['depoimento-reels','redbull-gif','oticas-gazzeta-experiencia','aura-beauty','streamer-tiktok-live','vsl-recrutamento-access','aniversario-superacao',
+  'curso-tiktok-oficializacao-vip','genomma-25-anos','aniversario-rosana','tim-log-2','redbull-juca','drone-ponta-negra'];
+const PFD=PF_SEL.map(s=>PF.find(d=>d[2]===s)).filter(Boolean);
+const PF_DEST=PFD.length;
 /*@fim pf*/
 const ytThumb=u=>{const m=String(u).match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/)([\w-]{11})/);return m?'https://i.ytimg.com/vi/'+m[1]+'/hqdefault.jpg':''};
 /* junta o bloco RAMOM (no código) com as Configurações: o que está nas Configurações vale primeiro; o bloco preenche o que falta */
@@ -782,7 +787,7 @@ const stepB=(n,title,desc,fm)=>{let L;const lh=fm.b*1.38,ind=fm.h2*.95;return{af
     c.font=fo(400,fm.b*.95,FB);c.fillStyle=MUT;lines(c,L,x+ind,y+fm.b*1.5,fm.b*.95,lh)}}};
 /* imagens paradas do portfólio para a proposta; em arquivo aberto direto do disco o navegador bloqueia ler o canvas, então ali sai só o título */
 const PFIMG={};
-const pfImgs=()=>Promise.all(PF.slice(0,PF_DEST).map(d=>PFIMG[d[2]]||(PFIMG[d[2]]=new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src='pf/'+d[2]+'.jpg'}))));
+const pfImgs=()=>Promise.all(PFD.map(d=>PFIMG[d[2]]||(PFIMG[d[2]]=new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src='pf/'+d[2]+'.jpg'}))));
 /* foto de "Quem faz" na proposta: mesmo arquivo do quadro da página inicial */
 let RIMG;const retImg=()=>RIMG||(RIMG=new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src='img/ramom.jpg'}));
 const aboutB=(im,bio,fm)=>{let L,H,pw,ph;const lh=fm.b*1.48,g=fm.b*1.1;return{after:fm.b*.9,
@@ -822,7 +827,7 @@ function buildBlocks(P,x,fm){const B=[],t=P.terms||{},tot=totalOf(P,x.sel),many=
   const sx=x.studio||{},dep=(sx.depo||[]).filter(d=>d[0]),por=(sx.portfolio||[]).filter(d=>d[1]),pim=x.pfi||[];
   {H('Quem faz');const bio=String(sx.bio||'').trim()||BIO;if(x.ret)B.push(aboutB(x.ret,bio,fm));else B.push(body(bio));
     dep.forEach(d=>{B.push(tx('“'+d[0]+'”',{f:fo(500,fm.b*1.05,FB),fs:fm.b*1.05,lh:fm.b*1.55,pre:fm.b*.4,after:fm.b*.25}));B.push(tx(String(d[1]||'').toUpperCase(),{f:fo(600,fm.s,FD),fs:fm.s,lh:fm.s*1.7,col:CY,after:fm.b*.7}))});
-    B.push(sub('Portfólio · vídeos completos no site',fm));for(let i=0;i<PF_DEST;i+=3)B.push(pfRow(PF.slice(i,Math.min(i+3,PF_DEST)).map((d,k)=>({d,im:pim[i+k]})),fm));
+    B.push(sub('Portfólio · vídeos completos no site',fm));for(let i=0;i<PF_DEST;i+=3)B.push(pfRow(PFD.slice(i,i+3).map((d,k)=>({d,im:pim[i+k]})),fm));
     if(por.length){B.push(sub('Mais vídeos',fm));por.forEach(d=>B.push(kv(d[0]||'Vídeo',String(d[1]).replace(/^https?:\/\//,''),fm)))}}
   H(many?'Opções de investimento':'Investimento');
   P.packages.forEach((k,i)=>B.push(pkg(k,{per:per(P),chosen:many&&i===x.sel.pkg,prices:P.showPrices,tag:!many?'O QUE ESTÁ INCLUSO':i===x.sel.pkg?(x.picked?'SUA ESCOLHA':'RECOMENDADO'):i===P.rec?'RECOMENDADO':'OPÇÃO'},fm)));

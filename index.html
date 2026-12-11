@@ -465,6 +465,12 @@ main.wrap{gap:var(--v-gap);padding-block:0 0}
 .pg{display:grid;gap:30px 18px}
 .pg-h{grid-template-columns:repeat(3,minmax(0,1fr))}
 .pg-v{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* Selecionados (rodada 6): verticais numa faixa só no computador (7 hoje; --nv = quantos estão à mostra, até 8), 4 por linha no tablet e 2 no
+   celular, com a última linha centralizada, sem buraco de um lado */
+.pf-g.sel .pg-v{display:flex;flex-wrap:wrap;justify-content:center}
+.pf-g.sel .pg-v>.pc{flex:0 0 calc((100% - 18px*(var(--c) - 1))/var(--c));--c:min(var(--nv),8)}
+@media (max-width:1100px){.pf-g.sel .pg-v>.pc{--c:4}}
+@media (max-width:600px){.pf-g.sel .pg-v>.pc{--c:2}}
 @media (max-width:900px){.pg-h{grid-template-columns:repeat(2,minmax(0,1fr))}.pg-v{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:600px){.pg-h{grid-template-columns:minmax(0,1fr)}.pg-v{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pc{display:grid;gap:8px;align-content:start;min-width:0}
@@ -569,7 +575,7 @@ a[aria-busy="true"]{cursor:progress;opacity:.75}
 </section>
 <section class="v-sec" id="trabalhos" aria-labelledby="t-h">
 <h2 id="t-h">Conteúdos produzidos</h2>
-<div id="pf-root"><ul class="pf-static"><li><a href="https://drive.google.com/file/d/1ZGtjzxBuY0_fjQ7XzmRiQs_CLKoUiFuW/view">TikTok Shop · Vídeo para o YouTube</a> · YouTube</li><li><a href="https://drive.google.com/file/d/1J0r3iLrO_bHgQLeWojfLupVSDYVcv6c9/view">Óticas Gazzeta · Publicidade</a> · Publicidade para redes</li><li><a href="https://drive.google.com/file/d/19MWJXadt52Ptz4ztaRtcnDoBD5rI70aZ/view">Série estilo The Office</a> · Série para redes</li><li><a href="https://drive.google.com/file/d/1M3kctWkmVi8EL3D8fFCJkalAz-AsWwR-/view">Red Bull · Ativação universitária</a> · Ação de marca</li><li><a href="https://drive.google.com/file/d/1Gwx1aZan3_sjFo-XIhp7UwURIZEVoC33/view">Curso TikTok Live</a> · Curso e videoaula</li><li><a href="https://drive.google.com/file/d/1ieHzp_rPmGFxniyUJDPuMrMNryI0a8Rj/view">Ideal Veículos</a> · Reels de produto</li></ul></div>
+<div id="pf-root"><ul class="pf-static"><li><a href="https://drive.google.com/file/d/1WcNzvSF-ACMiUlahXwdYuJD_nfJV1O6j/view">Depoimento</a> · Reels de depoimento</li><li><a href="https://drive.google.com/file/d/18JF-PQC_ZeNZnQE1KeZ_fRgSj_e2XmLD/view">Red Bull · GIF</a> · Conteúdo para redes</li><li><a href="https://drive.google.com/file/d/15YotCCUdi1opkDNkzMxUsgR3BjA-3Ch_/view">Óticas Gazzeta · Experiência</a> · Reels de marca</li><li><a href="https://drive.google.com/file/d/1DeAOPWuGoKpRYol6rWoUeMYNnb-bJunu/view">Aura Beauty</a> · Reels de marca</li><li><a href="https://drive.google.com/file/d/1456-iiNb0ijtePFKYC-pyRhjkN6DDW6r/view">Streamer TikTok Live</a> · Entrevista</li><li><a href="https://drive.google.com/file/d/17AtJWM6X9RNMhnp5PVOjdzYeX1MIm_xc/view">Recrutamento Access</a> · Vídeo para anúncio</li><li><a href="https://drive.google.com/file/d/1-5wlyl8aBmsaRn57Jvop5QcuA1BoiTXl/view">Comemoração de superação</a> · Cobertura de evento</li><li><a href="https://drive.google.com/file/d/12PNdAjTDlZ9hcKUnJy5iXa6tVeXw7dM3/view">Curso TikTok · Oficialização VIP</a> · Curso e videoaula</li><li><a href="https://drive.google.com/file/d/18yTXTzW8tH0VrYFi8NPSvPTOp5XwmifI/view">Genomma · Making of 25 anos</a> · Publicidade</li><li><a href="https://drive.google.com/file/d/17vTLDCZ2ZwWOzStuiBAb0CDl5c3bEHod/view">Evento · Aftermovie</a> · Cobertura de evento</li><li><a href="https://drive.google.com/file/d/1D2wmHgMIktuJrRyayVWKy0pBGH-gU4dE/view">Tim Log · Aula 2</a> · Curso e videoaula</li><li><a href="https://drive.google.com/file/d/1M3kctWkmVi8EL3D8fFCJkalAz-AsWwR-/view">Red Bull · Ativação universitária</a> · Ação de marca</li><li><a href="https://drive.google.com/file/d/1EQlbVXpLq8g2hcppEZvPt-K6s2sJqpGk/view">Ponta Negra · Drone 4K</a> · Drone</li></ul></div>
 </section>
 <section class="v-sec" id="solucoes" aria-labelledby="s-h">
 <p class="v-kick">Soluções</p>
@@ -647,7 +653,7 @@ const URLS=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?LOCAL:SITES;
    tipo de pedido que o botão "Pedir um assim" marca, uma linha de descrição (vazia até o Ramom mandar; vazia não aparece) e a pasta do Drive
    (h HORIZONTAL, v VERTICAL, rb REDBULL - GIFS; é o filtro da vitrine) e o tipo para o filtro da vitrine (reels, youtube, cursos, eventos,
    publicidade, depoimentos; pode ter mais de um, separados por espaço; vazio = só em Todos e no formato; rodada 5, a partir dos nomes no Drive).
-   Os PF_DEST primeiros são os destaques (item 220: os 6 do documento do Ramom de 08/12, ordem provisória; Red Bull e Óticas Gazzeta escolhidos
+   Destaques: lista PF_SEL logo abaixo do PF (desde a rodada 6; antes eram os PF_DEST primeiros, item 220: os 6 do documento do Ramom de 08/12, ordem provisória; Red Bull e Óticas Gazzeta escolhidos
    assistindo aos vídeos, rodada 3: Ativação universitária e Publicidade, base para o Ramom ir ajustando): são o filtro "Selecionados" da vitrine e os únicos que entram na proposta e no PDF. O resto fica nos outros filtros.
    10º campo (opcional, vazio = não aparece): crédito curto do cartão da vitrine (ex.: o que o Ramom fez no trabalho; rodada 3: o Ramom preferiu sem).
    Trabalho em que o Ramom fez só a edição leva " (Edição)" no fim do título (rodada 3, como ele renomeou no Drive). */
@@ -705,7 +711,12 @@ const PF=[['TikTok Shop · Vídeo para o YouTube','YouTube','tiktok-shop-youtube
   ['Color grading · Reels','Tratamento de cor','color-reels-rf','1v36M8ZpSdF6LiVnCN-q-9mtYgA535Ohc','v','redes','','v','reels'],
   ['Red Bull · GIF Poco Loco','Conteúdo para redes','redbull-gif-poco-loco','1mQzj2fJIxDHD8wV2B-ufmZk7iMI_kaQv','v','redes','','rb',''],
   ['Red Bull · GIF Trote','Conteúdo para redes','redbull-gif-trote-3','1zcAKYLSFhag7qbiFGv92Hgr2JE6SW42f','v','redes','','rb','']];
-const PF_DEST=Math.min(6,PF.length);
+/* Destaques (rodada 6 do 220b, escolha do Ramom em 11/12): o filtro "Selecionados" da vitrine e o portfólio da proposta e do PDF, nesta ordem
+   (verticais primeiro). Pelo nome do arquivo do trecho (3º campo), para a ordem do PF, que as perguntas do pedido usam, ficar igual. */
+const PF_SEL=['depoimento-reels','redbull-gif','oticas-gazzeta-experiencia','aura-beauty','streamer-tiktok-live','vsl-recrutamento-access','aniversario-superacao',
+  'curso-tiktok-oficializacao-vip','genomma-25-anos','aniversario-rosana','tim-log-2','redbull-juca','drone-ponta-negra'];
+const PFD=PF_SEL.map(s=>PF.find(d=>d[2]===s)).filter(Boolean);
+const PF_DEST=PFD.length;
 const ORC=URLS.orcamento;
 /* "Solicitar proposta" sem tipo abre o site de proposta sem # (a tela "Escolha o seu"). Com tipo (t) e trabalho (ref), vai direto ao
    pedido: #briefing?t=redes&ref=aura-beauty. q = parâmetro extra antes do # (parceria mensal: ?plano=mensal, que o pedido de hoje ignora;
@@ -746,7 +757,8 @@ if(document.readyState==='complete')setTimeout(startAuto,300);else addEventListe
    (capa com loading="lazy"). Cada cartão: categoria (d[1]), título, crédito curto (d[9]), "Quero produzir algo semelhante" e WhatsApp. */
 const GRP=d=>d[5]==='youtube'||d[5]==='redes'||d[5]==='cursos'?d[5]:'outros';
 const FIL=[['sel','Selecionados'],['youtube','YouTube'],['redes','Redes sociais'],['cursos','Cursos'],['outros','Outros projetos'],['todos','Todos']];
-const inF=(i,f)=>f==='todos'||(f==='sel'?i<PF_DEST:GRP(PF[i])===f);
+const SELI=Object.fromEntries(PFD.map(d=>[PF.indexOf(d),PFD.indexOf(d)]));
+const inF=(i,f)=>f==='todos'||(f==='sel'?i in SELI:GRP(PF[i])===f);
 let F='sel',FMT='';
 const card=i=>{const d=PF[i],cr=d[9]?esc(d[9]):'';
   return'<article class="pc '+d[4]+'" data-i="'+i+'"><button type="button" class="pfc" data-i="'+i+'"><img src="pf/'+d[2]+'.webp" loading="lazy" decoding="async" width="'+(d[4]==='v'?432:768)+'" height="'+(d[4]==='v'?768:432)+'" alt="Assistir com som: '+esc(d[0])+'"><i class="pfc-p" aria-hidden="true"></i></button>'+
@@ -757,10 +769,12 @@ function pfBuild(){const r=$('#pf-root');if(!r)return;
   '<div class="pf-o" role="group" aria-label="Formato do vídeo"><button type="button" data-fmt="" aria-pressed="true">Todos os formatos</button><button type="button" data-fmt="v" aria-pressed="false">Vertical<span></span></button><button type="button" data-fmt="h" aria-pressed="false">Horizontal<span></span></button></div></div>'+
   '<div class="pf-g"><div class="pg pg-h">'+PF.map((d,i)=>d[4]==='h'?card(i):'').join('')+'</div><div class="pg pg-v">'+PF.map((d,i)=>d[4]==='v'?card(i):'').join('')+'</div></div><p class="pf-none" hidden>Nenhum conteúdo neste formato. Escolha outro filtro.</p>';
   pfShow()}
-function pfShow(){const ok=i=>inF(i,F),vis=i=>ok(i)&&(!FMT||PF[i][4]===FMT);let n=0,first='';
-  document.querySelectorAll('.pc[data-i]').forEach(c=>{const i=+c.dataset.i,s=vis(i);c.hidden=!s;if(s){n++}});
-  PF.some((d,i)=>vis(i)&&(first=d[4]));
+function pfShow(){const ok=i=>inF(i,F),vis=i=>ok(i)&&(!FMT||PF[i][4]===FMT),sel=F==='sel';let n=0,first='';
+  /* em Selecionados, a ordem da lista PF_SEL (rodada 6) */
+  document.querySelectorAll('.pc[data-i]').forEach(c=>{const i=+c.dataset.i,s=vis(i);c.hidden=!s;c.style.order=sel&&i in SELI?SELI[i]:'';if(s){n++}});
+  (sel?PFD.map(d=>PF.indexOf(d)):PF.map((d,i)=>i)).some(i=>vis(i)&&(first=PF[i][4]));
   const g=$('.pf-g'),gh=$('.pg-h'),gv=$('.pg-v');
+  if(g){g.classList.toggle('sel',sel);if(gv)gv.style.setProperty('--nv',gv.querySelectorAll('.pc:not([hidden])').length||1)}
   if(g&&gh&&gv){gh.hidden=!gh.querySelector('.pc:not([hidden])');gv.hidden=!gv.querySelector('.pc:not([hidden])');if(first==='v'&&g.firstElementChild!==gv)g.prepend(gv);if(first==='h'&&g.firstElementChild!==gh)g.prepend(gh)}
   document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===F)));
   document.querySelectorAll('[data-fmt]').forEach(b=>{const k=b.dataset.fmt,c=PF.filter((d,i)=>ok(i)&&(!k||d[4]===k)).length;b.setAttribute('aria-pressed',String(k===FMT));
