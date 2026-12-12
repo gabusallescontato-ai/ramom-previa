@@ -24,10 +24,10 @@
 <title>Prévia · Ramom Films</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Tinos:ital,wght@0,400;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}.pv-bar{position:fixed;top:0;left:0;right:0;z-index:60;height:22px;display:flex;align-items:center;justify-content:center;background:#E3C663;color:#0C0D12;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;pointer-events:none}body{padding-top:22px}.hd{top:22px}[id]{scroll-margin-top:98px}</style>
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}.pv-bar{position:fixed;top:0;left:0;right:0;z-index:60;height:28px;display:flex;align-items:center;justify-content:center;gap:.4em;padding:0 8px;background:#E3C663;color:#0C0D12;font:600 12px/1.1 system-ui,sans-serif;text-decoration:none;white-space:nowrap;overflow:hidden}.pv-bar u{font-weight:800;text-underline-offset:2px}.pv-bar:focus-visible{outline:2px solid #0C0D12;outline-offset:-4px}body{padding-top:28px}.hd{top:28px}[id]{scroll-margin-top:104px}</style>
 </head>
 <body>
-<div class="pv-bar" role="note">Prévia · versão em teste</div>
+<a class="pv-bar" href="https://gabusallescontato-ai.github.io/ramom-orcamentos/">Esta é a versão de teste. <u>Abrir o site oficial</u></a>
 <style id="rs-css">
 /* Layout: uma coluna de leitura (max 1080px), fundo escuro de cinema, destaque dourado da proposta do Ramom. Assinatura: o nome sobre uma palavra-fantasma em contorno. Visual único, escuro por escolha. */
 :root{
@@ -620,6 +620,17 @@ const telTxt=()=>waNum()?fmtTel(waNum()):'';
    bloco RAMOM (pub()); vazio ou incompleto = só o WhatsApp, como antes. mailto abre o programa de e-mail do aparelho. */
 const footCt=(st,tel)=>{const em=EMAIL_OK(st.email)?String(st.email).trim():'',a=[em?'<a href="mailto:'+esc(em)+'">'+esc(em)+'</a>':'',tel?'<a target="_blank" rel="noopener" href="https://wa.me/'+waNum()+'">WhatsApp '+tel+'</a>':''].filter(Boolean);
   return a.length?'<span class="ct">'+a.join('<span class="ct-s" aria-hidden="true">·</span>')+'</span>':''};
+/* item 257: "Enviar por e-mail" no fim do pedido, ao lado do WhatsApp. Destinatário: o e-mail das Configurações ou do bloco RAMOM
+   (pub().email). Corpo: a mesma mensagem do WhatsApp, com o código do pedido. Link maior que MAIL_MAX (alguns programas de e-mail cortam
+   links longos): o corpo leva só o resumo e a frase pedindo para colar, e o toque no botão copia as respostas inteiras (data-copy). */
+const MAIL_MAX=1800,MAIL_COPIED='Respostas copiadas. Cole no corpo do e-mail.',mailTo=()=>EMAIL_OK(pub().email)?String(pub().email).trim():'';
+const briefMail=b=>{const to=mailTo();if(!to)return null;const nm=String(b.nome||'').trim(),cut=v=>{v=String(v);return v.length>80?v.slice(0,79)+'…':v},
+  u=t=>'mailto:'+to+'?subject='+encodeURIComponent('Pedido de proposta · '+(TYPES[b.t]||'Vídeo')+(nm?' · '+cut(nm):''))+'&body='+encodeURIComponent(t),full=u(briefMsg(b));
+  if(full.length<=MAIL_MAX)return{href:full,copy:false,len:full.length,full:full.length};
+  const h=u(['Solicitação de proposta · '+(TYPES[b.t]||''),...idRows(b).map(r=>r[0]+': '+cut(r[1])),'','As respostas completas, com o código do pedido, foram copiadas quando você tocou em "Enviar por e-mail". Cole aqui embaixo antes de enviar:',''].join('\n'));
+  return{href:h,copy:true,len:h.length,full:full.length}};
+const mailBtn=(b,t)=>{const m=briefMail(b);return m?'<a class="btn ghost" data-sent="brief" data-via="mail"'+(m.copy?' data-copy="1"':'')+' href="'+esc(m.href)+'">'+t+'</a>':''};
+const mailLine=()=>{const to=mailTo();return to?'<p class="meta">Usa o e-mail pelo navegador? Envie para <button type="button" class="lnk" data-a="copyMailTo" aria-label="Copiar o endereço '+esc(to)+'">'+esc(to)+'</button> (toque para copiar).</p>':''};
 const waOf=st=>String((st&&st.whats)||WHATS).replace(/\D/g,'');
 
 /* ---------- tabela de preços e modelos ---------- */
@@ -943,8 +954,10 @@ const slateForm=()=>'<form class="slate" data-f="openCode"><div class="clap" ari
 /* ---------- telas públicas ---------- */
 const wordmark=()=>{const n=String(pub().name||'').trim().split(/\s+/);return'<span class="wm"><span class="lg-r">'+esc(n[0]||'')+'</span>'+(n.length>1?'<span class="lg-f">'+esc(n.slice(1).join(' '))+'</span>':'')+'</span>'};
 const exTag='<span class="ex">Exemplo</span>';
+/* item 257: "Solicitar proposta" some do topo dentro do pedido (escolha do tipo e etapas 1 a 4, também em "Quase lá"): ali ele só
+   levava de volta ao começo. Fica na proposta (#o=, tela do código), onde leva ao pedido. */
 function shell(inner){const st=pub(),tel=telTxt();return'<a class="skip" href="#app" data-a="skip">Pular para o conteúdo</a><header class="top"><div class="wrap bar"><a href="'+URLS.vitrine+'" class="brand">'+wordmark()+'</a><nav>'+
-  (V.name==='estudio'?'<a href="#escolha">Ver o site</a>':'<a href="#escolha">Solicitar proposta</a>'+(WEB?'':'<a href="#orcamento">Minha proposta</a>'))+'</nav></div></header><main class="wrap" id="conteudo">'+inner+
+  (V.name==='estudio'?'<a href="#escolha">Ver o site</a>':(V.name==='escolha'||V.name==='briefing'?'':'<a href="#escolha">Solicitar proposta</a>')+(WEB?'':'<a href="#orcamento">Minha proposta</a>'))+'</nav></div></header><main class="wrap" id="conteudo">'+inner+
   (X.copy?'<div class="card"><p><b>Selecione e copie o texto:</b></p><textarea id="copybox" readonly rows="7">'+esc(X.copy)+'</textarea><div><button type="button" class="btn sm ghost" data-a="closeCopy">Fechar</button></div></div>':'')+
   '</main><footer class="wrap foot"><span>'+esc([st.name,st.city,st.insta].filter(Boolean).join(' · '))+'</span>'+(idLine(st)?'<span>'+esc(idLine(st))+'</span>':'')+footCt(st,tel)+'<a class="vt" href="'+URLS.vitrine+'#trabalhos">Ver trabalhos</a></footer><div id="toast" role="status" aria-live="polite"></div>'}
 const pfCards=por=>'<div class="pfg">'+por.map((d,i)=>{const im=ytThumb(d[1]),st=' style="--h:'+((200+i*47)%360)+(im?';--img:url('+im+')':'')+'"';
@@ -959,11 +972,13 @@ function vBrief(){const d=D,st=V.step||0,names=['Sobre você','O projeto','Exemp
     (d.rec==='email'||d.t==='institucional'?lab(d.rec==='email'?'Seu e-mail (para receber a proposta)':'E-mail da empresa (opcional)',inp('d.email',{t:'email',p:'nome@empresa.com.br',x:'autocomplete="email" inputmode="email"'+(d.rec==='email'?' aria-required="true"':'')+(bad('email')?' aria-invalid="true" aria-describedby="brief-err"':'')})):'');
   if(st===1)body=proj(d).map(f=>fld(f,'d')+(f.k==='objetivo'&&(OBJEX[d.t]||[]).length?'<div class="opts exs"><span class="meta">Exemplos (toque para usar):</span>'+OBJEX[d.t].map(o=>'<button type="button" class="chipb" data-a="objEx" data-i="'+esc(o)+'">'+esc(o)+'</button>').join('')+'</div>':'')+(f.t==='date'?dateNote(d[f.k]):'')).join('');
   if(st===2){if(d.formato==null){d.formato='Tanto faz';ls.set('rs-draft',D)}body=COMMON.map(f=>fld(f,'d')).join('')}
-  if(st===3&&X.sent==='brief')body='<div class="card done" role="status"><p>Falta só tocar em <b>enviar</b> no WhatsApp. '+esc(who())+' responde em breve com a sua proposta em PDF '+(d.rec==='email'&&EMAIL_OK(d.email)?'no seu e-mail ('+esc(String(d.email).trim())+')':'ali mesmo no WhatsApp')+'.</p><p class="meta">A aprovação pode ser feita por e-mail ou pelo WhatsApp, da maneira que você achar melhor.</p>'+
-    '<div class="row"><a class="btn" target="_blank" rel="noopener" data-sent="brief" href="'+esc(wa(briefMsg(d)))+'">Abrir o WhatsApp de novo</a><button type="button" class="btn ghost" data-a="copyBrief">Copiar respostas</button></div><div><button type="button" class="lnk" data-a="sentBack">Rever as respostas</button></div></div>';
+  if(st===3&&X.sent==='brief'){const em=X.via==='mail';body='<div class="card done" role="status"><p>Falta só tocar em <b>enviar</b> '+(em?'no seu e-mail':'no WhatsApp')+'. '+esc(who())+' responde em breve com a sua proposta em PDF '+(d.rec==='email'&&EMAIL_OK(d.email)?'no seu e-mail ('+esc(String(d.email).trim())+')':em?'pelo WhatsApp':'ali mesmo no WhatsApp')+'.</p>'+
+    (em&&X.mailCopy?(X.copy?'<p><b>Copie as respostas do quadro abaixo</b> e cole no corpo do e-mail antes de enviar: o código do pedido vai junto.</p>':'<p><b>As respostas foram copiadas.</b> Cole no corpo do e-mail antes de enviar: o código do pedido vai junto.</p>'):'')+
+    '<p class="meta">A aprovação pode ser feita por e-mail ou pelo WhatsApp, da maneira que você achar melhor.</p>'+
+    '<div class="row">'+(em?mailBtn(d,'Abrir o e-mail de novo'):'<a class="btn" target="_blank" rel="noopener" data-sent="brief" href="'+esc(wa(briefMsg(d)))+'">Abrir o WhatsApp de novo</a>')+'<button type="button" class="btn ghost" data-a="copyBrief">Copiar respostas</button></div>'+(em?mailLine():'')+'<div><button type="button" class="lnk" data-a="sentBack">Rever as respostas</button></div></div>'}
   else if(st===3){const msg=briefMsg(d);body=dateNote(d.data)+'<dl class="kv card">'+idRows(d).map(r=>'<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>').join('')+'<dt>Tipo</dt><dd>'+esc(TYPES[d.t])+'</dd>'+allFacts(d).map(f=>'<dt>'+esc(f[0])+'</dt><dd>'+esc(f[1])+'</dd>').join('')+'</dl>'+
     '<p class="note">O botão abre o WhatsApp'+(telTxt()?' de '+esc(pub().name)+', no número '+telTxt()+',':'')+' com as respostas já escritas'+(waNum()?'':'. Escolha o contato de '+esc(pub().name))+'. É só tocar em enviar. O código no fim da mensagem é o do seu pedido: não apague, ele monta a proposta automaticamente.</p>'+
-    '<div class="row sendbar"><a class="btn" target="_blank" rel="noopener" data-sent="brief" href="'+esc(wa(msg))+'">Enviar pelo WhatsApp</a><button type="button" class="btn ghost" data-a="copyBrief">Copiar respostas</button></div>'}
+    '<div class="row sendbar"><a class="btn" target="_blank" rel="noopener" data-sent="brief" href="'+esc(wa(msg))+'">Enviar pelo WhatsApp</a>'+mailBtn(d,'Enviar por e-mail')+'<button type="button" class="btn ghost" data-a="copyBrief">Copiar respostas</button></div>'+mailLine()}
   const miss=X.miss&&st===1?'<div class="note warn" id="miss" role="alert"><p><b>'+(X.miss.length>1?'Faltaram':'Faltou')+':</b> '+esc(X.miss.join(', '))+'. '+(X.miss.length>1?'Essas respostas ajudam':'Essa resposta ajuda')+' a acertar o preço. Quer continuar mesmo assim?</p><div class="row"><button type="button" class="btn sm" data-a="briefSkip">Continuar mesmo assim</button><button type="button" class="btn sm ghost" data-a="briefFill">Vou preencher</button></div></div>':'';
   return'<section class="narrow"><div><p class="eyebrow">Etapa '+(st+1)+' de 4 · '+names[st]+'</p><h1>'+(st===3?(X.sent==='brief'?'Quase lá':'Confira e envie'):'Solicitar proposta')+'</h1>'+(st===0?'<p class="meta intro">Leva uns dois minutos.</p>':'')+'</div>'+
     (X.restored&&!X.reset?'<p class="note" data-restored>Recuperamos o que você já tinha preenchido neste aparelho. <button type="button" class="lnk" data-a="briefReset">Começar de novo</button></p>':'')+(X.err?'<p class="err" id="brief-err">'+esc(X.err)+'</p>':'')+
@@ -1209,6 +1224,7 @@ const ACT={
   briefResetGo(){D={t:''};ls.del('rs-draft');X.pre=null;X.reset=false;X.sent=null;X.miss=null;X.restored=false;X.bad=[];X.err='';V.step=0;try{history.replaceState(null,'','#briefing')}catch(e){}FOC=1;render();try{scrollTo(0,0)}catch(e){}toast('Respostas apagadas.')},
   skip(){const h=$('main h1')||$('main');if(h){h.setAttribute('tabindex','-1');h.focus()}},
   copyBrief(){copy(briefMsg(D),'Respostas copiadas. Cole no WhatsApp.')},
+  copyMailTo(){copy(mailTo(),'Endereço copiado: '+mailTo())},
   async savePage(d){const s=SHEETS[+d.i];if(!s)return;if(!DL&&!WEB)return toast('Segure o dedo sobre a página (ou clique com o botão direito) e escolha salvar a imagem.');
     try{await saveFile('proposta-'+PAINT.P.num+'-pagina-'+(+d.i+1)+'.jpg',s.blob)}catch(e){if(e&&e.code!=='declined')toast('Não deu para salvar aqui. Segure o dedo sobre a página e salve a imagem.')}},
   async pdf(){if(!SHEETS.length)return;if(!DL&&!WEB)return toast('O download direto não está disponível nesta tela. Segure o dedo sobre cada página e salve a imagem.');
@@ -1274,7 +1290,7 @@ const CH={
   restore(el){const f=el.files&&el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.vault||!o.salt)throw 0;o.rev=Math.max(o.rev||0,S.rev)+1;S=o;ls.set('rs-local',S);localAhead=true;A=null;ss.del('rs-ak');render();toast('Cópia restaurada. Entre com a senha dela.')}catch(e){toast('Este arquivo não é uma cópia de segurança válida.')}};r.readAsText(f)}
 };
 const run=(f,a,b)=>{if(f)Promise.resolve().then(()=>f(a,b)).catch(e=>{console.error(e);X.busy=false;toast('Algo deu errado. Tente de novo.')})};
-document.addEventListener('click',e=>{const sn=e.target.closest('a[data-sent]');if(sn){const k=sn.dataset.sent;setTimeout(()=>{X.sent=k;render()},60);return}
+document.addEventListener('click',e=>{const sn=e.target.closest('a[data-sent]');if(sn){const k=sn.dataset.sent;if(k==='brief'){X.via=sn.dataset.via||'whats';X.mailCopy=!!sn.dataset.copy;if(X.mailCopy)copy(briefMsg(D),MAIL_COPIED)}setTimeout(()=>{X.sent=k;render();if(k==='brief'&&X.mailCopy&&!X.copy)toast(MAIL_COPIED)},60);return}
   const el=e.target.closest('[data-a]');if(el){if(el.tagName==='A')e.preventDefault();return run(ACT[el.dataset.a],el.dataset,el)}
   const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();const n=a.getAttribute('href').slice(1);if(VIEWS.includes(n)){if(n==='briefing'&&V.name!=='briefing')V.step=V.step||0;go(n)}}});
 document.addEventListener('submit',e=>{e.preventDefault();run(ACT[e.target.dataset.f],e.target.dataset,e.target)});
